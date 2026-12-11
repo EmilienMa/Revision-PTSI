@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>Flashcards Colle - Physique-Chimie</title>
+<style>
+  :root { font-family: Inter, system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { font-size: 1.35rem; margin: 0 0 4px; }
+  .sub { color: #94a3b8; font-size: .85rem; margin-bottom: 20px; }
+  .gate { max-width: 380px; margin: 15vh auto 0; text-align: center; }
+  .gate input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; font-size: 1rem; text-align: center; }
+  .gate button { margin-top: 12px; width: 100%; padding: 12px; border: 0; border-radius: 10px; background: #059669; color: #fff; font-weight: 600; font-size: 1rem; cursor: pointer; }
+  .gate .err { color: #f87171; font-size: .85rem; margin-top: 8px; min-height: 1.2em; }
+  .stats { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .stat { background: #1e293b; border-radius: 10px; padding: 8px 14px; font-size: .8rem; color: #94a3b8; }
+  .stat b { color: #f8fafc; font-size: 1rem; display: block; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+  .tabs button { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #334155; background: transparent; color: #94a3b8; cursor: pointer; font-size: .9rem; }
+  .tabs button.on { background: #1e293b; color: #f8fafc; border-color: #475569; font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .chip { font-size: .75rem; padding: 4px 10px; border-radius: 999px; border: 1px solid #334155; background: transparent; color: #94a3b8; cursor: pointer; }
+  .chip.on { background: #334155; color: #f8fafc; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; min-height: 240px; padding: 28px 22px; display: flex; flex-direction: column; justify-content: center; text-align: center; cursor: pointer; position: relative; }
+  .card .front { font-size: 1.05rem; line-height: 1.55; font-weight: 500; }
+  .card .back { font-size: .92rem; line-height: 1.6; text-align: left; color: #cbd5e1; }
+  .card .tag { position: absolute; top: 10px; left: 12px; font-size: .68rem; padding: 2px 8px; border-radius: 999px; }
+  .tag.prio { background: #7c2d12; color: #fdba74; }
+  .tag.norm { background: #164e63; color: #67e8f9; }
+  .card .due { position: absolute; top: 10px; right: 12px; font-size: .68rem; color: #64748b; }
+  .hint { text-align: center; color: #64748b; font-size: .78rem; margin-top: 10px; }
+  .rate { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+  .rate button { padding: 12px 4px; border: 0; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: .85rem; }
+  .r1 { background: #7f1d1d; color: #fecaca; } .r2 { background: #78350f; color: #fde68a; }
+  .r3 { background: #14532d; color: #bbf7d0; } .r4 { background: #1e3a5f; color: #bfdbfe; }
+  .empty { text-align: center; padding: 48px 16px; color: #94a3b8; }
+  .empty button { margin-top: 16px; padding: 10px 20px; border: 0; border-radius: 10px; background: #1e3a5f; color: #bfdbfe; font-weight: 600; cursor: pointer; }
+  .list .item { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; cursor: pointer; }
+  .list .item .ch { font-size: .7rem; color: #64748b; }
+  .list .item .q { font-size: .9rem; margin-top: 2px; }
+  .list .item .a { display: none; font-size: .85rem; color: #94a3b8; margin-top: 8px; border-top: 1px dashed #334155; padding-top: 8px; }
+  .list .item.open .a { display: block; }
+  .foot { margin-top: 24px; text-align: center; }
+  .foot button { background: none; border: none; color: #64748b; font-size: .75rem; cursor: pointer; text-decoration: underline; }
+  sub, sup { font-size: .72em; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+var CARDS = [
+// ---------- CH C4 : CRISTALLOGRAPHIE (prioritaire) ----------
+{ch:"C4", prio:true, q:"Définir solide amorphe, cristallin et semi-cristallin. Qu'appelle-t-on variétés allotropiques ?",
+ a:"<b>Amorphe</b> : ordre local seulement, désordre à grande distance (verre). <b>Cristallin</b> : ordonnancement périodique à grande distance des entités (atomes, ions, molécules). <b>Semi-cristallin</b> : zones cristallines (îlots d'ordre) et zones amorphes (polymères). <b>Variétés allotropiques</b> : différents états cristallins possibles pour une même entité chimique (ex. C : graphite, diamant)."},
+{ch:"C4", prio:true, q:"Décrire la structure d'un cristal parfait. Quels écarts entre un cristal réel et un cristal parfait ?",
+ a:"Cristal parfait : répétition <i>périodique et infinie</i> d'un motif élémentaire dans les trois directions de l'espace, décrite par le réseau + motif. Écarts réels : cristal <b>fini</b> (surface), <b>défauts ponctuels</b> (lacunes, impuretés), <b>dislocations</b>, grains/frontières de grains dans les polycristaux."},
+{ch:"C4", prio:true, q:"Définir : population, coordinence, compacité, masse volumique (cristallographie).",
+ a:"<b>Population</b> n : nombre d'entités (atomes) par maille, en comptant les parts (sommet = 1/8, arête = 1/4, face = 1/2, intérieur = 1). <b>Coordinence</b> : nombre de plus proches voisins d'une entité. <b>Compacité</b> C = volume occupé par les entités (sphères) / volume de la maille. <b>Masse volumique</b> ρ = (n·M)/(N_A·a³)."},
+{ch:"C4", prio:true, q:"Présenter la liaison métallique et le modèle du cristal métallique. Relier aux propriétés macroscopiques. Position métaux/non métaux dans le tableau périodique. Définir rayon métallique.",
+ a:"Cristal métallique = empilement de <b>cations</b> baignant dans un <b>nuage électronique délocalisé</b> (liaison métallique, non dirigée). Conséquences : bonne <b>conductibilité</b> électrique et thermique (électrons libres), <b>ductilité/malléabilité</b> (glissement des plans sans rupture de liaison), éclat. Métaux à gauche et au centre du tableau, non métaux à droite (métalloïdes en diagonale). <b>Rayon métallique</b> : rayon de la sphère modélisant l'atome dans le cristal, déduit de la maille (dans le contact entre atomes voisins)."},
+{ch:"C4", prio:true, q:"Modèle des sphères dures : décrire les deux types d'empilements compacts.",
+ a:"Empilement de plans de sphères les plus denses possible (rangées compactes décalées). Empilement de plans de type A/B/C : <b>AB AB AB…</b> → structure <b>hexagonale compacte (HC)</b> ; <b>ABC ABC ABC…</b> → structure <b>cubique à faces centrées (CFC)</b>. Dans les deux cas : compacité C = π√2/4 ≈ 0,74, coordinence 12."},
+{ch:"C4", prio:true, q:"Structure CFC : représentation, relation paramètre de maille - rayon, population, coordinence, compacité, masse volumique.",
+ a:"CFC : atomes aux <b>8 sommets</b> + <b>6 centres de faces</b>. Contact le long de la <b>diagonale de face</b> : 4r = a√2, soit <b>r = a√2/4</b>. Population n = 8×(1/8) + 6×(1/2) = <b>4</b>. Coordinence <b>12</b>. Compacité C = [4×(4/3)πr³]/a³ = π√2/4 ≈ <b>0,74</b>. ρ = 4M/(N_A·a³)."},
+{ch:"C4", prio:true, q:"Sites tétraédriques et octaédriques de la maille CFC : localisation, dénombrement, habitabilité.",
+ a:"<b>Sites octaédriques</b> : 1 au centre de la maille + 12 au milieu des arêtes (parts 1/4) → <b>4 sites octaédriques</b>, rayon limite r = a(√2−1)/2 ≈ 0,414r. <b>Sites tétraédriques</b> : 8, situés sur les 4 grandes diagonales de la maille (quart de maille), r = a(√6−√2)/8 ≈ 0,225r. <b>Habitabilité</b> : l'ion invité ne déforme pas le réseau si son rayon ≤ rayon du site."},
+{ch:"C4", prio:true, q:"Relier les caractéristiques de l'interaction ionique aux propriétés macroscopiques des solides ioniques. Définir rayon ionique.",
+ a:"Interaction <b>électrostatique forte, non dirigée</b> entre cations et anions (loi de Coulomb). Conséquences : <b>points de fusion élevés</b> (liaison forte), <b>fragilité</b> (glissement d'un plan → répulsion de charges de même signe), <b>solubles dans les solvants polaires</b>, conducteurs à l'état fondu. <b>Rayon ionique</b> : rayon attribué à l'ion dans un cristal (échelle cohérente de rayons, car la frontière du nuage électronique n'est pas nette)."},
+{ch:"C4", prio:true, q:"Relier liaisons covalentes / Van der Waals / hydrogène aux propriétés des solides covalents et moléculaires. Définir rayons covalent et de Van der Waals.",
+ a:"<b>Solide covalent</b> (diamant, silice) : réseau infini de liaisons covalentes fortes et dirigées → très durs, très hauts points de fusion, isolants. <b>Solide moléculaire</b> : molécules tenues par <b>interactions de Van der Waals</b> (faibles, augmentent avec la polarisabilité/la taille) et <b>liaisons hydrogène</b> (plus fortes si X–H avec X = N, O, F) → points de fusion bas, mous, parfois solubles selon polarité. <b>Rayon covalent</b> : demi-distance entre 2 atomes liés. <b>Rayon de Van der Waals</b> : demi-distance d'approche minimale entre 2 atomes non liés (plus grand que le rayon covalent)."},
+// ---------- CH 7 : COORDONNÉES (prioritaire) ----------
+{ch:"7", prio:true, q:"Décrire les systèmes de coordonnées cartésiennes, cylindriques et sphériques et les bases associées. Exprimer le vecteur position dans ces 3 bases.",
+ a:"<b>Cartésiennes</b> (x, y, z), base (e_x, e_y, e_z) : OM = x·e_x + y·e_y + z·e_z. <b>Cylindriques</b> (r, θ, z), base (e_r, e_θ, e_z) avec e_r repéré par θ : OM = r·e_r + z·e_z. <b>Sphériques</b> (r, θ, φ), base (e_r, e_θ, e_φ), θ polaire, φ azimutale : OM = r·e_r. Liens : x = r·sinθ·cosφ, y = r·sinθ·sinφ, z = r·cosθ (sphériques) ; x = r·cosθ, y = r·sinθ (cylindriques)."},
+{ch:"7", prio:true, q:"Définir le vecteur déplacement élémentaire. L'exprimer en cartésiennes et en sphériques. Définir le vecteur vitesse et établir son expression.",
+ a:"<b>dOM</b> = déplacement infinitésimal entre t et t+dt. Cartésiennes : dOM = dx·e_x + dy·e_y + dz·e_z. Sphériques : dOM = dr·e_r + r·dθ·e_θ + r·sinθ·dφ·e_φ. <b>Vitesse</b> : v(M/R) = dOM/dt (dérivée du vecteur position), en m·s⁻¹. Cartésiennes : v = ẋ·e_x + ẏ·e_y + ż·e_z. Sphériques : v = ṙ·e_r + r·θ̇·e_θ + r·sinθ·φ̇·e_φ."},
+{ch:"7", prio:true, q:"Coordonnées cylindriques : donner les dérivées temporelles de e_r et e_θ. En déduire vitesse et accélération.",
+ a:"de_r/dt = <b>θ̇·e_θ</b> ; de_θ/dt = <b>−θ̇·e_r</b> (la base tourne avec θ). Alors : <b>v = ṙ·e_r + r·θ̇·e_θ + ż·e_z</b>. <b>a = (r̈ − r·θ̇²)·e_r + (r·θ̈ + 2ṙ·θ̇)·e_θ + z̈·e_z</b> (en dérivant v et en utilisant les dérivées des vecteurs unitaires)."},
+{ch:"7", prio:true, q:"Définir le vecteur accélération. Expression en cartésiennes et cylindriques. Définir mouvements rectiligne, circulaire, uniforme.",
+ a:"<b>a = dv/dt</b> = d²OM/dt² (m·s⁻²). Cartésiennes : a = ẍ·e_x + ÿ·e_y + z̈·e_z ; cylindriques : cf. expression précédente. <b>Rectiligne</b> : trajectoire = droite. <b>Circulaire</b> : trajectoire = cercle (r constant en cylindriques). <b>Uniforme</b> : vitesse de norme constante (||v|| = cte)."},
+{ch:"7", prio:true, q:"Définir le repère de Frenet : utilité, expressions de v et a pour une trajectoire plane.",
+ a:"Repère local attaché au point M d'une courbe plane : <b>e_t</b> tangent (sens du mouvement) et <b>e_n</b> normal, pointé vers le <b>centre de courbure</b> (concavité). Utile pour les trajectoires quelconques planes (ex. circulaire) : <b>v = v·e_t</b> ; <b>a = (dv/dt)·e_t + (v²/R)·e_n</b>, avec R rayon de courbure. Cas circulaire uniforme : a = (v²/R)·e_n, uniquement centripète."},
+// ---------- CH 8 : NEWTON (prioritaire) ----------
+{ch:"8", prio:true, q:"Définir la quantité de mouvement. Énoncer les trois lois de Newton. Définir référentiel galiléen.",
+ a:"<b>p = m·v</b> (kg·m·s⁻¹). <b>1ʳᵉ loi</b> (inertie) : dans un référentiel galiléen, si ΣF = 0 alors v = cte (mouvement rectiligne uniforme). <b>2ᵉ loi</b> : dp/dt = ΣF, soit m·a = ΣF (masse constante). <b>3ᵉ loi</b> (actions réciproques) : A exerce sur B une force opposée à celle de B sur A : F(A→B) = −F(B→A). <b>Référentiel galiléen</b> : référentiel dans lequel le principe d'inertie est vérifié (tout référentiel en translation rectiligne uniforme par rapport à un galiléen est galiléen)."},
+{ch:"8", prio:true, q:"Donner expressions et propriétés des forces usuelles : gravitation, poids, électrostatique, tension de fil, poussée d'Archimède, frottement fluide (traînée).",
+ a:"<b>Gravitation</b> : F = G·m₁m₂/d², attractive, sur la ligne des centres (G = 6,67×10⁻¹¹ SI). <b>Poids</b> : P = m·g, vertical vers le bas. <b>Électrostatique</b> (Coulomb) : F = k·|q₁q₂|/r², attractive ou répulsive (k = 1/(4πε₀) ≈ 9×10⁹ SI). <b>Tension d'un fil</b> : dirigée le long du fil, vers le point d'attache. <b>Poussée d'Archimède</b> : Π = −ρ_fluide·V_immergé·g, verticale vers le haut. <b>Traînée</b> : f = −½·ρ·S·C_x·v²·u (quadratique) ou f = −k·v (linéaire) : toujours opposée à v."},
+// ---------- CH 9 : RLC / COMPLEXES (prioritaire) ----------
+{ch:"9", prio:true, q:"Circuit RLC série en régime sinusoïdal : établir l'équation différentielle en u_C, la mettre sous forme canonique, donner ω₀ et Q. Définir le RSF et donner l'expression de u_C en RSF.",
+ a:"Additivité des tensions : E = u_R + u_L + u_C, avec u_L = L·di/dt, i = C·du_C/dt → <b>d²u_C/dt² + (ω₀/Q)·du_C/dt + ω₀²·u_C = ω₀²·E</b>, forme canonique : ẍ + (ω₀/Q)·ẋ + ω₀²·x = ω₀²·E, avec <b>ω₀ = 1/√(LC)</b> et <b>Q = L·ω₀/R = 1/(RC·ω₀)</b>. <b>RSF</b> : régime établi dans lequel toutes les grandeurs sont sinusoïdales à la pulsation imposée ω (après disparition du régime transitoire) : u_C(t) = U_C·cos(ωt + φ)."},
+{ch:"9", prio:true, q:"Représentation complexe d'un signal réel. Impédance et admittance complexes. Z_R, Z_L, Z_C. Comportements asymptotiques. Impédances série/parallèle. Ponts diviseurs.",
+ a:"Signal s(t) = S·cos(ωt+φ) ↔ <b>S̲ = S·e^{jφ}</b> (amplitude + phase ; la partie réelle redonne le signal). <b>Z̲ = U̲/I̲</b> (Ω), <b>Y̲ = 1/Z̲</b> (S). <b>Z_R = R</b> ; <b>Z_L = jLω</b> ; <b>Z_C = 1/(jCω) = −j/(Cω)</b>. Asymptotiques : bobine → court-circuit en ω→0, circuit ouvert en ω→∞ ; condensateur → circuit ouvert en ω→0, court-circuit en ω→∞. Série : Z̲ = ΣZ̲ᵢ ; parallèle : Y̲ = ΣY̲ᵢ. <b>Pont diviseur de tension</b> : U̲₂ = U̲·Z̲₂/(Z̲₁+Z̲₂) ; diviseur de courant : I̲₂ = I̲·Y̲₂/(Y̲₁+Y̲₂)."},
+{ch:"9", prio:true, q:"Définir résonance, fréquence de résonance, pulsation de coupure, bande passante et sa largeur. Relation entre Q, ω₀ et Δω pour la résonance en intensité/vitesse. Lien acuité - facteur de qualité.",
+ a:"<b>Résonance</b> : maximum d'amplitude de la réponse pour une pulsation d'excitation proche de ω₀. <b>Pulsation de coupure</b> ω_c : pulsation pour laquelle l'amplitude vaut l'amplitude maximale divisée par √2 (−3 dB). <b>Bande passante</b> : intervalle [ω₁ ; ω₂] où l'amplitude dépasse ce seuil ; <b>largeur Δω = ω₂ − ω₁</b>. Pour la résonance en intensité (RLC série) ou en vitesse : <b>Q = ω₀/Δω</b>. Plus <b>Q est grand</b>, plus Δω est petit : la résonance est <b>aiguë</b> (sélective)."},
+// ---------- CH 4 : CONDENSATEUR, BOBINE, RC ----------
+{ch:"4", prio:false, q:"Condensateur : constitution, relation q-u, relation q-i, comportement en régime continu, ordre de grandeur, énergie stockée.",
+ a:"Deux armatures conductrices en regard, séparées par un <b>diélectrique</b>. <b>q = C·u</b> (C en farads) ; <b>i = C·du/dt</b>. En régime continu établi : du/dt = 0 → i = 0, le condensateur se comporte comme un <b>interrupteur ouvert</b>. ODG : nF à µF. <b>E = ½·C·u²</b>."},
+{ch:"4", prio:false, q:"Bobine : constitution, relation u-i, comportement en régime continu, ordre de grandeur, énergie stockée.",
+ a:"Enroulement de fil conducteur, éventuellement sur un noyau magnétique. <b>u = L·di/dt + r·i</b> (r résistance interne). En régime continu établi : di/dt = 0 → u = r·i, la bobine se comporte comme un <b>fil (résistance r)</b>. ODG : mH à H. <b>E = ½·L·i²</b>."},
+{ch:"4", prio:false, q:"Réponse d'un circuit RC série à un échelon de tension : établir l'équation différentielle en u_C(t), montrer que τ = RC est homogène à un temps, résoudre avec la bonne condition initiale.",
+ a:"Loi des mailles : E = R·i + u_C avec i = C·du_C/dt → <b>RC·du_C/dt + u_C = E</b>. <b>[RC]</b> = (V/A)·(A·s/V) = s : homogène à un temps. Solution = solution de l'équation homogène (A·e^(−t/τ)) + solution particulière (E) : <b>u_C(t) = E + (u_C(0) − E)·e^(−t/τ)</b>. Condition initiale : continuité de u_C (l'énergie ½Cu² ne peut pas varier de façon discontinue) → u_C(0) = u_C(0⁻), souvent 0."},
+// ---------- CH 5 / CH 6 : OSCILLATEURS ----------
+{ch:"5", prio:false, q:"Oscillateur harmonique : équation différentielle sous forme canonique et résolution avec conditions initiales x(0)=A et ẋ(0)=v₀. Caractériser la solution.",
+ a:"Forme canonique : <b>ẍ + ω₀²·x = 0</b>. Solutions : x(t) = X_m·cos(ω₀t + φ). Avec les CI : <b>x(t) = A·cos(ω₀t) + (v₀/ω₀)·sin(ω₀t)</b>. Caractéristiques : amplitude X_m = √(A² + v₀²/ω₀²), valeur moyenne nulle, phase à l'origine φ = −arctan(v₀/(Aω₀)), pulsation propre ω₀ = √(k/m) (pour un ressort), T₀ = 2π/ω₀, f₀ = 1/T₀. La solution est <b>périodique et non amortie</b>."},
+{ch:"6", prio:false, q:"Oscillateur amorti : résoudre l'équation différentielle, différencier les solutions selon le facteur de qualité. Cas pseudo-périodique : pseudo-pulsation.",
+ a:"Éq. canonique : ẍ + (ω₀/Q)·ẋ + ω₀²·x = 0. Discriminant réduit Δ' = ω₀²(1/Q² − 4) : <b>Q > 1/2</b> → régime <b>pseudo-périodique</b>, x(t) = X_m·e^(−t/τ)·cos(Ωt+φ) avec <b>pseudo-pulsation Ω = ω₀·√(1 − 1/(4Q²))</b> (oscillations décroissantes) ; <b>Q = 1/2</b> → régime <b>critique</b> (retour le plus rapide sans oscillation) ; <b>Q < 1/2</b> → régime <b>apériodique</b> (somme d'exponentielles décroissantes)."},
+// ---------- CHIMIE C1 / C2 / C3 ----------
+{ch:"C1", prio:false, q:"Définir les grandeurs intensives de composition : concentration molaire volumique, fraction molaire, pression partielle.",
+ a:"<b>Concentration molaire volumique</b> c_i = n_i/V (mol·L⁻¹) : quantité de i par unité de volume de mélange. <b>Fraction molaire</b> x_i = n_i/n_total (sans dimension, Σx_i = 1). <b>Pression partielle</b> (gaz parfaits) : P_i = x_i·P_total (somme des P_i = P_total, loi de Dalton)."},
+{ch:"C2", prio:false, q:"Loi d'Arrhenius : énoncé. Comment déterminer l'énergie d'activation à partir de valeurs de k à différentes températures ?",
+ a:"<b>k = A·e^(−E_a/(RT))</b>, A facteur pré-exponentiel, E_a énergie d'activation (J·mol⁻¹), R constante des gaz parfaits. La constante de vitesse <b>augmente avec T</b>. Linéarisation : ln k = ln A − E_a/(RT) → en traçant <b>ln k en fonction de 1/T</b>, on obtient une droite de pente <b>−E_a/R</b> : E_a = −R·pente."},
+{ch:"C3", prio:false, q:"Méthode pour établir le schéma de Lewis d'une molécule ou d'un ion.",
+ a:"1) Compter les électrons de valence totaux (somme des numéros de colonnes, + charges négatives / − charges positives pour un ion). 2) Écrire le squelette (atome central le moins électronégatif, H toujours périphérique). 3) Placer une liaison par paire d'électrons entre atomes liés. 4) Compléter les octets (duet pour H) des atomes périphériques. 5) Placer les doublets restants sur l'atome central (paires non liantes). 6) Créer des liaisons multiples si l'octet de l'atome central n'est pas complet."},
+{ch:"C3", prio:false, q:"À partir du schéma de Lewis d'une molécule simple, donner sa géométrie et prévoir l'existence ou non d'un moment dipolaire permanent.",
+ a:"Modèle <b>VSEPR</b> : les doublets (liants et non liants) se repoussent autour de l'atome central → géométrie minimisant les répulsions (paires non liantes plus répulsives). Exemples : 4 doublets sans NL = tétraèdre (CH₄, 109,5°) ; 3 liants + 1 NL = pyramide (NH₃) ; 2 liants + 2 NL = coudée (H₂O). <b>Moment dipolaire permanent</b> : existe si la somme vectorielle des moments des liaisons ≠ 0 (molécule polaire, ex. H₂O, NH₃) ; nul si symétrie (CO₂, CH₄ : apolaires)."},
+{ch:"C3", prio:false, q:"Expression du moment dipolaire de deux charges opposées. Liaison polarisée. Moment dipolaire d'une molécule polyatomique. Molécules polaire et apolaire.",
+ a:"Deux charges −q et +q distantes de d : <b>p = q·d</b> (vectoriel, du − vers le +, en C·m ou Debye : 1 D = 3,33×10⁻³⁰ C·m). <b>Liaison polarisée</b> : entre atomes d'électronégativités différentes, χ_A < χ_B → moments partiels δ− et δ+ ; moment de liaison p_AB = δ·d_AB, orienté de A vers B. <b>Molécule polyatomique</b> : p = somme vectorielle des moments de liaison. <b>Polaire</b> si p ≠ 0, <b>apolaire</b> si p = 0 (symétrie)."},
+{ch:"C3", prio:false, q:"Sur un exemple, justifier l'évolution de propriétés physiques de corps purs en discutant des interactions intermoléculaires.",
+ a:"Exemple typique : les <b>températures d'ébullition des alcanes augmentent avec la taille</b> de la molécule (interactions de Van der Waals croissantes avec la polarisabilité, donc avec le nombre d'électrons). Les <b>isomères ramifiés</b> bout plus bas (moins de surface de contact). Une molécule <b>polaire</b> ou capable de <b>liaisons hydrogène</b> (H₂O vs H₂S) bout nettement plus haut. Règle générale : plus les interactions intermoléculaires sont fortes, plus Tf et Te sont élevées."},
+// ---------- CH 1 : OPTIQUE ----------
+{ch:"1", prio:false, q:"Établir la condition mathématique de réflexion totale.",
+ a:"À l'interface entre un milieu 1 <b>plus réfringent</b> (n₁) et un milieu 2 moins réfringent (n₂ < n₁), loi de Snell-Descartes : n₁·sin i₁ = n₂·sin i₂. Comme sin i₂ ≤ 1, la réfraction n'est possible que si sin i₁ ≤ n₂/n₁. La <b>réflexion totale</b> se produit pour : <b>sin i₁ > n₂/n₁</b>, c'est-à-dire i₁ > i_c avec <b>sin i_c = n₂/n₁</b> (angle critique)."}
+];
+
+// ---------- CALENDRIER DE RÉVISIONS DE NOËL ----------
+var CAL = [
+{date:"Sam 19 déc", chapter:"Structure de la matière",
+ questions:["Quelle est la structure d'un atome ? Donnez la composition et les ordres de grandeur (rayon de l'atome, du noyau, masse des constituants).","Donnez les règles de remplissage des couches électroniques (principe de stabilité, règle de Klechkowski) et établissez la configuration électronique de l'atome de chlore Z = 17.","Qu'est-ce qu'une entité chimique ? Citez trois exemples différents (atome, molécule, ion)."],
+ exo:"Le magnésium a pour numéro atomique Z = 12 et pour nombre de masse A = 24. 1) Donnez la composition du noyau. 2) Établissez la configuration électronique de l'atome. 3) Déduisez-en la charge de l'ion Mg qu'il forme naturellement et justifiez.",
+ corr:"1) Le noyau contient Z = 12 protons et A - Z = 12 neutrons. 2) 1s² 2s² 2p⁶ 3s² (12 électrons, remplissage suivant Klechkowski). 3) La couche de valence est 3s² : l'atome perd facilement ses 2 électrons externes pour obtenir une structure en couches complètes, d'où l'ion Mg²⁺."},
+{date:"Dim 20 déc", chapter:"La mole et les solutions",
+ questions:["Définissez la mole et la constante d'Avogadro. Quelle relation relie une quantité de matière n à une masse m ?","Comment calcule-t-on une concentration molaire c d'une espèce dissoute ? Quelle est la différence avec la concentration en masse ?","Rédigez le protocole de préparation de V = 100 mL d'une solution de sulfate de cuivre de concentration c = 0,050 mol·L⁻¹ (M = 160 g·mol⁻¹)."],
+ exo:"On dissout m = 8,0 g de sulfate de cuivre anhydre CuSO₄ dans une fiole jaugée de 250 mL. 1) Calculer la quantité de matière dissoute. 2) En déduire la concentration molaire. 3) Quelles sont les concentrations des ions Cu²⁺ et SO₄²⁻ ? (M(Cu) = 63,5 ; M(S) = 32,1 ; M(O) = 16,0 g·mol⁻¹)",
+ corr:"1) M(CuSO₄) ≈ 160 g·mol⁻¹, donc n = 8,0/160 = 5,0×10⁻² mol. 2) c = n/V = 0,20 mol·L⁻¹. 3) Dissolution totale : [Cu²⁺] = [SO₄²⁻] = 0,20 mol·L⁻¹."},
+{date:"Lun 21 déc", chapter:"Optique : lentilles minces",
+ questions:["Quelles sont les conditions de Gauss ? Pourquoi s'y placer ?","Donnez la relation de conjugaison d'une lentille mince et la relation de grandissement, avec conventions et unités.","Décrivez l'image d'un objet réel situé avant le foyer objet d'une lentille convergente (position, sens, nature)."],
+ exo:"Une lentille convergente de distance focale f' = 10,0 cm reçoit un objet réel situé à 30,0 cm avant la lentille. 1) Position de l'image. 2) Grandissement. 3) Nature et sens de l'image.",
+ corr:"1) 1/OA' - 1/OA = 1/f' avec OA = -30,0 cm : 1/OA' = 1/10,0 - 1/30,0 → OA' = 15,0 cm (image réelle, après la lentille). 2) γ = OA'/OA = -0,50. 3) Image réelle, renversée, réduite de moitié."},
+{date:"Mar 22 déc", chapter:"Optique : formation des images et œil",
+ questions:["Rédigez les trois règles de construction d'un rayon lumineux à travers une lentille mince convergente.","Qu'appelle-t-on accommoder ? Que deviennent la distance focale et la vergence de l'œil lors de l'accommodation ?","Définissez myopie, hypermétropie, presbytie, et indiquez le verre correcteur adapté à chacun."],
+ exo:"Un œil myope voit nettement un objet à distance inférieure à 50 cm. 1) Où se forme l'image d'un objet lointain pour cet œil non corrigé ? 2) Quel type de lentille corrige ce défaut ? 3) Quelle distance focale doit avoir la correction pour que l'image d'un objet à l'infini se forme à 50 cm devant l'œil ?",
+ corr:"1) L'image se forme devant la rétine : œil trop convergent. 2) Lentille divergente (vergence négative). 3) Il faut OA' = -50 cm pour un objet à l'infini : 1/f' = -2,0 δ, soit f' = -50 cm (vergence -2,0 δ)."},
+{date:"Mer 23 déc", chapter:"Cinématique du point",
+ questions:["Qu'est-ce qu'un référentiel et un repère ? Pourquoi le choix du référentiel est-il important ?","Donnez les définitions et expressions des vecteurs vitesse et accélération à partir du vecteur position OM(t).","Caractérisez le mouvement rectiligne uniformément accéléré : équations horaires, condition sur v·a."],
+ exo:"Un mobile décrit une trajectoire rectiligne selon x(t) = 3,0 t² - 2,0 t + 1,0 (x en m, t en s). 1) Déterminer vx(t) puis ax(t). 2) Quel est le mouvement entre t = 0 et t = 0,33 s ? Et ensuite ? 3) Position à t = 2,0 s.",
+ corr:"1) vx = 6,0t - 2,0 m·s⁻¹ ; ax = 6,0 m·s⁻² (constante). 2) vx = 0 pour t = 0,33 s : avant, vx < 0, après vx > 0 ; comme a > 0 et v de même signe que a, le mouvement est accéléré dans les deux phases. 3) x(2,0) = 12,0 - 4,0 + 1,0 = 9,0 m."},
+{date:"Sam 26 déc", chapter:"Réactions chimiques et avancement",
+ questions:["Qu'est-ce qu'un réactif limitant ? Comment le déterminer à partir d'un tableau d'avancement ?","Définissez l'avancement x et l'avancement maximal x_max. Que vaut x_max pour une réaction totale ?","Qu'est-ce qu'une réaction exothermique et comment la reconnaît-on expérimentalement ?"],
+ exo:"On mélange 0,20 mol de dihydrogène et 0,15 mol de dichlore selon H₂(g) + Cl₂(g) → 2 HCl(g). 1) Construire le tableau d'avancement. 2) Identifier le réactif limitant et calculer x_max. 3) Quantité de HCl formée en fin de réaction.",
+ corr:"1) En cours : H₂ : 0,20 - x ; Cl₂ : 0,15 - x ; HCl : 2x. 2) x_max = 0,15 mol : le réactif limitant est Cl₂. 3) n(HCl) = 2×x_max = 0,30 mol (il reste 0,05 mol de H₂)."},
+{date:"Dim 27 déc", chapter:"Les lois de Newton",
+ questions:["Énoncez le principe d'inertie et précisez dans quels référentiels il est valable.","Énoncez la deuxième loi de Newton sous forme vectorielle. Quel lien avec la première loi ?","Énoncez la troisième loi de Newton et donnez un exemple. Rédigez la méthode d'application des lois de Newton."],
+ exo:"Un mobile de masse m = 500 g glisse sur un plan incliné de α = 20° par rapport à l'horizontale, frottements négligés. 1) Bilan des forces. 2) Appliquer la deuxième loi de Newton et projeter sur un axe parallèle au plan, orienté vers le haut. 3) En déduire l'accélération. (g = 9,8 m·s⁻²)",
+ corr:"1) Poids P et réaction normale R. 2) P + R = m·a ; projection : -m·g·sin α = m·a. 3) a = -g·sin α ≈ -3,4 m·s⁻² : décéléré s'il monte, accéléré en descendant."},
+{date:"Lun 28 déc", chapter:"Travail et énergie cinétique",
+ questions:["Donnez l'expression du travail d'une force constante : cas général, poids, force perpendiculaire au déplacement.","Définissez l'énergie cinétique et énoncez le théorème de l'énergie cinétique.","Pourquoi ce théorème est-il souvent plus pratique que la deuxième loi de Newton ?"],
+ exo:"Un skieur de masse m = 70 kg part du repos et descend une piste de 100 m inclinée de 15°, frottements négligés. 1) Appliquer le théorème de l'énergie cinétique. 2) Calculer la vitesse atteinte. 3) Refaire le calcul si les frottements exercent un travail résistant de 5,0×10³ J. (g = 9,8 m·s⁻²)",
+ corr:"1) ½mv² = m·g·L·sin α (travail de R nul). 2) v = √(2×9,8×100×0,259) ≈ 22,5 m·s⁻¹ ≈ 81 km·h⁻¹. 3) ½mv² = 1,77×10⁴ - 5,0×10³ = 1,27×10⁴ J → v ≈ 19 m·s⁻¹."},
+{date:"Mar 29 déc", chapter:"Gaz parfaits et pression",
+ questions:["Donnez la définition de la pression et son unité. Valeur de la pression atmosphérique normale ?","Énoncez la loi des gaz parfaits et donnez la valeur de R.","Décrivez le modèle cinétique du gaz parfait : que représente la pression à l'échelle microscopique ?"],
+ exo:"Une bouteille de volume V = 2,0 L contient du diazote sous 5,0 bar à 25 °C. 1) Convertir en unités SI. 2) Calculer la quantité de matière. 3) On chauffe à 50 °C à volume constant : nouvelle pression.",
+ corr:"1) V = 2,0×10⁻³ m³ ; p = 5,0×10⁵ Pa ; T₁ = 298 K ; T₂ = 323 K. 2) n = pV/(RT) ≈ 0,40 mol. 3) p₂ = p₁·T₂/T₁ ≈ 5,4×10⁵ Pa = 5,4 bar."},
+{date:"Mer 30 déc", chapter:"Premier principe de la thermodynamique",
+ questions:["Définissez système thermodynamique, état initial/final, transformation. Qu'est-ce qu'un système monobare ?","Énoncez le premier principe pour un système monobare : ΔU = W + Q. Que représentent W et Q ?","Expression du travail des forces de pression pour une transformation monobare ? Isochore ?"],
+ exo:"Un gaz reçoit Q = +300 J lors d'une transformation monobare à p = 1,0×10⁵ Pa ; son volume augmente de ΔV = 1,5×10⁻³ m³. 1) Calculer le travail des forces de pression. 2) En déduire ΔU. 3) Le gaz s'est-il réchauffé ou refroidi ?",
+ corr:"1) W = -p·ΔV = -150 J (le gaz fournit du travail en se dilatant). 2) ΔU = W + Q = +150 J. 3) L'énergie interne augmente : le gaz s'est réchauffé."},
+{date:"Sam 2 janv", chapter:"Synthèse mécanique",
+ questions:["Reprenez votre exercice d'étude de mouvement (parachutiste ou projectile) : rédigez de mémoire le bilan des forces et les équations obtenues.","Dans quelles situations le théorème de l'énergie cinétique et la deuxième loi de Newton donnent-elles le même résultat ? Lequel choisir ?","Refaites un schéma annoté complet : plan incliné, solide, forces, repère, axe, angle."],
+ exo:"Une bille de masse m = 100 g est lâchée sans vitesse initiale d'une hauteur h = 5,0 m. Elle atteint le sol à 8,0 m·s⁻¹. 1) Vitesse sans frottement ? 2) Travail des forces de frottement. 3) Commenter. (g = 9,8 m·s⁻²)",
+ corr:"1) v = √(2gh) = 9,9 m·s⁻¹. 2) W(f) = ½mv² - mgh = 3,2 - 4,9 = -1,7 J (travail résistant). 3) Les frottements ont dissipé 1,7 J en énergie thermique : l'énergie mécanique ne se conserve pas."},
+{date:"Dim 3 janv", chapter:"Grand tour de révision",
+ questions:["Sans regarder vos notes, listez les chapitres étudiés ce trimestre en physique puis en chimie, et notez de 1 à 3 votre aisance sur chacun.","Pour chaque chapitre noté 1 : relisez le résumé de cours, puis refaites LA question de cours qui vous bloque.","Préparez la rentrée : reprenez le dernier exercice d'entraînement fait en classe et vérifiez que vous savez encore le refaire seul."],
+ exo:"Mini-quiz éclair (réponses courtes, 10 minutes) : 1) Unité de la quantité de matière ? 2) Relation de conjugaison d'une lentille mince ? 3) Expression de vx pour un MRUA ? 4) Loi des gaz parfaits ? 5) Signe du travail du poids lors d'une descente ? 6) Symbole de l'avancement ? 7) Unité de la vergence ? 8) ΔU = ? pour un système monobare.",
+ corr:"1) La mole (mol). 2) 1/OA' - 1/OA = 1/f'. 3) vx(t) = a·t + vx(0). 4) pV = nRT. 5) Positif. 6) x. 7) La dioptrie (δ). 8) ΔU = W + Q. Moins de 6 bonnes réponses : retour aux chapitres concernés ; 6 ou plus : prêt(e) !"}
+];
+
+var store = JSON.parse(window.localStorage.getItem("fc-progress") || "{}");
+var unlocked = true;
+var app = document.getElementById("app");
+
+function save() { window.localStorage.setItem("fc-progress", JSON.stringify(store)); }
+var DAY = 24 * 3600 * 1000;
+
+function state(id) {
+  if (!store[id]) store[id] = { iv: 0, due: 0 };
+  return store[id];
+}
+function dueCount() {
+  var n = 0;
+  CARDS.forEach(function (c, i) { if (state(i).due <= Date.now()) n++; });
+  return n;
+}
+function learnedCount() {
+  var n = 0;
+  CARDS.forEach(function (c, i) { if (state(i).iv >= 7) n++; });
+  return n;
+}
+
+var view = "revise";
+var filter = "all";
+var current = null;
+var flipped = false;
+
+function dueList() {
+  var l = [];
+  CARDS.forEach(function (c, i) { if (state(i).due <= Date.now()) l.push(i); });
+  l.sort(function (a, b) { return state(a).due - state(b).due; });
+  if (filter !== "all") l = l.filter(function (i) { return CARDS[i].ch === filter; });
+  return l;
+}
+function nextUpcoming() {
+  var best = null, bd = Infinity;
+  CARDS.forEach(function (c, i) {
+    if (filter !== "all" && c.ch !== filter) return;
+    var d = state(i).due;
+    if (d > Date.now() && d < bd) { bd = d; best = i; }
+  });
+  return best;
+}
+
+function fmtDue(i) {
+  var d = state(i).due - Date.now();
+  if (d <= 0) return "à revoir";
+  if (d < DAY) return "dans " + Math.ceil(d / 3600000) + " h";
+  return "dans " + Math.round(d / DAY) + " j";
+}
+
+function rate(i, r) {
+  var s = state(i);
+  if (r === 1) { s.iv = 0; s.due = Date.now() + 10 * 60000; }
+  else if (r === 2) { s.iv = Math.max(1, s.iv * 1.2); s.due = Date.now() + s.iv * DAY; }
+  else if (r === 3) { s.iv = s.iv === 0 ? 1 : s.iv * 2; s.due = Date.now() + s.iv * DAY; }
+  else { s.iv = s.iv === 0 ? 3 : s.iv * 2.5; s.due = Date.now() + s.iv * DAY; }
+  save();
+  current = null; flipped = false;
+  render();
+}
+
+function render() {
+  var due = dueList();
+  var html = '<h1>Flashcards Colle · Physique-Chimie</h1><div class="sub">Répétition espacée : révisez ce qui arrive à échéance, l\'application replanifie pour vous.</div>';
+  html += '<div class="stats"><div class="stat"><b>' + due.length + '</b>à réviser aujourd\'hui</div><div class="stat"><b>' + CARDS.length + '</b>cartes</div><div class="stat"><b>' + learnedCount() + '</b>maîtrisées (≥ 7 j)</div></div>';
+  html += '<div class="tabs"><button class="' + (view === "revise" ? "on" : "") + '" data-v="revise">🎯 Réviser</button><button class="' + (view === "list" ? "on" : "") + '" data-v="list">📚 Toutes les cartes</button><button class="' + (view === "cal" ? "on" : "") + '" data-v="cal">🎄 Calendrier</button></div>';
+  var chs = [];
+  CARDS.forEach(function (c) { if (chs.indexOf(c.ch) === -1) chs.push(c.ch); });
+  html += '<div class="chips"><button class="chip ' + (filter === "all" ? "on" : "") + '" data-f="all">Tous</button>';
+  chs.forEach(function (c) { html += '<button class="chip ' + (filter === c ? "on" : "") + '" data-f="' + c + '">Ch ' + c + '</button>'; });
+  html += '</div>';
+
+  if (view === "cal") {
+    html += '<div class="sub">🎄 Calendrier de révisions de Noël (19 déc → 3 janv) · chaque jour : questions de cours + un petit exercice (20 à 30 min). C\'est un socle, pas un contrat : ajustez selon votre niveau. Les jours de fêtes sont libres !</div>';
+    html += '<div class="list">';
+    CAL.forEach(function (d) {
+      html += '<div class="item"><div class="ch">' + d.date + ' · ' + d.chapter + '</div><div class="q">📖 Questions de cours + ✏️ Exercice du jour</div><div class="a"><b>Questions de cours :</b><ol style="margin:6px 0 10px 18px;padding:0">' + d.questions.map(function (q) { return '<li>' + q + '</li>'; }).join('') + '</ol><b>Exercice :</b><br>' + d.exo + '<br><br><b>Corrigé (essayez d\'abord sans !) :</b><br>' + d.corr + '</div></div>';
+    });
+    html += '</div>';
+  } else if (view === "list") {
+    html += '<div class="list">';
+    CARDS.forEach(function (c, i) {
+      if (filter !== "all" && c.ch !== filter) return;
+      html += '<div class="item" data-item="' + i + '"><div class="ch">Ch ' + c.ch + (c.prio ? " · prioritaire" : "") + " · " + fmtDue(i) + '</div><div class="q">' + c.q + '</div><div class="a">' + c.a + '</div></div>';
+    });
+    html += '</div>';
+  } else {
+    if (current === null) {
+      if (due.length) { current = due[0]; flipped = false; }
+    }
+    if (current === null) {
+      var up = nextUpcoming();
+      html += '<div class="empty"><div>🎉 Tout est à jour pour cette sélection !</div>';
+      if (up !== null) html += '<div style="margin-top:8px;font-size:.85rem">Prochaine carte : ' + fmtDue(up) + '</div><button data-advance="' + up + '">Réviser à l\'avance</button>';
+      html += '</div>';
+    } else {
+      var c = CARDS[current];
+      html += '<div class="card" id="flip"><span class="tag ' + (c.prio ? "prio" : "norm") + '">Ch ' + c.ch + (c.prio ? " · prioritaire" : "") + '</span><span class="due">' + fmtDue(current) + '</span>';
+      if (!flipped) html += '<div class="front">' + c.q + '</div>';
+      else html += '<div class="back">' + c.a + '</div>';
+      html += '</div>';
+      html += '<div class="hint">' + (flipped ? "Comment avez-vous répondu ?" : "Cliquez sur la carte (ou barre espace) pour retourner") + '</div>';
+      if (flipped) {
+        html += '<div class="rate"><button class="r1" data-r="1">Encore</button><button class="r2" data-r="2">Difficile</button><button class="r3" data-r="3">Bien</button><button class="r4" data-r="4">Facile</button></div>';
+        html += '<div class="hint">Encore : revoir sous 10 min · Difficile : intervalle ×1,2 · Bien : ×2 · Facile : ×2,5</div>';
+      }
+    }
+  }
+  html += '<div class="foot"><button id="reset">Réinitialiser ma progression</button></div>';
+  app.innerHTML = html;
+  bind();
+}
+
+function bind() {
+  Array.prototype.forEach.call(document.querySelectorAll("[data-v]"), function (b) {
+    b.onclick = function () { view = b.dataset.v; current = null; flipped = false; render(); };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-f]"), function (b) {
+    b.onclick = function () { filter = b.dataset.f; current = null; flipped = false; render(); };
+  });
+  var flip = document.getElementById("flip");
+  if (flip) flip.onclick = function () { flipped = true; render(); };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-r]"), function (b) {
+    b.onclick = function () { rate(current, parseInt(b.dataset.r, 10)); };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-item]"), function (d) {
+    d.onclick = function () { d.classList.toggle("open"); };
+  });
+  var adv = document.querySelector("[data-advance]");
+  if (adv) adv.onclick = function () {
+    var i = parseInt(adv.dataset.advance, 10);
+    state(i).due = 0; save(); current = i; flipped = false; render();
+  };
+  var rst = document.getElementById("reset");
+  if (rst) rst.onclick = function () {
+    if (window.confirm("Réinitialiser toute la progression ?")) { store = {}; save(); current = null; render(); }
+  };
+}
+
+document.addEventListener("keydown", function (e) {
+  if (!unlocked || view !== "revise" || current === null) return;
+  if (e.key === " " && !flipped) { e.preventDefault(); flipped = true; render(); }
+  if (flipped && "1234".indexOf(e.key) !== -1) rate(current, parseInt(e.key, 10));
+});
+
+render();
+</script>
+</body>
+</html>
