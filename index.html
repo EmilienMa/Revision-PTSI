@@ -6,7 +6,6 @@
   <meta name="robots" content="noindex" />
   <title>Révisions Vacances — Physique-Chimie PTSI</title>
 
-  <!-- MathJax pour le rendu LaTeX ($...$, $$...$$, \vec, etc.) -->
   <script>
     window.MathJax = {
       tex: {
@@ -16,6 +15,9 @@
       },
       options: {
         skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      startup: {
+        typeset: false
       }
     };
   </script>
@@ -26,13 +28,10 @@
       --bg-top: #0f172a;
       --bg-mid: #1e1b4b;
       --bg-bot: #0f172a;
-      --card: rgba(30, 41, 59, 0.88);
-      --border: rgba(148, 163, 184, 0.22);
+      --card: rgba(30, 41, 59, 0.9);
+      --border: rgba(148, 163, 184, 0.24);
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --accent: #38bdf8;
-      --ok: #10b981;
-      --warn: #f59e0b;
     }
 
     * { box-sizing: border-box; }
@@ -56,12 +55,11 @@
       margin-bottom: 22px;
     }
 
-    .emoji-banner { font-size: 2.6rem; line-height: 1.1; margin-bottom: 8px; }
+    .emoji-banner { font-size: 2.5rem; line-height: 1.1; margin-bottom: 8px; }
     h1 { margin: 0; font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 800; }
     .subtitle { margin: 6px 0 0; color: #cbd5e1; font-size: 0.95rem; }
-    .lead { margin: 10px auto 0; max-width: 620px; color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
+    .lead { margin: 10px auto 0; max-width: 640px; color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
 
-    /* Navigation principale */
     .nav-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -89,7 +87,6 @@
       box-shadow: 0 8px 24px rgba(2, 132, 199, 0.25);
     }
 
-    /* Barre de progression */
     .progress-box { margin-bottom: 22px; }
     .progress-meta {
       display: flex;
@@ -112,7 +109,7 @@
       transition: width 0.35s ease;
     }
 
-    /* Grille Calendrier de l'Avent */
+    /* Calendrier */
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -137,7 +134,7 @@
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
       transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .door:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.36); }
+    .door:hover { transform: translateY(-3px) scale(1.02); }
     .door.physique { background: linear-gradient(135deg, #0ea5e9, #3730a3); }
     .door.chimie { background: linear-gradient(135deg, #10b981, #047857); }
     .door.done { box-shadow: 0 0 0 3px #fbbf24, 0 10px 22px rgba(0, 0, 0, 0.28); }
@@ -154,7 +151,7 @@
       padding: 2px 7px;
       border-radius: 999px;
     }
-    .door .day-num { font-size: 1.55rem; font-weight: 800; line-height: 1.1; text-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+    .door .day-num { font-size: 1.55rem; font-weight: 800; line-height: 1.1; }
     .door .day-sub { font-size: 0.75rem; opacity: 0.92; margin-top: 2px; }
 
     .door-special {
@@ -173,7 +170,7 @@
     }
     .door-special .sp-icon { font-size: 1.5rem; margin-bottom: 4px; }
 
-    /* Modale Calendrier */
+    /* Modale */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -201,7 +198,6 @@
       position: sticky;
       top: 0;
       background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(6px);
       border-bottom: 1px solid #e2e8f0;
       padding: 16px 22px;
       display: flex;
@@ -230,7 +226,6 @@
       cursor: pointer;
       padding: 0 4px;
     }
-    .close-btn:hover { color: #0f172a; }
 
     .modal-body { padding: 20px 22px 24px; }
     .modal-section { margin-bottom: 20px; }
@@ -283,7 +278,7 @@
     .done-btn.not-done { background: #059669; color: #fff; }
     .done-btn.is-done { background: #fef3c7; color: #92400e; }
 
-    /* Mode Flashcards */
+    /* Flashcards */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -321,7 +316,7 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       min-height: 230px;
-      padding: 36px 22px 26px;
+      padding: 38px 22px 26px;
       position: relative;
       display: flex;
       flex-direction: column;
@@ -338,6 +333,10 @@
       border-radius: 999px;
       background: rgba(14, 165, 233, 0.18);
       color: #7dd3fc;
+    }
+    .fc-tag.prio {
+      background: rgba(251, 191, 36, 0.2);
+      color: #fde68a;
     }
     .fc-due {
       position: absolute;
@@ -368,22 +367,25 @@
 
     .rate-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       margin-top: 14px;
+    }
+    @media (min-width: 560px) {
+      .rate-grid { grid-template-columns: repeat(4, 1fr); }
     }
     .rate-grid button {
       border: 0;
       border-radius: 10px;
-      padding: 11px 6px;
+      padding: 11px 8px;
       font-weight: 700;
       font-size: 0.85rem;
       cursor: pointer;
     }
-    .r1 { background: #7f1d1d; color: #fecaca; }
-    .r2 { background: #78350f; color: #fde68a; }
-    .r3 { background: #14532d; color: #bbf7d0; }
-    .r4 { background: #1e3a5f; color: #bfdbfe; }
+    .btn-difficile { background: #7f1d1d; color: #fecaca; }
+    .btn-assez-difficile { background: #78350f; color: #fde68a; }
+    .btn-assez-facile { background: #14532d; color: #bbf7d0; }
+    .btn-facile { background: #1e3a5f; color: #bfdbfe; }
 
     .empty-state {
       background: var(--card);
@@ -419,7 +421,6 @@
       cursor: pointer;
       margin-top: 8px;
     }
-    .reset-link:hover { color: #e2e8f0; }
   </style>
 </head>
 
@@ -430,19 +431,19 @@
       <h1>Programme de révisions — Physique-Chimie PTSI</h1>
       <p class="subtitle">Calendrier des vacances &amp; Flashcards à répétition espacée</p>
       <p class="lead">
-        Ouvrez une case du calendrier pour le travail du jour (questions de cours + exercice), ou passez en mode
-        <strong>Flashcards</strong> pour réviser les questions de colle selon votre courbe de l'oubli.
+        Ouvrez une case du calendrier pour le travail du jour, ou passez en mode <strong>Flashcards</strong>
+        (priorité sur les chapitres <strong>C4, 7, 8 et 9</strong>).
       </p>
     </header>
 
-    <div class="nav-tabs" role="tablist">
+    <div class="nav-tabs">
       <button id="tab-cal" class="nav-btn active" type="button">📅 Calendrier</button>
       <button id="tab-fc" class="nav-btn" type="button">🧠 Flashcards (Colle PTSI)</button>
     </div>
 
     <div class="progress-box">
       <div class="progress-meta">
-        <span id="prog-label">Progression du calendrier</span>
+        <span>Progression du calendrier</span>
         <span id="prog-value">0 / 12 jours (0%)</span>
       </div>
       <div class="progress-track">
@@ -450,10 +451,7 @@
       </div>
     </div>
 
-    <!-- VUE CALENDRIER -->
     <section id="view-cal"></section>
-
-    <!-- VUE FLASHCARDS -->
     <section id="view-fc" style="display: none;"></section>
 
     <footer>
@@ -462,7 +460,6 @@
     </footer>
   </div>
 
-  <!-- MODALE CALENDRIER -->
   <div id="modal-backdrop" class="modal-backdrop" aria-hidden="true">
     <div id="modal-card" class="modal-card" role="dialog" aria-modal="true">
       <div class="modal-head">
@@ -494,14 +491,18 @@
   </div>
 
   <script>
-    /* =========================================================================
-       1) LISTE DES 29 QUESTIONS DE COLLE PTSI (MODE FLASHCARDS)
-       ========================================================================= */
+    /* Chapitres prioritaires : C4, 7, 8, 9 */
+    var PRIORITY_CHAPTERS = ["C4", "7", "8", "9"];
+
+    function isPriorityChapter(ch) {
+      return PRIORITY_CHAPTERS.indexOf(ch) !== -1;
+    }
+
     var CARDS = [
       {
         ch: "1",
         q: "Ch. 1 — Établir la condition mathématique de réflexion totale.",
-        a: "À l'interface d'un milieu 1 d'indice $n_1$ vers un milieu 2 d'indice $n_2 < n_1$, la loi de Snell-Descartes donne $n_1 \\sin i_1 = n_2 \\sin i_2$. Comme $\\sin i_2 \\le 1$, il y a réflexion totale lorsque $\\frac{n_1}{n_2}\\sin i_1 > 1$, soit $\\sin i_1 > \\frac{n_2}{n_1}$, c'est-à-dire $i_1 > i_\\ell$ avec $\\sin i_\\ell = \\frac{n_2}{n_1}$."
+        a: "À l'interface d'un milieu 1 d'indice $n_1$ vers un milieu 2 d'indice $n_2 < n_1$, la loi de Snell-Descartes donne $n_1 \\sin i_1 = n_2 \\sin i_2$. Comme $\\sin i_2 \\le 1$, il y a réflexion totale lorsque $\\sin i_1 > \\frac{n_2}{n_1}$, soit $i_1 > i_\\ell$ avec $\\sin i_\\ell = \\frac{n_2}{n_1}$."
       },
       {
         ch: "4",
@@ -516,304 +517,221 @@
       {
         ch: "4",
         q: "Ch. 4 — Réponse du circuit $RC$ série à un échelon de tension : établir l'équation différentielle vérifiée par $u_C(t)$, montrer que $\\tau = RC$ est homogène à un temps, résoudre l'équation différentielle après avoir justifié la condition initiale.",
-        a: "Loi des mailles : $u_C + R i = E(t)$ avec $i = C\\frac{\\mathrm{d}u_C}{\\mathrm{d}t}$, d'où $\\tau\\frac{\\mathrm{d}u_C}{\\mathrm{d}t} + u_C = E$ avec $\\tau = RC$. Analyse dimensionnelle : $[R][C] = \\Omega\\cdot\\mathrm{F} = \\frac{\\mathrm{V}}{\\mathrm{A}}\\cdot\\frac{\\mathrm{A}\\cdot\\mathrm{s}}{\\mathrm{V}} = \\mathrm{s}$. Continuité de la charge/énergie $\\Rightarrow u_C(0^+) = u_C(0^-)$. Pour $t>0$ et $E$ constant : $u_C(t) = E + (u_C(0^+) - E)e^{-t/\\tau}$."
+        a: "Loi des mailles : $u_C + R i = E(t)$ avec $i = C\\frac{\\mathrm{d}u_C}{\\mathrm{d}t}$, d'où $\\tau\\frac{\\mathrm{d}u_C}{\\mathrm{d}t} + u_C = E$ avec $\\tau = RC$. Dimension : $[R][C] = \\Omega\\cdot\\mathrm{F} = \\frac{\\mathrm{V}}{\\mathrm{A}}\\cdot\\frac{\\mathrm{A}\\cdot\\mathrm{s}}{\\mathrm{V}} = \\mathrm{s}$. Continuité de la charge $\\Rightarrow u_C(0^+) = u_C(0^-)$. Pour $t>0$ et $E$ constant : $u_C(t) = E + (u_C(0^+) - E)e^{-t/\\tau}$."
       },
       {
         ch: "C1",
         q: "Ch. C1 — Définir les grandeurs intensives de composition : « concentration molaire volumique », « fraction molaire », « pression partielle ».",
-        a: "<b>Concentration molaire volumique</b> : $c_i = \\frac{n_i}{V}$ (en $\\mathrm{mol\\cdot L^{-1}}$ ou $\\mathrm{mol\\cdot m^{-3}}$). <b>Fraction molaire</b> : $x_i = \\frac{n_i}{n_{\\text{tot}}}$ (sans unité, $\\sum_i x_i = 1$). <b>Pression partielle</b> (mélange de gaz parfaits) : $P_i = x_i P_{\\text{tot}} = \\frac{n_i R T}{V}$, avec $\\sum_i P_i = P_{\\text{tot}}$."
+        a: "<b>Concentration molaire volumique</b> : $c_i = \\frac{n_i}{V}$ ($\\mathrm{mol\\cdot L^{-1}}$ ou $\\mathrm{mol\\cdot m^{-3}}$). <b>Fraction molaire</b> : $x_i = \\frac{n_i}{n_{\\text{tot}}}$ (sans unité, $\\sum_i x_i = 1$). <b>Pression partielle</b> (gaz parfaits) : $P_i = x_i P_{\\text{tot}} = \\frac{n_i R T}{V}$, avec $\\sum_i P_i = P_{\\text{tot}}$."
       },
       {
         ch: "5",
         q: "Ch. 5 — Donner l'équation différentielle d'un Oscillateur Harmonique (OH) sous forme canonique et la résoudre compte tenu des conditions initiales ($x(t=0)=A$ et $\\dot x(t=0)=v_0$). Caractériser l'évolution : amplitude, valeur moyenne, phase à l'origine, pulsation, période et fréquence propres.",
-        a: "Forme canonique : $\\ddot{x} + \\omega_0^2 x = 0$. Solution : $x(t) = A\\cos(\\omega_0 t) + \\frac{v_0}{\\omega_0}\\sin(\\omega_0 t) = X_m\\cos(\\omega_0 t + \\varphi)$ avec $X_m = \\sqrt{A^2 + (v_0/\\omega_0)^2}$ (amplitude), $\\langle x \\rangle = 0$ (valeur moyenne), $\\tan\\varphi = -\\frac{v_0}{A\\omega_0}$, $\\omega_0$ pulsation propre, $T_0 = \\frac{2\\pi}{\\omega_0}$ période propre, $f_0 = \\frac{1}{T_0}$ fréquence propre."
+        a: "Forme canonique : $\\ddot{x} + \\omega_0^2 x = 0$. Solution : $x(t) = A\\cos(\\omega_0 t) + \\frac{v_0}{\\omega_0}\\sin(\\omega_0 t) = X_m\\cos(\\omega_0 t + \\varphi)$ avec $X_m = \\sqrt{A^2 + (v_0/\\omega_0)^2}$, $\\langle x \\rangle = 0$, $\\tan\\varphi = -\\frac{v_0}{A\\omega_0}$, $\\omega_0$ pulsation propre, $T_0 = \\frac{2\\pi}{\\omega_0}$ période propre, $f_0 = \\frac{1}{T_0}$ fréquence propre."
       },
       {
         ch: "C2",
         q: "Ch. C2 — Influence de la température $T$ sur la constante de vitesse $k$ : énoncer la loi empirique d'Arrhénius. Expliquer comment déterminer la valeur de l'énergie d'activation d'une réaction chimique à partir de valeurs de $k$ à différentes températures.",
-        a: "Loi d'Arrhénius : $k(T) = A\\exp\\!\\left(-\\frac{E_a}{RT}\\right)$, avec $E_a$ énergie d'activation ($\\mathrm{J\\cdot mol^{-1}}$), $R$ constante des gaz parfaits et $A$ facteur pré-exponentiel. En linéarisant : $\\ln k = \\ln A - \\frac{E_a}{R}\\frac{1}{T}$. Tracer $\\ln k$ en fonction de $1/T$ donne une droite de pente $p = -\\frac{E_a}{R}$, d'où $E_a = -R\\cdot p$."
+        a: "Loi d'Arrhénius : $k(T) = A\\exp\\!\\left(-\\frac{E_a}{RT}\\right)$. Linéarisation : $\\ln k = \\ln A - \\frac{E_a}{R}\\frac{1}{T}$. Tracer $\\ln k$ en fonction de $1/T$ donne une droite de pente $p = -\\frac{E_a}{R}$, d'où $E_a = -R\\cdot p$."
       },
       {
         ch: "6",
         q: "Ch. 6 — Résoudre l'équation différentielle d'un oscillateur amorti : différencier les solutions en fonction du facteur de qualité. Pour le cas pseudo-périodique, introduire la pseudo-pulsation.",
-        a: "Équation canonique : $\\ddot{x} + \\frac{\\omega_0}{Q}\\dot{x} + \\omega_0^2 x = 0$. Équation caractéristique : $r^2 + \\frac{\\omega_0}{Q}r + \\omega_0^2 = 0$, $\\Delta = \\omega_0^2\\left(\\frac{1}{Q^2} - 4\\right)$.<br>• $Q > 1/2$ (<b>pseudo-périodique</b>) : $x(t) = e^{-\\omega_0 t/(2Q)}\\left[\\lambda\\cos(\\Omega t) + \\mu\\sin(\\Omega t)\\right]$ avec pseudo-pulsation $\\Omega = \\omega_0\\sqrt{1 - \\frac{1}{4Q^2}}$.<br>• $Q = 1/2$ (<b>critique</b>) : $x(t) = (\\lambda + \\mu t)e^{-\\omega_0 t}$.<br>• $Q < 1/2$ (<b>apériodique</b>) : somme de deux exponentielles décroissantes."
+        a: "Équation canonique : $\\ddot{x} + \\frac{\\omega_0}{Q}\\dot{x} + \\omega_0^2 x = 0$. $\\Delta = \\omega_0^2\\left(\\frac{1}{Q^2} - 4\\right)$.<br>• $Q > 1/2$ (<b>pseudo-périodique</b>) : $x(t) = e^{-\\omega_0 t/(2Q)}\\left[\\lambda\\cos(\\Omega t) + \\mu\\sin(\\Omega t)\\right]$ avec pseudo-pulsation $\\Omega = \\omega_0\\sqrt{1 - \\frac{1}{4Q^2}}$.<br>• $Q = 1/2$ (<b>critique</b>) : $x(t) = (\\lambda + \\mu t)e^{-\\omega_0 t}$.<br>• $Q < 1/2$ (<b>apériodique</b>) : somme de deux exponentielles décroissantes."
       },
       {
         ch: "7",
         q: "Ch. 7 — Décrire les systèmes de coordonnées cartésiennes, cylindriques et sphériques ainsi que les bases de projection associées. Exprimer le vecteur-position dans ces 3 bases.",
-        a: "• <b>Cartésiennes</b> $(x,y,z)$, base fixe $(\\vec{e}_x, \\vec{e}_y, \\vec{e}_z)$ : $\\overrightarrow{OM} = x\\vec{e}_x + y\\vec{e}_y + z\\vec{e}_z$.<br>• <b>Cylindriques</b> $(r,\\theta,z)$, base locale $(\\vec{e}_r, \\vec{e}_\\theta, \\vec{e}_z)$ : $\\overrightarrow{OM} = r\\vec{e}_r + z\\vec{e}_z$.<br>• <b>Sphériques</b> $(r,\\theta,\\varphi)$ ($\\theta$ polaire, $\\varphi$ azimutal), base locale $(\\vec{e}_r, \\vec{e}_\\theta, \\vec{e}_\\varphi)$ : $\\overrightarrow{OM} = r\\vec{e}_r$."
+        a: "• <b>Cartésiennes</b> $(x,y,z)$, base fixe $(\\vec{e}_x, \\vec{e}_y, \\vec{e}_z)$ : $\\overrightarrow{OM} = x\\vec{e}_x + y\\vec{e}_y + z\\vec{e}_z$.<br>• <b>Cylindriques</b> $(r,\\theta,z)$, base locale $(\\vec{e}_r, \\vec{e}_\\theta, \\vec{e}_z)$ : $\\overrightarrow{OM} = r\\vec{e}_r + z\\vec{e}_z$.<br>• <b>Sphériques</b> $(r,\\theta,\\varphi)$, base locale $(\\vec{e}_r, \\vec{e}_\\theta, \\vec{e}_\\varphi)$ : $\\overrightarrow{OM} = r\\vec{e}_r$."
       },
       {
         ch: "7",
         q: "Ch. 7 — Définir « vecteur déplacement élémentaire ». Exprimer à partir d'un schéma le déplacement élémentaire dans les systèmes de coordonnées cartésiennes ou sphériques (au choix du colleur). Définir « vecteur vitesse ». Établir l'expression du vecteur vitesse.",
-        a: "Déplacement élémentaire $\\mathrm{d}\\overrightarrow{OM}$ : variation infinitésimale du vecteur position entre $t$ et $t+\\mathrm{d}t$. Cartésiennes : $\\mathrm{d}\\overrightarrow{OM} = \\mathrm{d}x\\,\\vec{e}_x + \\mathrm{d}y\\,\\vec{e}_y + \\mathrm{d}z\\,\\vec{e}_z$. Sphériques : $\\mathrm{d}\\overrightarrow{OM} = \\mathrm{d}r\\,\\vec{e}_r + r\\mathrm{d}\\theta\\,\\vec{e}_\\theta + r\\sin\\theta\\,\\mathrm{d}\\varphi\\,\\vec{e}_\\varphi$. Vitesse : $\\vec{v}(M/\\mathcal{R}) = \\frac{\\mathrm{d}\\overrightarrow{OM}}{\\mathrm{d}t}$ (en divisant $\\mathrm{d}\\overrightarrow{OM}$ par $\\mathrm{d}t$)."
+        a: "Déplacement élémentaire $\\mathrm{d}\\overrightarrow{OM}$ : variation infinitésimale du vecteur position entre $t$ et $t+\\mathrm{d}t$. Cartésiennes : $\\mathrm{d}\\overrightarrow{OM} = \\mathrm{d}x\\,\\vec{e}_x + \\mathrm{d}y\\,\\vec{e}_y + \\mathrm{d}z\\,\\vec{e}_z$. Sphériques : $\\mathrm{d}\\overrightarrow{OM} = \\mathrm{d}r\\,\\vec{e}_r + r\\mathrm{d}\\theta\\,\\vec{e}_\\theta + r\\sin\\theta\\,\\mathrm{d}\\varphi\\,\\vec{e}_\\varphi$. Vitesse : $\\vec{v}(M/\\mathcal{R}) = \\frac{\\mathrm{d}\\overrightarrow{OM}}{\\mathrm{d}t}$."
       },
       {
         ch: "7",
         q: "Ch. 7 — Systèmes de coordonnées cylindriques : donner les expressions des dérivées temporelles des vecteurs unitaires $\\vec{e}_r$ et $\\vec{e}_\\theta$. En déduire l'expression des vecteurs vitesse et accélération.",
-        a: "$\\frac{\\mathrm{d}\\vec{e}_r}{\\mathrm{d}t} = \\dot{\\theta}\\vec{e}_\\theta$ et $\\frac{\\mathrm{d}\\vec{e}_\\theta}{\\mathrm{d}t} = -\\dot{\\theta}\\vec{e}_r$.<br>Vitesse : $\\vec{v} = \\dot{r}\\vec{e}_r + r\\dot{\\theta}\\vec{e}_\\theta + \\dot{z}\\vec{e}_z$.<br>Accélération : $\\vec{a} = \\frac{\\mathrm{d}\\vec{v}}{\\mathrm{d}t} = (\\ddot{r} - r\\dot{\\theta}^2)\\vec{e}_r + (r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta})\\vec{e}_\\theta + \\ddot{z}\\vec{e}_z$."
+        a: "$\\frac{\\mathrm{d}\\vec{e}_r}{\\mathrm{d}t} = \\dot{\\theta}\\vec{e}_\\theta$ et $\\frac{\\mathrm{d}\\vec{e}_\\theta}{\\mathrm{d}t} = -\\dot{\\theta}\\vec{e}_r$.<br>Vitesse : $\\vec{v} = \\dot{r}\\vec{e}_r + r\\dot{\\theta}\\vec{e}_\\theta + \\dot{z}\\vec{e}_z$.<br>Accélération : $\\vec{a} = (\\ddot{r} - r\\dot{\\theta}^2)\\vec{e}_r + (r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta})\\vec{e}_\\theta + \\ddot{z}\\vec{e}_z$."
       },
       {
         ch: "7",
         q: "Ch. 7 — Définir « vecteur accélération ». Démontrer l'expression du vecteur accélération en coordonnées cartésiennes et cylindriques à partir du vecteur vitesse. Définir mouvements « rectiligne », « circulaire », « uniforme ».",
-        a: "Accélération : $\\vec{a}(M/\\mathcal{R}) = \\frac{\\mathrm{d}\\vec{v}}{\\mathrm{d}t} = \\frac{\\mathrm{d}^2\\overrightarrow{OM}}{\\mathrm{d}t^2}$. En cartésiennes (base constante) : $\\vec{a} = \\ddot{x}\\vec{e}_x + \\ddot{y}\\vec{e}_y + \\ddot{z}\\vec{e}_z$ ; en cylindriques, on dérive $\\dot{r}\\vec{e}_r + r\\dot{\\theta}\\vec{e}_\\theta + \\dot{z}\\vec{e}_z$ avec la règle du produit. <b>Rectiligne</b> : trajectoire rectiligne ; <b>circulaire</b> : trajectoire circulaire ; <b>uniforme</b> : norme de la vitesse $\\|\\vec{v}\\|$ constante."
+        a: "Accélération : $\\vec{a} = \\frac{\\mathrm{d}\\vec{v}}{\\mathrm{d}t}$. Cartésiennes : $\\vec{a} = \\ddot{x}\\vec{e}_x + \\ddot{y}\\vec{e}_y + \\ddot{z}\\vec{e}_z$ ; cylindriques : dérivation de $\\vec{v}$ avec $\\frac{\\mathrm{d}\\vec{e}_r}{\\mathrm{d}t}$ et $\\frac{\\mathrm{d}\\vec{e}_\\theta}{\\mathrm{d}t}$. <b>Rectiligne</b> : trajectoire rectiligne ; <b>circulaire</b> : trajectoire circulaire ; <b>uniforme</b> : $\\|\\vec{v}\\|$ constante."
       },
       {
         ch: "7",
         q: "Ch. 7 — Définir « repère de Frenet » et préciser dans quel cas il peut être utile. Donner l'expression de la vitesse et de l'accélération dans le repère de Frenet pour une trajectoire plane.",
-        a: "Repère mobile $(\\vec{e}_t, \\vec{e}_n)$ attaché à $M$ sur une trajectoire curviligne : $\\vec{e}_t$ est unitaire tangent dans le sens du mouvement, $\\vec{e}_n$ est unitaire normal dirigé vers le centre de courbure. Utile pour décomposer accélération tangentielle et normale (trajectoire courbe, notamment circulaire). Pour une courbe plane : $\\vec{v} = v\\vec{e}_t$ et $\\vec{a} = \\frac{\\mathrm{d}v}{\\mathrm{d}t}\\vec{e}_t + \\frac{v^2}{\\mathcal{R}}\\vec{e}_n$ ($\\mathcal{R}$ rayon de courbure)."
+        a: "Repère mobile $(\\vec{e}_t, \\vec{e}_n)$ lié à $M$ : $\\vec{e}_t$ tangent dans le sens du mouvement, $\\vec{e}_n$ normal dirigé vers le centre de courbure. Utile pour séparer accélération tangentielle et normale sur une courbe. Trajectoire plane : $\\vec{v} = v\\vec{e}_t$ et $\\vec{a} = \\frac{\\mathrm{d}v}{\\mathrm{d}t}\\vec{e}_t + \\frac{v^2}{\\mathcal{R}}\\vec{e}_n$."
       },
       {
         ch: "8",
         q: "Ch. 8 — Définir « quantité de mouvement ». Énoncer les trois lois de Newton. Définir référentiel « galiléen ».",
-        a: "Quantité de mouvement : $\\vec{p} = m\\vec{v}$.<br>• <b>1re loi</b> : dans un référentiel galiléen, un système isolé ou pseudo-isolé ($\\sum\\vec{F}_{\\text{ext}}=\\vec{0}$) a un vecteur quantité de mouvement constant.<br>• <b>2e loi</b> : dans un référentiel galiléen, $\\frac{\\mathrm{d}\\vec{p}}{\\mathrm{d}t} = \\sum\\vec{F}_{\\text{ext}}$ (soit $m\\vec{a} = \\sum\\vec{F}_{\\text{ext}}$ à masse constante).<br>• <b>3e loi</b> : $\\vec{F}_{A/B} = -\\vec{F}_{B/A}$.<br><b>Référentiel galiléen</b> : référentiel où le principe d'inertie s'applique."
+        a: "Quantité de mouvement : $\\vec{p} = m\\vec{v}$.<br>• <b>1re loi</b> : dans un référentiel galiléen, $\\sum\\vec{F}_{\\text{ext}}=\\vec{0} \\Rightarrow \\vec{p}=\\text{cte}$.<br>• <b>2e loi</b> : dans un référentiel galiléen, $\\frac{\\mathrm{d}\\vec{p}}{\\mathrm{d}t} = \\sum\\vec{F}_{\\text{ext}}$.<br>• <b>3e loi</b> : $\\vec{F}_{A/B} = -\\vec{F}_{B/A}$.<br><b>Référentiel galiléen</b> : référentiel où le principe d'inertie s'applique."
       },
       {
         ch: "8",
         q: "Ch. 8 — Donner l'expression et/ou les propriétés de forces usuelles (*) : la force d'interaction gravitationnelle, le poids, la force d'interaction électrostatique, la tension d'un fil, la poussée d'Archimède, la force de frottements (traînée) exercée par un fluide. Représenter (lorsque c'est possible) les vecteurs forces.",
-        a: "• Gravitation : $\\vec{F}_{1/2} = -G\\frac{m_1 m_2}{r^2}\\vec{u}_{12}$ (attractive).<br>• Poids : $\\vec{P} = m\\vec{g}$ (vertical vers le bas).<br>• Électrostatique : $\\vec{F}_{1/2} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1 q_2}{r^2}\\vec{u}_{12}$.<br>• Tension d'un fil : dirigée le long du fil vers l'attache (fil inextensible, sans masse).<br>• Poussée d'Archimède : $\\vec{\\Pi} = -\\rho_{\\text{fluide}} V_{\\text{déplacé}}\\vec{g}$ (vertical vers le haut).<br>• Traînée fluide : opposée à la vitesse relative (ex. $-\\alpha\\vec{v}$ ou $-\\frac{1}{2}\\rho_{\\text{fluide}} C_x S v\\vec{v}$)."
+        a: "• Gravitation : $\\vec{F}_{1/2} = -G\\frac{m_1 m_2}{r^2}\\vec{u}_{12}$.<br>• Poids : $\\vec{P} = m\\vec{g}$ (vertical vers le bas).<br>• Électrostatique : $\\vec{F}_{1/2} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1 q_2}{r^2}\\vec{u}_{12}$.<br>• Tension d'un fil : le long du fil vers l'attache.<br>• Poussée d'Archimède : $\\vec{\\Pi} = -\\rho_{\\text{fluide}} V_{\\text{déplacé}}\\vec{g}$ (vertical vers le haut).<br>• Traînée fluide : opposée à la vitesse relative."
       },
       {
         ch: "9",
         q: "Ch. 9 — Mise en équation d'un circuit RLC série avec régime sinusoïdal (établir l'équation différentielle vérifiée par $u_c$) ; mise sous forme canonique et expression de la pulsation propre et du facteur de qualité. Définir régime sinusoïdal forcé (RSF) et donner l'expression de $u_c$ en RSF.",
-        a: "Loi des mailles : $u_c + R i + L\\frac{\\mathrm{d}i}{\\mathrm{d}t} = e(t)$ avec $i = C\\frac{\\mathrm{d}u_c}{\\mathrm{d}t}$ $\\Rightarrow \\frac{\\mathrm{d}^2 u_c}{\\mathrm{d}t^2} + \\frac{\\omega_0}{Q}\\frac{\\mathrm{d}u_c}{\\mathrm{d}t} + \\omega_0^2 u_c = \\omega_0^2 e(t)$, avec $\\omega_0 = \\frac{1}{\\sqrt{LC}}$ et $Q = \\frac{1}{RC\\omega_0} = \\frac{L\\omega_0}{R}$. En <b>RSF</b> (régime permanent établi après disparition du transitoire pour $e(t) = E_m\\cos(\\omega t)$), $u_c(t)$ est sinusoïdale de même pulsation $\\omega$ : $u_c(t) = U_{cm}\\cos(\\omega t + \\varphi)$."
+        a: "$\\frac{\\mathrm{d}^2 u_c}{\\mathrm{d}t^2} + \\frac{\\omega_0}{Q}\\frac{\\mathrm{d}u_c}{\\mathrm{d}t} + \\omega_0^2 u_c = \\omega_0^2 e(t)$, avec $\\omega_0 = \\frac{1}{\\sqrt{LC}}$ et $Q = \\frac{1}{RC\\omega_0} = \\frac{L\\omega_0}{R}$. En <b>RSF</b> (régime établi pour $e(t) = E_m\\cos(\\omega t)$) : $u_c(t) = U_{cm}\\cos(\\omega t + \\varphi)$."
       },
       {
         ch: "9",
         q: "Ch. 9 — Définir la représentation (= notation = grandeur) complexe associée à un signal réel. Définir l'impédance et l'admittance complexes. Établir les expressions de l'impédance complexe d'une résistance, d'une bobine et d'un condensateur. Comportements asymptotiques d'une bobine et d'un condensateur. Impédance équivalente à une association série et parallèle d'impédances. Formules des ponts diviseurs de tension / courant.",
-        a: "À $s(t) = S_m\\cos(\\omega t + \\varphi)$ on associe $\\underline{s}(t) = \\underline{S}e^{j\\omega t}$ avec amplitude complexe $\\underline{S} = S_m e^{j\\varphi}$ ($s(t) = \\operatorname{Re}(\\underline{s}(t))$). Impédance $\\underline{Z} = \\frac{\\underline{u}}{\\underline{i}}$, admittance $\\underline{Y} = \\frac{1}{\\underline{Z}}$. $\\underline{Z}_R = R$, $\\underline{Z}_L = jL\\omega$ (BF : fil ; HF : coupe-circuit), $\\underline{Z}_C = \\frac{1}{jC\\omega}$ (BF : coupe-circuit ; HF : fil). Série : $\\underline{Z}_{\\text{eq}} = \\sum \\underline{Z}_k$ ; parallèle : $\\underline{Y}_{\\text{eq}} = \\sum \\underline{Y}_k$. Pont diviseur de tension : $\\underline{u}_k = \\frac{\\underline{Z}_k}{\\sum \\underline{Z}_j}\\underline{u}$ ; de courant : $\\underline{i}_k = \\frac{\\underline{Y}_k}{\\sum \\underline{Y}_j}\\underline{i}$."
+        a: "$s(t) = S_m\\cos(\\omega t + \\varphi) \\leftrightarrow \\underline{S} = S_m e^{j\\varphi}$. $\\underline{Z} = \\frac{\\underline{u}}{\\underline{i}}$, $\\underline{Y} = \\frac{1}{\\underline{Z}}$. $\\underline{Z}_R = R$, $\\underline{Z}_L = jL\\omega$ (BF : fil ; HF : coupe-circuit), $\\underline{Z}_C = \\frac{1}{jC\\omega}$ (BF : coupe-circuit ; HF : fil). Série : $\\sum\\underline{Z}_k$ ; parallèle : $\\sum\\underline{Y}_k$. Ponts diviseurs : $\\underline{u}_k = \\frac{\\underline{Z}_k}{\\sum\\underline{Z}_j}\\underline{u}$ ; $\\underline{i}_k = \\frac{\\underline{Y}_k}{\\sum\\underline{Y}_j}\\underline{i}$."
       },
       {
         ch: "9",
         q: "Ch. 9 — Définir « résonance », « fréquence / pulsation de résonance », « pulsation de coupure », « bande passante », « largeur de la bande passante ». Pour la résonance en intensité ou en vitesse des oscillateurs étudiés dans le cours, donner la relation entre le facteur de qualité $Q$, la pulsation propre $\\omega_0$ et la largeur de la bande passante $\\Delta\\omega$. Relier l'acuité d'une résonance au facteur de qualité.",
-        a: "<b>Résonance</b> : maximum d'amplitude en fonction de $\\omega$ (à $\\omega_r$ ou $f_r$). <b>Pulsations de coupure</b> $\\omega_{c1}, \\omega_{c2}$ : amplitude égale à $\\frac{A_{\\max}}{\\sqrt{2}}$ ($-3\\,\\mathrm{dB}$). <b>Bande passante</b> : intervalle $[\\omega_{c1}, \\omega_{c2}]$, de largeur $\\Delta\\omega = \\omega_{c2} - \\omega_{c1}$. Pour la résonance d'intensité (RLC série) ou de vitesse : $\\Delta\\omega = \\frac{\\omega_0}{Q}$. Plus $Q$ est grand, plus $\\Delta\\omega$ est faible : la résonance est plus <b>aiguë</b> (sélective)."
+        a: "<b>Résonance</b> : maximum d'amplitude en $\\omega$. <b>Pulsations de coupure</b> : amplitude égale à $\\frac{A_{\\max}}{\\sqrt{2}}$. <b>Bande passante</b> : $[\\omega_{c1}, \\omega_{c2}]$, largeur $\\Delta\\omega = \\omega_{c2} - \\omega_{c1}$. Résonance d'intensité ou de vitesse : $\\Delta\\omega = \\frac{\\omega_0}{Q}$. Plus $Q$ est grand, plus $\\Delta\\omega$ est petit : résonance plus <b>aiguë</b>."
       },
       {
         ch: "C3",
         q: "Ch. C3 — Savoir appliquer la méthode pour déterminer le schéma de Lewis de molécules ou d'ions choisis par le colleur.",
-        a: "1) Dénombrer les électrons de valence (en ajoutant/retranchant la charge pour un ion). 2) Choisir l'atome central (souvent le moins électronégatif hors H). 3) Former les liaisons simples du squelette. 4) Placer les doublets restants pour satisfaire la règle de l'octet (duet pour H), en commençant par les atomes périphériques puis l'atome central. 5) Former des liaisons multiples si l'octet de l'atome central est incomplet."
+        a: "1) Compter les électrons de valence (ajustés de la charge). 2) Choisir l'atome central. 3) Relier par liaisons simples. 4) Placer les doublets pour respecter l'octet (duet pour H) : périphériques puis central. 5) Créer des liaisons multiples si l'atome central n'a pas son octet."
       },
       {
         ch: "C3",
         q: "Ch. C3 — À partir du schéma de Lewis d'une molécule simple, donner sa géométrie et prévoir l'existence ou non d'un moment dipolaire permanent.",
-        a: "On applique VSEPR autour de l'atome central (répulsion des doublets liants et non liants, les doublets non liants repoussant davantage) : ex. $AX_4$ tétraédrique, $AX_3E$ pyramidal trigonal, $AX_2E_2$ coudé, $AX_2$ linéaire. Le moment dipolaire permanent $\\vec{p}$ est la somme vectorielle des moments de liaison : il est nul par symétrie (ex. $\\mathrm{CO_2}$, $\\mathrm{CH_4}$) ou non nul si les vecteurs ne se compensent pas (ex. $\\mathrm{H_2O}$, $\\mathrm{NH_3}$)."
+        a: "Géométrie par VSEPR autour de l'atome central. Moment dipolaire $\\vec{p}$ égal à la somme vectorielle des moments de liaison : nul si compensation par symétrie (apolaire), non nul sinon (polaire)."
       },
       {
         ch: "C3",
         q: "Ch. C3 — Donner l'expression du moment dipolaire d'un ensemble de deux charges opposées. Définir liaison covalente « polarisée » et exprimer son moment dipolaire. Donner l'expression du moment dipolaire d'une molécule (formée de plus de 2 atomes) et définir molécule « polaire » et « apolaire ».",
-        a: "Deux charges $-q$ et $+q$ séparées par $\\overrightarrow{NP}$ : $\\vec{p} = q\\overrightarrow{NP}$ (du pôle négatif vers le pôle positif). Liaison covalente polarisée : deux atomes d'électronégativités différentes portent des charges partielles $\\delta^-$ et $\\delta^+$, donnant $\\vec{p}_{\\text{liaison}} = \\delta\\overrightarrow{NP}$. Molécule polyatomique : $\\vec{p}_{\\text{mol}} = \\sum_i \\vec{p}_i$. <b>Polaire</b> si $\\|\\vec{p}_{\\text{mol}}\\| \\neq 0$, <b>apolaire</b> si $\\vec{p}_{\\text{mol}} = \\vec{0}$."
+        a: "Deux charges $-q$ et $+q$ séparées par $\\overrightarrow{NP}$ : $\\vec{p} = q\\overrightarrow{NP}$. Liaison polarisée : charges partielles $\\delta^-$ et $\\delta^+$ $\\Rightarrow \\vec{p}_{\\text{liaison}} = \\delta\\overrightarrow{NP}$. Molécule : $\\vec{p}_{\\text{mol}} = \\sum_i \\vec{p}_i$ (<b>polaire</b> si $\\vec{p}_{\\text{mol}} \\neq \\vec{0}$, <b>apolaire</b> si $\\vec{p}_{\\text{mol}} = \\vec{0}$)."
       },
       {
         ch: "C3",
         q: "Ch. C3 — Sur un exemple donné par le colleur, justifier l'évolution de propriétés physiques de corps purs en discutant des interactions intermoléculaires.",
-        a: "Plus les interactions intermoléculaires (Van der Waals : Keesom, Debye, London ; et liaisons hydrogène) sont intenses, plus il faut d'énergie pour séparer les entités, donc plus la température de fusion ou d'ébullition est élevée. Ex. : pour des alcanes, l'ébullition augmente avec la masse/taille (polarisation de London accrue) et diminue avec la ramification (surface de contact réduite) ; les liaisons hydrogène élèvent fortement la température d'ébullition."
+        a: "Des interactions intermoléculaires plus fortes (Van der Waals, liaisons hydrogène) exigent plus d'énergie pour séparer les entités et élèvent les températures de fusion/ébullition."
       },
       {
         ch: "C4",
         q: "Ch. C4 — Définir solides « amorphe », « cristallin », « semi-cristallin » ; « variétés allotropiques ». Décrire la structure d'un cristal parfait. Citer les écarts qu'il peut exister entre un cristal réel et un cristal parfait. Définir « population », « coordinence », « compacité » et « masse volumique ».",
-        a: "• <b>Amorphe</b> : pas d'ordre à grande distance. <b>Cristallin</b> : ordre périodique à grande distance. <b>Semi-cristallin</b> : coexistence de zones cristallines et amorphes. <b>Variétés allotropiques</b> : différentes formes cristallines d'un même élément.<br>• Cristal parfait = répétition périodique d'un motif sur un réseau ; écarts réels : surface, défauts ponctuels (lacunes, interstitiels), dislocations, joints de grains.<br>• <b>Population</b> $Z$ : nb d'entités par maille. <b>Coordinence</b> : nb de plus proches voisins. <b>Compacité</b> $C = \\frac{V_{\\text{entités dans maille}}}{V_{\\text{maille}}}$. <b>Masse volumique</b> $\\rho = \\frac{Z M}{\\mathcal{N}_A V_{\\text{maille}}}$."
+        a: "<b>Amorphe</b> : sans ordre à grande distance ; <b>cristallin</b> : ordre périodique à grande distance ; <b>semi-cristallin</b> : zones cristallines et amorphes ; <b>variétés allotropiques</b> : formes cristallines d'un même élément. Cristal réel : surface, défauts ponctuels, dislocations, joints de grains. <b>Population</b> $Z$, <b>coordinence</b>, <b>compacité</b> $C$, <b>masse volumique</b> $\\rho = \\frac{Z M}{\\mathcal{N}_A V_{\\text{maille}}}$."
       },
       {
         ch: "C4",
         q: "Ch. C4 — Présenter ce qu'est la liaison métallique et le modèle de cristal métallique associé. Relier les propriétés macroscopiques des cristaux métalliques aux caractéristiques de la liaison métallique. Positionner les métaux et non métaux dans le tableau périodique. Définir rayon métallique.",
-        a: "Modèle métallique : cations fixes baignant dans un « gaz » d'électrons délocalisés (liaison non dirigée). Conséquences : bonne conductivité électrique/thermique, malléabilité/ductilité (glissement de plans sans rupture nette). Métaux à gauche/centre du tableau, non-métaux en haut à droite. <b>Rayon métallique</b> $R$ : demi-distance entre deux atomes voisins en contact dans le cristal."
+        a: "Cations dans un nuage d'électrons délocalisés (liaison non dirigée) $\\Rightarrow$ conductivité, ductilité/malléabilité. Métaux à gauche/centre, non-métaux en haut à droite. <b>Rayon métallique</b> : demi-distance entre deux voisins en contact."
       },
       {
         ch: "C4",
         q: "Ch. C4 — Présenter ce qu'est le modèle des sphères dures et décrire les deux types d'empilements compacts.",
-        a: "Les atomes sont modélisés par des sphères dures tangentes. Un empilement est compact s'il réalise la compacité maximale ($C = \\frac{\\pi}{3\\sqrt{2}} \\simeq 0{,}74$, coordinence $12$) par superposition de plans compacts : alternance $ABAB\\dots$ (hexagonal compact HC) ou $ABCABC\\dots$ (cubique à faces centrées CFC)."
+        a: "Sphères dures tangentes ; compacité maximale $C = \\frac{\\pi}{3\\sqrt{2}} \\simeq 0{,}74$ (coordinence $12$) par superposition de plans compacts : $ABAB\\dots$ (HC) ou $ABCABC\\dots$ (CFC)."
       },
       {
         ch: "C4",
         q: "Ch. C4 — Présenter la structure cristalline Cubique Faces Centrées (CFC) : représentation, relation paramètre de maille - rayon, population, coordinence, compacité, expression de la masse volumique.",
-        a: "Entités aux 8 sommets et aux 6 centres des faces d'un cube d'arête $a$. Contact selon la diagonale de face : $4R = a\\sqrt{2} \\Rightarrow a = 2\\sqrt{2}R$. Population $Z = 8\\times\\frac{1}{8} + 6\\times\\frac{1}{2} = 4$. Coordinence : $12$. Compacité : $C = \\frac{4\\times\\frac{4}{3}\\pi R^3}{a^3} = \\frac{\\pi\\sqrt{2}}{6} \\simeq 0{,}74$. Masse volumique : $\\rho = \\frac{4M}{\\mathcal{N}_A a^3}$."
+        a: "8 sommets + 6 centres de faces. $4R = a\\sqrt{2} \\Rightarrow a = 2\\sqrt{2}R$. Population $Z = 4$, coordinence $12$, compacité $C = \\frac{\\pi\\sqrt{2}}{6} \\simeq 0{,}74$, $\\rho = \\frac{4M}{\\mathcal{N}_A a^3}$."
       },
       {
         ch: "C4",
         q: "Ch. C4 — Localiser, dénombrer les sites tétraédriques et octaédriques d'une maille CFC et déterminer leur habitabilité.",
-        a: "Dans une maille CFC d'arête $a$ et sphères de rayon $R$ :<br>• <b>8 sites tétraédriques</b> (centres des 8 octants, à $a\\sqrt{3}/4$ des sommets) : rayon maximal $r_T = R(\\sqrt{6}/2 - 1) \\simeq 0{,}225 R$.<br>• <b>4 sites octaédriques</b> (1 centre de maille + 12 milieux d'arêtes comptés pour $1/4$) : rayon maximal $r_O = R(\\sqrt{2} - 1) \\simeq 0{,}414 R$."
+        a: "<b>8 sites tétraédriques</b> ($r_T \\le R(\\sqrt{6}/2 - 1) \\simeq 0{,}225R$) ; <b>4 sites octaédriques</b> ($r_O \\le R(\\sqrt{2} - 1) \\simeq 0{,}414R$)."
       },
       {
         ch: "C4",
         q: "Ch. C4 — Relier les caractéristiques de l'interaction ionique avec les propriétés macroscopiques des solides ioniques. Définir rayon ionique.",
-        a: "Interaction électrostatique intense et non dirigée entre cations et anions : températures de fusion élevées, dureté mais fragilité par clivage (décalage des plans mettant en regard des ions de même signe), solubilité fréquente dans l'eau, conduction à l'état fondu ou en solution. <b>Rayon ionique</b> : rayon effectif attribué à l'ion dans un modèle de sphères tangentes."
+        a: "Interaction électrostatique intense et non dirigée $\\Rightarrow$ fusion élevée, fragilité par clivage, conduction à l'état fondu/dissous. Rayon ionique : rayon effectif dans un modèle de sphères tangentes."
       },
       {
         ch: "C4",
         q: "Ch. C4 — Relier les caractéristiques des liaisons covalentes / des interactions de Van der Waals / des liaisons hydrogène avec les propriétés macroscopiques des solides covalents / moléculaires. Définir rayon covalent/ de Van der Waals.",
-        a: "• Solides covalents (diamant, $\\mathrm{SiO_2}$) : liaisons covalentes fortes et dirigées $\\Rightarrow$ très durs, haut point de fusion, isolants.<br>• Solides moléculaires : cohésion par Van der Waals et/ou liaisons hydrogène (plus faibles que liaisons covalentes/ioniques) $\\Rightarrow$ points de fusion généralement plus bas, souples.<br>• <b>Rayon covalent</b> : demi-distance entre deux atomes liés par covalence simple ; <b>rayon de Van der Waals</b> : demi-distance minimale d'approche entre deux atomes non liés."
+        a: "Solides covalents : liaisons fortes et dirigées (durs, fusion élevée). Solides moléculaires : Van der Waals / liaisons hydrogène (fusion plus basse). Rayon covalent : demi-distance de liaison ; rayon de Van der Waals : demi-distance minimale d'approche hors liaison."
       }
     ];
 
-    /* =========================================================================
-       2) CALENDRIER DES VACANCES — AJOUTEZ / MODIFIEZ VOS QUESTIONS & .TEX ICI
-       Astuce : Vous pouvez coller du LaTeX ($...$ ou $$...$$) dans "questions",
-       "exercise" et "correction" (en doublant les antislashs \\ en JS, ex: \\frac, \\vec).
-       ========================================================================= */
+    /* === AJOUTEZ / MODIFIEZ VOS QUESTIONS & ÉNONCÉS .TEX ICI === */
     var CALENDAR_DAYS = [
       {
-        day: "19",
-        date: "Sam 19 déc",
-        chapter: "Optique & Électrocinétique — Révisions",
-        theme: "physique",
-        questions: [
-          "<i>[À compléter avec votre liste de questions de cours — Jour 1]</i> Établir la condition de réflexion totale (Ch. 1).",
-          "Rappeler les relations $q(u)$ et $i(u)$ d'un condensateur ainsi que son énergie $\\mathcal{E}_e = \\frac{1}{2}Cu^2$ (Ch. 4)."
-        ],
-        exercise: "<i>[Collez ici votre énoncé .tex — Jour 1]</i> Exemple : Pour un circuit $RC$ série alimenté par un échelon $E$, vérifier que $\\tau = RC$ est homogène à un temps.",
-        correction: "<i>[Collez ici votre corrigé .tex — Jour 1]</i> $[RC] = [R][C] = \\Omega\\cdot\\mathrm{F} = \\mathrm{s}$."
+        day: "19", date: "Sam 19 déc", chapter: "Priorités C4, 7, 8, 9 — Jour 1", theme: "physique",
+        questions: ["<i>[Vos questions du jour 1]</i>", "Établir la condition de réflexion totale (Ch. 1)."],
+        exercise: "<i>[Collez ici votre énoncé .tex — Jour 1]</i>",
+        correction: "<i>[Collez ici votre corrigé .tex — Jour 1]</i>"
       },
       {
-        day: "20",
-        date: "Dim 20 déc",
-        chapter: "Électrocinétique & Chimie des solutions",
-        theme: "chimie",
-        questions: [
-          "<i>[À compléter — Jour 2]</i> Établir l'équation différentielle de $u_C(t)$ dans un circuit $RC$ série.",
-          "Définir concentration molaire volumique, fraction molaire et pression partielle (Ch. C1)."
-        ],
+        day: "20", date: "Dim 20 déc", chapter: "Cristallographie (C4) & Chimie", theme: "chimie",
+        questions: ["<i>[Vos questions du jour 2]</i>"],
         exercise: "<i>[Collez ici votre énoncé .tex — Jour 2]</i>",
         correction: "<i>[Collez ici votre corrigé .tex — Jour 2]</i>"
       },
       {
-        day: "21",
-        date: "Lun 21 déc",
-        chapter: "Oscillateur harmonique & Cinétique chimique",
-        theme: "physique",
-        questions: [
-          "<i>[À compléter — Jour 3]</i> Résoudre $\\ddot{x} + \\omega_0^2 x = 0$ avec $x(0)=A$ et $\\dot{x}(0)=v_0$.",
-          "Énoncer la loi d'Arrhénius et la méthode de détermination graphique de $E_a$ (Ch. C2)."
-        ],
+        day: "21", date: "Lun 21 déc", chapter: "Cinématique (Ch. 7)", theme: "physique",
+        questions: ["<i>[Vos questions du jour 3]</i>"],
         exercise: "<i>[Collez ici votre énoncé .tex — Jour 3]</i>",
         correction: "<i>[Collez ici votre corrigé .tex — Jour 3]</i>"
       },
       {
-        day: "22",
-        date: "Mar 22 déc",
-        chapter: "Oscillateur amorti",
-        theme: "physique",
-        questions: [
-          "<i>[À compléter — Jour 4]</i> Discuter les régimes d'un oscillateur amorti selon $Q$ et définir la pseudo-pulsation $\\Omega$."
-        ],
+        day: "22", date: "Mar 22 déc", chapter: "Dynamique (Ch. 8)", theme: "physique",
+        questions: ["<i>[Vos questions du jour 4]</i>"],
         exercise: "<i>[Collez ici votre énoncé .tex — Jour 4]</i>",
         correction: "<i>[Collez ici votre corrigé .tex — Jour 4]</i>"
       },
       {
-        day: "23",
-        date: "Mer 23 déc",
-        chapter: "Cinématique — Coordonnées & Frenet",
-        theme: "physique",
-        questions: [
-          "<i>[À compléter — Jour 5]</i> Donner $\\frac{\\mathrm{d}\\vec{e}_r}{\\mathrm{d}t}$ et $\\frac{\\mathrm{d}\\vec{e}_\\theta}{\\mathrm{d}t}$, puis $\\vec{v}$ et $\\vec{a}$ en cylindriques."
-        ],
+        day: "23", date: "Mer 23 déc", chapter: "RSF & Résonance (Ch. 9)", theme: "physique",
+        questions: ["<i>[Vos questions du jour 5]</i>"],
         exercise: "<i>[Collez ici votre énoncé .tex — Jour 5]</i>",
         correction: "<i>[Collez ici votre corrigé .tex — Jour 5]</i>"
       },
       {
-        day: "26",
-        date: "Sam 26 déc",
-        chapter: "Dynamique newtonienne & Forces usuelles",
-        theme: "physique",
-        questions: [
-          "<i>[À compléter — Jour 6]</i> Énoncer les trois lois de Newton et définir un référentiel galiléen."
-        ],
+        day: "26", date: "Sam 26 déc", chapter: "Révisions C4 & 7", theme: "chimie",
+        questions: ["<i>[Vos questions du jour 6]</i>"],
         exercise: "<i>[Collez ici votre énoncé .tex — Jour 6]</i>",
         correction: "<i>[Collez ici votre corrigé .tex — Jour 6]</i>"
       },
       {
-        day: "27",
-        date: "Dim 27 déc",
-        chapter: "RSF, Impédances & Résonance",
-        theme: "physique",
-        questions: [
-          "<i>[À compléter — Jour 7]</i> Établir l'équation différentielle de $u_c$ en RLC série et relier $Q$, $\\omega_0$ et $\\Delta\\omega$."
-        ],
+        day: "27", date: "Dim 27 déc", chapter: "Révisions 8 & 9", theme: "physique",
+        questions: ["<i>[Vos questions du jour 7]</i>"],
         exercise: "<i>[Collez ici votre énoncé .tex — Jour 7]</i>",
         correction: "<i>[Collez ici votre corrigé .tex — Jour 7]</i>"
       },
       {
-        day: "28",
-        date: "Lun 28 déc",
-        chapter: "Structure des entités & Polarité",
-        theme: "chimie",
-        questions: [
-          "<i>[À compléter — Jour 8]</i> Déterminer le schéma de Lewis, la géométrie et le caractère polaire/apolaire d'une molécule."
-        ],
+        day: "28", date: "Lun 28 déc", chapter: "Chimie & Électrocinétique", theme: "chimie",
+        questions: ["<i>[Vos questions du jour 8]</i>"],
         exercise: "<i>[Collez ici votre énoncé .tex — Jour 8]</i>",
         correction: "<i>[Collez ici votre corrigé .tex — Jour 8]</i>"
       },
       {
-        day: "29",
-        date: "Mar 29 déc",
-        chapter: "Cristallographie — Bases & Empilements",
-        theme: "chimie",
-        questions: [
-          "<i>[À compléter — Jour 9]</i> Définir population, coordinence, compacité et masse volumique ; décrire HC et CFC."
-        ],
+        day: "29", date: "Mar 29 déc", chapter: "Oscillateurs", theme: "physique",
+        questions: ["<i>[Vos questions du jour 9]</i>"],
         exercise: "<i>[Collez ici votre énoncé .tex — Jour 9]</i>",
         correction: "<i>[Collez ici votre corrigé .tex — Jour 9]</i>"
       },
       {
-        day: "30",
-        date: "Mer 30 déc",
-        chapter: "Cristallographie — Sites & Solides",
-        theme: "chimie",
-        questions: [
-          "<i>[À compléter — Jour 10]</i> Localiser et dénombrer sites tétraédriques et octaédriques dans une maille CFC."
-        ],
+        day: "30", date: "Mer 30 déc", chapter: "Cristallographie approfondie", theme: "chimie",
+        questions: ["<i>[Vos questions du jour 10]</i>"],
         exercise: "<i>[Collez ici votre énoncé .tex — Jour 10]</i>",
         correction: "<i>[Collez ici votre corrigé .tex — Jour 10]</i>"
       },
       {
-        day: "2",
-        date: "Sam 2 janv",
-        chapter: "Synthèse Physique",
-        theme: "physique",
-        questions: [
-          "<i>[À compléter — Jour 11]</i> Reprendre les points clés de cinématique, dynamique et RLC."
-        ],
+        day: "2", date: "Sam 2 janv", chapter: "Synthèse Physique", theme: "physique",
+        questions: ["<i>[Vos questions du jour 11]</i>"],
         exercise: "<i>[Collez ici votre énoncé .tex — Jour 11]</i>",
         correction: "<i>[Collez ici votre corrigé .tex — Jour 11]</i>"
       },
       {
-        day: "3",
-        date: "Dim 3 janv",
-        chapter: "Synthèse Chimie & Bilan de rentrée",
-        theme: "chimie",
-        questions: [
-          "<i>[À compléter — Jour 12]</i> Revoir cinétique, Lewis/polarité et cristallographie avant la rentrée."
-        ],
+        day: "3", date: "Dim 3 janv", chapter: "Synthèse Chimie & Rentrée", theme: "chimie",
+        questions: ["<i>[Vos questions du jour 12]</i>"],
         exercise: "<i>[Collez ici votre énoncé .tex — Jour 12]</i>",
         correction: "<i>[Collez ici votre corrigé .tex — Jour 12]</i>"
       }
     ];
 
-    /* Disposition de la grille (cases de repos et étoile finale conservées) */
     var GRID_SLOTS = [
-      { type: "day", idx: 0 },
-      { type: "day", idx: 1 },
-      { type: "day", idx: 2 },
-      { type: "day", idx: 3 },
-      { type: "day", idx: 4 },
-      { type: "rest", icon: "🎄", text: "Pause fêtes" },
-      { type: "day", idx: 5 },
-      { type: "day", idx: 6 },
-      { type: "day", idx: 7 },
-      { type: "day", idx: 8 },
-      { type: "day", idx: 9 },
-      { type: "rest", icon: "✨", text: "31 déc — Repos" },
-      { type: "rest", icon: "🎉", text: "1er janv — Bonne année !" },
-      { type: "day", idx: 10 },
-      { type: "day", idx: 11 },
-      { type: "rest", icon: "⭐", text: "Prêt(e) pour la rentrée !" }
+      { type: "day", idx: 0 }, { type: "day", idx: 1 }, { type: "day", idx: 2 }, { type: "day", idx: 3 },
+      { type: "day", idx: 4 }, { type: "rest", icon: "🎄", text: "Pause fêtes" }, { type: "day", idx: 5 }, { type: "day", idx: 6 },
+      { type: "day", idx: 7 }, { type: "day", idx: 8 }, { type: "day", idx: 9 }, { type: "rest", icon: "✨", text: "31 déc — Repos" },
+      { type: "rest", icon: "🎉", text: "1er janv — Bonne année !" }, { type: "day", idx: 10 }, { type: "day", idx: 11 }, { type: "rest", icon: "⭐", text: "Prêt(e) pour la rentrée !" }
     ];
 
-    /* =========================================================================
-       3) ÉTAT LOCAL (COURBE DE L'OUBLI + CASES COCHÉES)
-       ========================================================================= */
     var DAY_MS = 24 * 3600 * 1000;
-    var STORAGE_FC = "ptsi-fc-srs-v1";
-    var STORAGE_CAL = "ptsi-cal-done-v1";
+    var STORAGE_FC = "ptsi-fc-srs-v2";
+    var STORAGE_CAL = "ptsi-cal-done-v2";
 
     var srsState = JSON.parse(localStorage.getItem(STORAGE_FC) || "{}");
     var doneDays = JSON.parse(localStorage.getItem(STORAGE_CAL) || "[]");
@@ -843,9 +761,6 @@
       document.getElementById("prog-fill").style.width = pct + "%";
     }
 
-    /* =========================================================================
-       4) RENDU CALENDRIER
-       ========================================================================= */
     function renderCalendar() {
       updateProgressBar();
       var html = '<div class="cal-grid">';
@@ -886,11 +801,7 @@
 
       document.getElementById("m-date").textContent = d.date;
       document.getElementById("m-title").textContent = d.chapter;
-
-      document.getElementById("m-questions").innerHTML = d.questions
-        .map(function (q) { return "<li>" + q + "</li>"; })
-        .join("");
-
+      document.getElementById("m-questions").innerHTML = d.questions.map(function (q) { return "<li>" + q + "</li>"; }).join("");
       document.getElementById("m-exercise").innerHTML = d.exercise;
 
       var corrBox = document.getElementById("m-correction");
@@ -911,11 +822,8 @@
       document.getElementById("modal-backdrop").classList.remove("open");
     }
 
-    /* =========================================================================
-       5) RENDU FLASHCARDS (RÉPÉTITION ESPACÉE)
-       ========================================================================= */
     function getCardState(idx) {
-      if (!srsState[idx]) srsState[idx] = { intervalDays: 0, ease: 2.3, reps: 0, due: 0 };
+      if (!srsState[idx]) srsState[idx] = { intervalDays: 0, reps: 0, due: 0 };
       return srsState[idx];
     }
 
@@ -926,56 +834,66 @@
         if (selectedChapter !== "all" && card.ch !== selectedChapter) return;
         if (getCardState(idx).due <= now) list.push(idx);
       });
-      // Priorité aux cartes en retard depuis plus longtemps
-      list.sort(function (a, b) { return getCardState(a).due - getCardState(b).due; });
+
+      /* Tri prioritaire : chapitres C4, 7, 8, 9 en premier, puis date d'échéance */
+      list.sort(function (a, b) {
+        var pa = isPriorityChapter(CARDS[a].ch) ? 0 : 1;
+        var pb = isPriorityChapter(CARDS[b].ch) ? 0 : 1;
+        if (pa !== pb) return pa - pb;
+        return getCardState(a).due - getCardState(b).due;
+      });
       return list;
     }
 
     function getNextUpcomingIndex() {
       var now = Date.now();
-      var bestIdx = null;
-      var bestDue = Infinity;
+      var candidates = [];
       CARDS.forEach(function (card, idx) {
         if (selectedChapter !== "all" && card.ch !== selectedChapter) return;
-        var d = getCardState(idx).due;
-        if (d > now && d < bestDue) { bestDue = d; bestIdx = idx; }
+        if (getCardState(idx).due > now) candidates.push(idx);
       });
-      return bestIdx;
+      if (!candidates.length) return null;
+      candidates.sort(function (a, b) {
+        var pa = isPriorityChapter(CARDS[a].ch) ? 0 : 1;
+        var pb = isPriorityChapter(CARDS[b].ch) ? 0 : 1;
+        if (pa !== pb) return pa - pb;
+        return getCardState(a).due - getCardState(b).due;
+      });
+      return candidates[0];
     }
 
     function formatDueLabel(idx) {
       var diff = getCardState(idx).due - Date.now();
       if (diff <= 0) return "À revoir maintenant";
       if (diff < DAY_MS) return "Dans " + Math.max(1, Math.round(diff / 3600000)) + " h";
-      return "Dans " + Math.max(1, Math.round(diff / DAY_MS)) + " j";
+      var days = Math.max(1, Math.round(diff / DAY_MS));
+      return "Dans " + days + (days > 1 ? " jours" : " jour");
     }
 
-    function rateCard(idx, quality) {
-      // quality : 1 = Encore (10 min), 2 = Difficile, 3 = Bien, 4 = Facile
+    /* level :
+       1 = Difficile (1 j puis x1.2)
+       2 = Assez difficile (2 j puis x1.6)
+       3 = Assez facile (4 j puis x2.2)
+       4 = Facile (7 j puis x2.8)
+    */
+    function rateCard(idx, level) {
       var st = getCardState(idx);
       var now = Date.now();
 
-      if (quality === 1) {
-        st.reps = 0;
-        st.intervalDays = 0;
-        st.ease = Math.max(1.3, st.ease - 0.2);
-        st.due = now + 10 * 60 * 1000;
+      if (st.reps === 0 || st.intervalDays === 0) {
+        if (level === 1) st.intervalDays = 1;
+        else if (level === 2) st.intervalDays = 2;
+        else if (level === 3) st.intervalDays = 4;
+        else st.intervalDays = 7;
       } else {
-        st.reps += 1;
-        if (quality === 2) {
-          st.ease = Math.max(1.3, st.ease - 0.15);
-          st.intervalDays = st.intervalDays === 0 ? 0.5 : Math.max(1, st.intervalDays * 1.2);
-        } else if (quality === 3) {
-          if (st.reps === 1) st.intervalDays = 1;
-          else if (st.reps === 2) st.intervalDays = 3;
-          else st.intervalDays = st.intervalDays * st.ease;
-        } else if (quality === 4) {
-          st.ease = Math.min(3.0, st.ease + 0.15);
-          if (st.reps === 1) st.intervalDays = 4;
-          else st.intervalDays = st.intervalDays * st.ease * 1.3;
-        }
-        st.due = now + st.intervalDays * DAY_MS;
+        if (level === 1) st.intervalDays = Math.max(1, st.intervalDays * 1.2);
+        else if (level === 2) st.intervalDays = st.intervalDays * 1.6;
+        else if (level === 3) st.intervalDays = st.intervalDays * 2.2;
+        else st.intervalDays = st.intervalDays * 2.8;
       }
+
+      st.reps += 1;
+      st.due = now + st.intervalDays * DAY_MS;
 
       persist();
       currentCardIdx = null;
@@ -1006,7 +924,7 @@
       html += '</div>';
 
       html += '<div class="chips">';
-      html += '<button type="button" class="chip ' + (selectedChapter === "all" ? "active" : "") + '" data-ch="all">Tous chapitres</button>';
+      html += '<button type="button" class="chip ' + (selectedChapter === "all" ? "active" : "") + '" data-ch="all">Tous (priorité C4, 7, 8, 9)</button>';
       chapters.forEach(function (ch) {
         html += '<button type="button" class="chip ' + (selectedChapter === ch ? "active" : "") + '" data-ch="' + ch + '">Ch. ' + ch + '</button>';
       });
@@ -1020,7 +938,7 @@
       if (currentCardIdx === null) {
         var nextIdx = getNextUpcomingIndex();
         html += '<div class="empty-state">';
-        html += '<div>🎉 Aucune question à échéance pour ce filtre.</div>';
+        html += '<div>🎉 Aucune question à échéance pour cette sélection.</div>';
         if (nextIdx !== null) {
           html += '<div style="margin-top:8px;font-size:0.84rem;color:#94a3b8;">Prochaine échéance : ' + formatDueLabel(nextIdx) + '</div>';
           html += '<button type="button" data-advance="' + nextIdx + '">Réviser la prochaine carte</button>';
@@ -1028,8 +946,9 @@
         html += '</div>';
       } else {
         var card = CARDS[currentCardIdx];
+        var prio = isPriorityChapter(card.ch);
         html += '<div id="fc-card" class="flashcard">';
-        html += '<span class="fc-tag">Chapitre ' + card.ch + '</span>';
+        html += '<span class="fc-tag ' + (prio ? "prio" : "") + '">Ch. ' + card.ch + (prio ? " · Prioritaire" : "") + '</span>';
         html += '<span class="fc-due">' + formatDueLabel(currentCardIdx) + '</span>';
         if (!isFlipped) {
           html += '<div class="fc-front">' + card.q + '</div>';
@@ -1037,14 +956,14 @@
           html += '<div class="fc-back">' + card.a + '</div>';
         }
         html += '</div>';
-        html += '<div class="fc-hint">' + (isFlipped ? "Évaluez votre restitution :" : "Cliquez sur la carte (ou Espace) pour afficher les repères de correction") + '</div>';
+        html += '<div class="fc-hint">' + (isFlipped ? "Comment avez-vous trouvé cette question ?" : "Cliquez sur la carte (ou Espace) pour afficher les repères") + '</div>';
 
         if (isFlipped) {
           html += '<div class="rate-grid">';
-          html += '<button type="button" class="r1" data-rate="1">Encore (10 min)</button>';
-          html += '<button type="button" class="r2" data-rate="2">Difficile</button>';
-          html += '<button type="button" class="r3" data-rate="3">Bien</button>';
-          html += '<button type="button" class="r4" data-rate="4">Facile</button>';
+          html += '<button type="button" class="btn-difficile" data-rate="1">Difficile</button>';
+          html += '<button type="button" class="btn-assez-difficile" data-rate="2">Assez difficile</button>';
+          html += '<button type="button" class="btn-assez-facile" data-rate="3">Assez facile</button>';
+          html += '<button type="button" class="btn-facile" data-rate="4">Facile</button>';
           html += '</div>';
         }
       }
@@ -1089,9 +1008,6 @@
       typesetMath();
     }
 
-    /* =========================================================================
-       6) ÉVÉNEMENTS GLOBAUX & INITIALISATION
-       ========================================================================= */
     function switchTab(tab) {
       activeTab = tab;
       document.getElementById("tab-cal").classList.toggle("active", tab === "cal");
@@ -1128,7 +1044,7 @@
     });
 
     document.getElementById("btn-reset").addEventListener("click", function () {
-      if (confirm("Réinitialiser l'avancement du calendrier et l'historique de répétition espacée ?")) {
+      if (confirm("Réinitialiser l'avancement du calendrier et l'historique de révision ?")) {
         srsState = {};
         doneDays = [];
         currentCardIdx = null;
