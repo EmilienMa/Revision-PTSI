@@ -355,7 +355,7 @@
      - true  : toutes les cases du calendrier sont débloquées pour vos tests
      - false : les cases ne peuvent être cochées qu'à partir de leur date
      ========================================================================= */
-  var MODE_TEST_PROF = true;
+  var MODE_TEST_PROF = false;
 
   /* =========================================================================
      CALENDRIER DES VACANCES
@@ -385,9 +385,9 @@
 <p><b>Question de cours : structure CFC.</b></p>
 <ul>
 <li><b>Représentation</b> : un atome à chaque sommet du cube et au centre de chacune des 6 faces.</li>
-</div>
+
   <img src="cfc_00001.svg" alt="cfc_00001.svg" style="flex: 0 1 220px; max-width: 100%; height: auto; border-radius: 10px;" />
-  </div>
+
 <li><b>Contact</b> selon la diagonale d'une face : $4R=a\sqrt2$, soit $a=2\sqrt2\,R$.</li>
 <li><b>Population</b> : $N=8\times\frac18+6\times\frac12=4$ atomes par maille : Les atomes au sommet comptent pour 1/8 et il y a 8 sommets, les atomes sur le centre des faces comptent pour 1/2 et il y a 6 faces.</li>
 <li><b>Coordinence</b> : $12$.</li>
@@ -481,7 +481,7 @@
 <ul>
 <li><b>Sites octaédriques</b> : centre du cube et milieu des 12 arêtes, soit $1+12\times\frac14=4$ sites par maille (un par atome).</li>
 <li><b>Sites tétraédriques</b> : centres des 8 petits cubes d'arête $a/2$. Soit $8$ sites par maille.</li>
-<li><b>Habitabilité octaédrique</b> : selon une arrête : $a=2r+2r_o$, donc $r_o=\dfrac a2-r=(\sqrt2-1)r\simeq0{,}414\,r$.</li>
+<li><b>Habitabilité octaédrique</b> : selon une arête : $a=2r+2r_o$, donc $r_o=\dfrac a2-r=(\sqrt2-1)r\simeq0{,}414\,r$.</li>
 <li><b>Habitabilité tétraédrique</b> : selon le quart de la diagonale de la maille, $\dfrac{a\sqrt3}4=r+r_t$, donc $r_t=\left(\dfrac{\sqrt3}{\sqrt{2}}-1\right)r\simeq0{,}225\,r$.</li>
 </ul>
 <p><b>Question de cours : liaison métallique.</b></p>
@@ -518,7 +518,7 @@ Ainsi : $y_{\max}=\dfrac{(v_0\sin\alpha)^2}{2g}$. Pour $32{,}6^\circ$ : $y_{\max
       chapter: "Cristallographie",
       theme: "chimie",
       questions: [
-        'Donner l\'expression de l\'impédance équivalente $\\underline{Z_{eq}}$ ) l\'association parallèle de $L$ et $C$. Exprimer $\\underline{u}$ en fonction de $\\underline{e}$, de $R$, $C$, $L$ et $\\omega$.<img src="schema_00001.svg" alt="schema_00001" style="max-width:100%; height:auto; display:block; margin:8px auto;">'
+        'Donner l\'expression de l\'impédance équivalente $\\underline{Z_{eq}}$ de l\'association parallèle de $L$ et $C$. Exprimer $\\underline{u}$ en fonction de $\\underline{e}$, de $R$, $C$, $L$ et $\\omega$.<img src="schema_00001.svg" alt="schema_00001" style="max-width:100%; height:auto; display:block; margin:8px auto;">'
       ],
       exercise: String.raw`
           <p><strong>💰 Décorer le sapin 🌲</strong></p>
@@ -543,7 +543,7 @@ Ainsi : $y_{\max}=\dfrac{(v_0\sin\alpha)^2}{2g}$. Pour $32{,}6^\circ$ : $y_{\max
 Pont diviseur de tension : $$\underline u=\dfrac{\underline Z_{eq}}{\underline Z_{eq}+R}\,\underline e=\dfrac{1}{1+\frac{R}{Z_{eq}}}\,\underline e=\dfrac{1}{1+jRC\omega+\frac{R}{jL\omega}}\underline e=\dfrac{1}{1+j\left(RC\omega-\frac{R}{L\omega}\right)}\underline e.$$.</p>
 <p><b>Exercice : décorer le sapin </b></p>
 <ol>
-<li>Population : $N=8\times\frac18+6\times\frac12=4$ atomes par maille. (On pense à justifier le caclul !)</li>
+<li>Population : $N=8\times\frac18+6\times\frac12=4$ atomes par maille. (On pense à justifier le calcul !)</li>
 <li>$\rho=\dfrac{N M}{\mathcal N_Aa^3}$ donne $a=\left(\dfrac{4M}{\rho\,\mathcal N_A}\right)^{1/3}=\left(\dfrac{4\times197}{19{,}3\times6{,}02\times10^{23}}\right)^{1/3}\simeq4{,}08\times10^{-8}\,\mathrm{cm}=408\,\mathrm{pm}$. Les atomes sont tangents selon la diagonale d'une face : $4R=a\sqrt2$, donc $R=\dfrac a{2\sqrt2}\simeq144\,\mathrm{pm}$.</li>
 <li>La valeur calculée ($144{,}2\,\mathrm{pm}$) coïncide avec la valeur expérimentale ($144\,\mathrm{pm}$, écart $\simeq0{,}1\,\%$) : l'hypothèse d'une structure CFC est cohérente avec les données (c'est une validation, pas une preuve).</li>
 </ol>
@@ -598,7 +598,7 @@ Pont diviseur de tension : $$\underline u=\dfrac{\underline Z_{eq}}{\underline Z
                 <img src="pendule.svg" alt="pendule" style="max-width:100%; height:auto; display:block; margin:8px auto;">
                 Le PFD donne : $m\vec a=\vec P+\vec T$.  $$\text{Soit, sur }\vec u_\theta:\ m\ell\ddot\theta=-mg\sin\theta\ \Rightarrow\ \ddot\theta+\frac g\ell\sin\theta=0,$$ $$\text{sur }\vec u_r:\ -m\ell\dot\theta^2=mg\cos\theta-T\ \Rightarrow\ T=mg\cos\theta+m\ell\dot\theta^2.$$</li>
               <li>En multipliant par $\dot\theta$ : $\dot\theta\ddot\theta+\dfrac g\ell\dot\theta\sin\theta=0$, soit $\dfrac{\mathrm d}{\mathrm dt}\left[\dfrac12\dot\theta^2-\dfrac g\ell\cos\theta\right]=0$. Avec $\dot\theta(0)=0$ et $\theta(0)=\theta_0$ : $$\dot\theta^2=\frac{2g}\ell\left(\cos\theta-\cos\theta_0\right)=\frac{2g}\ell\cos\theta\quad(\theta_0=90^\circ).$$ On reporte dans l'expression de $T$ : $$T(\theta)=mg\left(3\cos\theta-2\cos\theta_0\right)=3mg\cos\theta.$$</li>
-              <li>$T$ croît quand $\theta$ décroît (la boule descend) : elle est maximale en bas, pour $\theta=0$ : $T_{\max}=3mg\simeq19\,\mathrm N\gt T_r=12\,\mathrm N$. <b>Le fil rompt</b>, avant même que la boule atteigne le point le plus bas.</li>
+              <li>$T$ croît quand $\theta$ décroît (la boule descend) : elle est maximale en bas, pour $\theta=0$ : $T_{\max}=3mg\simeq19\,\mathrm N\gt T_r=15\,\mathrm N$. <b>Le fil rompt</b>, avant même que la boule atteigne le point le plus bas.</li>
               <li>La rupture a lieu quand $T(\theta_c)=T_r$ : $$\cos\theta_c=\frac{T_r}{3mg}\simeq0{,}63\ \Rightarrow\ \theta_c\simeq51^\circ.$$ La boule a donc tourné d'environ $39^\circ$ sous l'horizontale. Sa vitesse est $v=\ell\left|\dot\theta\right|=\sqrt{2g\ell\cos\theta_c}\simeq2{,}5\,\mathrm{m\cdot s^{-1}}$, dirigée suivant $\vec e_\theta$ ; la boule part ensuite en chute libre (mouvement parabolique).</li>
             </ol>
             <p><i>Remarque :</i> pour que le fil ne rompe pas dans ce lâcher, il faut $3mg\leq T_r$, soit $m\leq\dfrac{T_r}{3g}\simeq0{,}51\,\mathrm{kg}$.</p>
@@ -635,7 +635,7 @@ Pont diviseur de tension : $$\underline u=\dfrac{\underline Z_{eq}}{\underline Z
 <ul>
 <li><b>Sites octaédriques</b> : centre du cube et milieu des 12 arêtes, soit $1+12\times\frac14=4$ sites par maille (un par atome).</li>
 <li><b>Sites tétraédriques</b> : centres des 8 petits cubes d'arête $a/2$. Soit $8$ sites par maille.</li>
-<li><b>Habitabilité octaédrique</b> : selon une arrête : $a=2r+2r_o$, donc $r_o=\dfrac a2-r=(\sqrt2-1)r\simeq0{,}414\,r$.</li>
+<li><b>Habitabilité octaédrique</b> : selon une arête : $a=2r+2r_o$, donc $r_o=\dfrac a2-r=(\sqrt2-1)r\simeq0{,}414\,r$.</li>
 <li><b>Habitabilité tétraédrique</b> : selon le quart de la diagonale de la maille, $\dfrac{a\sqrt3}4=r+r_t$, donc $r_t=\left(\dfrac{\sqrt3}{\sqrt{2}}-1\right)r\simeq0{,}225\,r$.</li>
 </ul>
 <p><b>Exercice : étude d'une résonance.</b></p>
@@ -675,7 +675,7 @@ Pont diviseur de tension : $$\underline u=\dfrac{\underline Z_{eq}}{\underline Z
             <li>Estimer le nombre $N$ de ballons nécessaires au décollage de ce mobil-home.</li>
           </ol>
           <p>
-          <div>Si vous avez un peu de temps, vous pouvez faire ou refaire le n°4 ou 6 du TD9 le n°2 du TDC4.</div></p>
+          <div>Si vous avez un peu de temps, vous pouvez faire ou refaire le n°4 ou 6 du TD9 et le n°2 du TDC4.</div></p>
         `,
       correction: String.raw`
 <p><b>Question de cours : structure CFC.</b></p>
@@ -689,7 +689,7 @@ Pont diviseur de tension : $$\underline u=\dfrac{\underline Z_{eq}}{\underline Z
 </ul>
 <p><b>Question de cours : chute d'un grêlon, frottements linéaires.</b>
 Système : le grêlon (masse $m$) ; référentiel terrestre galiléen ; forces : le poids $m\vec g$ et le frottement $-\alpha\vec v$ (poussée d'Archimède négligée). Le PFD donne $$m\frac{\mathrm d\vec v}{\mathrm dt}=m\vec g-\alpha\vec v\iff\frac{\mathrm d\vec v}{\mathrm dt}+\frac{\vec v}{\tau}=\vec g,\qquad\tau=\frac m\alpha.$$
-Lorsque le régime permanent le vecteur vitesse devient constant et donc : $\vec v_{lim}=\tau\vec g$  </p>
+Lorsque le régime permanent est établi le vecteur vitesse devient constant et donc : $\vec v_{lim}=\tau\vec g$  </p>
 <p><b>Exercice : là-haut.</b></p>
 <p>Il s'agit ici d'un problème ouvert. Nous pouvons faire quelques hypothèses :</p>
 <ol>
@@ -702,13 +702,13 @@ Lorsque le régime permanent le vecteur vitesse devient constant et donc : $\vec
 <li>Référentiel terrestre supposé galiléen.</li>
 <li>Bilan des forces au décollage :
 <ul>
-<li>poids de la maison $\\vec P=M\\vec g=-Mg\\,\\vec u_z$ ;</li>
-<li>poids de l'hélium $\\vec P_{He}=-N\\frac43\\pi R^3\\mu_{\\mathrm{He}}\\,g\\,\\vec u_z$ ;</li>
-<li>poussée d'Archimède sur les $N$ ballons $\\vec \\Pi=N\\frac43\\pi R^3\\mu_{\\mathrm{air}}\\,g\\,\\vec u_z$ (celle sur la maison est négligée devant son poids).</li>
+<li>poids de la maison $\vec P=M\vec g=-Mg\,\vec u_z$ ;</li>
+<li>poids de l'hélium $\vec P_{He}=-N\frac43\pi R^3\mu_{\mathrm{He}}\,g\,\vec u_z$ ;</li>
+<li>poussée d'Archimède sur les $N$ ballons $\vec \Pi=N\frac43\\pi R^3\mu_{\mathrm{air}}\,g\,\vec u_z$ (celle sur la maison est négligée devant son poids).</li>
 </ul>
 </li>
 </ul>
-<p>D'après le PFD projeté sur $\\vec u_z$ : $$m_{\\text{système}}\\ddot z=N\\,\\frac43\\pi R^3\\left(\\mu_{\\mathrm{air}}-\\mu_{\\mathrm{He}}\\right)g-Mg\\ \\gt\\ 0\\ \\Rightarrow\\ N\\ \\gt\\ \\frac{3M}{4\\pi R^3\\left(\\mu_{\\mathrm{air}}-\\mu_{\\mathrm{He}}\\right)}.$$ Avec $M\\simeq3{,}6\\times10^3\\,\\mathrm{kg}$ et $R=1\\,\\mathrm m$ : $N\\simeq7{,}6\\times10^2$. En réalité, il y avait 609 ballons : notre estimation est du bon ordre de grandeur (le rayon qui redonne exactement 609 est $R\\simeq1{,}08\\,\\mathrm m$). Comme $N\\propto1/R^3$, une erreur de $10\\,\\%$ sur $R$ entraîne environ $30\\,\\%$ d'erreur sur $N$.</p>`
+<p>D'après le PFD projeté sur $\vec u_z$ : $$m_{\text{système}}\ddot z=N\,\frac43\pi R^3\left(\mu_{\mathrm{air}}-\mu_{\mathrm{He}}\right)g-Mg\ \gt\ 0\ \Rightarrow\ N\ \gt\ \frac{3M}{4\pi R^3\left(\mu_{\mathrm{air}}-\mu_{\mathrm{He}}\right)}.$$ Avec $M\simeq3{,}6\times10^3\,\mathrm{kg}$ et $R=1\,\mathrm m$ : $N\simeq7{,}6\times10^2$. En réalité, il y avait 609 ballons : notre estimation est du bon ordre de grandeur (le rayon qui redonne exactement 609 est $R\simeq1{,}08\,\mathrm m$). Comme $N\propto1/R^3$, une erreur de $10\,\%$ sur $R$ entraîne environ $30\,\%$ d'erreur sur $N$.</p>`
     },
 
 
@@ -735,9 +735,9 @@ Lorsque le régime permanent le vecteur vitesse devient constant et donc : $\vec
 <p><b>Question de cours : structure CFC.</b></p>
 <ul>
 <li><b>Représentation</b> : un atome à chaque sommet du cube et au centre de chacune des 6 faces.</li>
-</div>
+
   <img src="cfc_00001.svg" alt="cfc_00001.svg" style="flex: 0 1 220px; max-width: 100%; height: auto; border-radius: 10px;" />
-  </div>
+
 <li><b>Contact</b> selon la diagonale d'une face : $4R=a\sqrt2$, soit $a=2\sqrt2\,R$.</li>
 <li><b>Population</b> : $N=8\times\frac18+6\times\frac12=4$ atomes par maille : Les atomes au sommet comptent pour 1/8 et il y a 8 sommets, les atomes sur le centre des faces comptent pour 1/2 et il y a 6 faces.</li>
 <li><b>Coordinence</b> : $12$.</li>
@@ -887,7 +887,7 @@ ions $\mathrm{Cl^-}$ aux sommets et aux centres des faces (réseau CFC) ; ions $
 <ul>
 <li><b>Sites octaédriques</b> : centre du cube et milieu des 12 arêtes, soit $1+12\times\frac14=4$ sites par maille (un par atome).</li>
 <li><b>Sites tétraédriques</b> : centres des 8 petits cubes d'arête $a/2$. Soit $8$ sites par maille.</li>
-<li><b>Habitabilité octaédrique</b> : selon une arrête : $a=2r+2r_o$, donc $r_o=\dfrac a2-r=(\sqrt2-1)r\simeq0{,}414\,r$.</li>
+<li><b>Habitabilité octaédrique</b> : selon une arête : $a=2r+2r_o$, donc $r_o=\dfrac a2-r=(\sqrt2-1)r\simeq0{,}414\,r$.</li>
 <li><b>Habitabilité tétraédrique</b> : selon le quart de la diagonale de la maille, $\dfrac{a\sqrt3}4=r+r_t$, donc $r_t=\left(\dfrac{\sqrt3}{\sqrt{2}}-1\right)r\simeq0{,}225\,r$.</li>
 </ul>
 <p><b>Exercice : étude d'une résonance.</b></p>
@@ -930,12 +930,11 @@ Projection sur $\vec u_\theta$ : $m\ell\ddot\theta=-mg\sin\theta\ \Rightarrow\ \
 Pour de petits angles ($\sin\theta\simeq\theta$) : $\ddot\theta+\omega_0^2\theta=0$ avec $\omega_0=\sqrt{g/\ell}$, soit $\theta(t)=\theta_m\cos(\omega_0t+\varphi)$ et $T_0=2\pi\sqrt{\ell/g}$ (indépendante de $m$ et de l'amplitude). C'est l'équation de l'oscillateur harmonique $\ddot x+\omega_0^2x=0$ avec $\theta\leftrightarrow x$ ; l'approximation n'est valable que pour $\theta_m\ll1\,\mathrm{rad}$ </li></ul></p>
 <p><b>Questions 2 et 3 : impédances.</b> Bobine : $u=L\dfrac{\mathrm di}{\mathrm dt}$, donc $\underline Z_L=jL\omega$ ; BF : $\underline Z_L\to0$ (fil) ; HF : $|\underline Z_L|\to\infty$ (interrupteur ouvert). Condensateur : $i=C\dfrac{\mathrm du}{\mathrm dt}$, donc $\underline Z_C=\dfrac1{jC\omega}$ ; BF : $|\underline Z_C|\to\infty$ (interrupteur ouvert) ; HF : $\underline Z_C\to0$ (fil).</p>
 <p><b>Question 4 : </b> Soit $\Delta t$ le décalage temporel. <br> $$\varphi_{2/1}=\varphi_2-\varphi_1=+\omega\Delta t=+2\pi\frac{\Delta t}{T}.$$ si $s_2$ est en avance sur $s_1$   <br>
-$$\varphi_{2/1}=\varphi_2-\varphi_1=-\omega\Delta t=-2\pi\frac{\Delta t}{T}.$$ si $s_2$ est en avance sur $s_1$
+$$\varphi_{2/1}=\varphi_2-\varphi_1=-\omega\Delta t=-2\pi\frac{\Delta t}{T}.$$ si $s_2$ est en retard sur $s_1$
 </p>
 <p><b>Question de cours 5 : impédance équivalente et fonction de transfert.</b> </p>
 <p>Association parallèle de $R$ et $L$ : $$\dfrac{1}{\underline Z_{eq}}=\dfrac{1}{Z_{L}}+\dfrac{1}{R}=\dfrac{1}{jL\omega}+\dfrac{1}{R}$$ donc : $Z_{eq}=\dfrac{jRL\omega}{R+jL\omega}.$ (cette expression n'est pas utilisée pour la suite, il est plus simple d'utiliser $1/Z_{eq}$).
 Pont diviseur de tension : $$\underline u=\dfrac{\underline Z_{eq}}{\underline Z_{eq}+\underline{Z_C}}\,\underline e=\dfrac{1}{1+\frac{\underline{Z_C}}{Z_{eq}}}\,\underline e=\dfrac{1}{1-\frac{1}{LC\omega^2} - j\frac{1}{RC\omega}} \underline e$$</p>
-<ul>
     `
     },
     {
@@ -970,9 +969,8 @@ Pont diviseur de tension : $$\underline u=\dfrac{\underline Z_{eq}}{\underline Z
 <p><b>Question de cours : structure CFC.</b></p>
 <ul>
 <li><b>Représentation</b> : un atome à chaque sommet du cube et au centre de chacune des 6 faces.</li>
-</div>
+
   <img src="cfc_00001.svg" alt="cfc_00001.svg" style="flex: 0 1 220px; max-width: 100%; height: auto; border-radius: 10px;" />
-  </div>
 <li><b>Contact</b> selon la diagonale d'une face : $4R=a\sqrt2$, soit $a=2\sqrt2\,R$.</li>
 <li><b>Population</b> : $N=8\times\frac18+6\times\frac12=4$ atomes par maille : Les atomes au sommet comptent pour 1/8 et il y a 8 sommets, les atomes sur le centre des faces comptent pour 1/2 et il y a 6 faces.</li>
 <li><b>Coordinence</b> : $12$.</li>
@@ -983,7 +981,7 @@ Pont diviseur de tension : $$\underline u=\dfrac{\underline Z_{eq}}{\underline Z
 <ul>
 <li><b>Sites octaédriques</b> : centre du cube et milieu des 12 arêtes, soit $1+12\times\frac14=4$ sites par maille (un par atome).</li>
 <li><b>Sites tétraédriques</b> : centres des 8 petits cubes d'arête $a/2$. Soit $8$ sites par maille.</li>
-<li><b>Habitabilité octaédrique</b> : selon une arrête : $a=2r+2r_o$, donc $r_o=\dfrac a2-r=(\sqrt2-1)r\simeq0{,}414\,r$.</li>
+<li><b>Habitabilité octaédrique</b> : selon une arête : $a=2r+2r_o$, donc $r_o=\dfrac a2-r=(\sqrt2-1)r\simeq0{,}414\,r$.</li>
 <li><b>Habitabilité tétraédrique</b> : selon le quart de la diagonale de la maille, $\dfrac{a\sqrt3}4=r+r_t$, donc $r_t=\left(\dfrac{\sqrt3}{\sqrt{2}}-1\right)r\simeq0{,}225\,r$.</li>
 </ul>
 <p><b>Question de cours : solides ioniques.</b></p>
