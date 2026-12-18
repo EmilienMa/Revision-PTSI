@@ -303,7 +303,7 @@
   <div class="progress-box">
     <div class="progress-meta">
       <span>Progression du calendrier</span>
-      <span id="prog-value">0 / 12 jours (0%)</span>
+      <span id="prog-value">0 / 14 jours (0%)</span>
     </div>
     <div class="progress-track">
       <div id="prog-fill" class="progress-fill"></div>
@@ -391,7 +391,7 @@
 <li><b>Contact</b> selon la diagonale d'une face : $4R=a\sqrt2$, soit $a=2\sqrt2\,R$.</li>
 <li><b>Population</b> : $N=8\times\frac18+6\times\frac12=4$ atomes par maille : Les atomes au sommet comptent pour 1/8 et il y a 8 sommets, les atomes sur le centre des faces comptent pour 1/2 et il y a 6 faces.</li>
 <li><b>Coordinence</b> : $12$.</li>
-<li><b>Compacité</b> : $C=\dfrac{V_{occupe}}{V_{maille}}\dfrac{4\times\frac43\pi R^3}{a^3}=\dfrac{\pi\sqrt2}{6}\simeq0{,}74$.</li>
+<li><b>Compacité</b> : $C=\dfrac{V_{occupe}}{V_{maille}}=\dfrac{4\times\frac43\pi R^3}{a^3}=\dfrac{\pi\sqrt2}{6}\simeq0{,}74$.</li>
 <li><b>Masse volumique</b> : $\rho=\dfrac{N M}{\mathcal N_A\,a^3}=\dfrac{4M}{\mathcal N_A\,a^3}$.</li>
 </ul>
 <p><b>Exercice : schémas de Lewis.</b></p>
@@ -590,7 +590,7 @@ Pont diviseur de tension : $$\underline u=\dfrac{\underline Z_{eq}}{\underline Z
              <li> la tension du fil : $\vec T$
              </ul>
              </li> </ul>
-              <li> PFD à l'équilibre : $m\vec a=\vec 0=\vec P+\vec T$, d'où : $\vec T=-m\vec g$, soit : $T=mg\simeq6{,}3\,\mathrm N\lt T_r=12\,\mathrm N$ : le fil supporte la boule au repos.</li>
+              <li> PFD à l'équilibre : $m\vec a=\vec 0=\vec P+\vec T$, d'où : $\vec T=-m\vec g$, soit : $T=mg\simeq6{,}3\,\mathrm N\lt T_r=15\,\mathrm N$ : le fil supporte la boule au repos.</li>
               <li>
                Pour étudier le mouvement, on utilise une base polaire $(O, \vec u_r,\vec u_\theta)$. Dans cette base les expressions des forces sont :
                <ul> <li>le poids $m\vec g=mg\left(\cos\theta\,\vec u_r-\sin\theta\,\vec u_\theta\right)$ </li>
@@ -741,7 +741,7 @@ Lorsque le régime permanent est établi le vecteur vitesse devient constant et 
 <li><b>Contact</b> selon la diagonale d'une face : $4R=a\sqrt2$, soit $a=2\sqrt2\,R$.</li>
 <li><b>Population</b> : $N=8\times\frac18+6\times\frac12=4$ atomes par maille : Les atomes au sommet comptent pour 1/8 et il y a 8 sommets, les atomes sur le centre des faces comptent pour 1/2 et il y a 6 faces.</li>
 <li><b>Coordinence</b> : $12$.</li>
-<li><b>Compacité</b> : $C=\dfrac{V_{occupe}}{V_{maille}}\dfrac{4\times\frac43\pi R^3}{a^3}=\dfrac{\pi\sqrt2}{6}\simeq0{,}74$.</li>
+<li><b>Compacité</b> : $C=\dfrac{V_{occupe}}{V_{maille}}=\dfrac{4\times\frac43\pi R^3}{a^3}=\dfrac{\pi\sqrt2}{6}\simeq0{,}74$.</li>
 <li><b>Masse volumique</b> : $\rho=\dfrac{N M}{\mathcal N_A\,a^3}=\dfrac{4M}{\mathcal N_A\,a^3}$.</li>
 </ul>
         `
@@ -974,7 +974,7 @@ Pont diviseur de tension : $$\underline u=\dfrac{\underline Z_{eq}}{\underline Z
 <li><b>Contact</b> selon la diagonale d'une face : $4R=a\sqrt2$, soit $a=2\sqrt2\,R$.</li>
 <li><b>Population</b> : $N=8\times\frac18+6\times\frac12=4$ atomes par maille : Les atomes au sommet comptent pour 1/8 et il y a 8 sommets, les atomes sur le centre des faces comptent pour 1/2 et il y a 6 faces.</li>
 <li><b>Coordinence</b> : $12$.</li>
-<li><b>Compacité</b> : $C=\dfrac{V_{occupe}}{V_{maille}}\dfrac{4\times\frac43\pi R^3}{a^3}=\dfrac{\pi\sqrt2}{6}\simeq0{,}74$.</li>
+<li><b>Compacité</b> : $C=\dfrac{V_{occupe}}{V_{maille}}=\dfrac{4\times\frac43\pi R^3}{a^3}=\dfrac{\pi\sqrt2}{6}\simeq0{,}74$.</li>
 <li><b>Masse volumique</b> : $\rho=\dfrac{N M}{\mathcal N_A\,a^3}=\dfrac{4M}{\mathcal N_A\,a^3}$.</li>
 </ul>
 <p><b>Question de cours : sites interstitiels de la maille CFC.</b></p>
@@ -1086,10 +1086,17 @@ Pont diviseur de tension : $$\underline u=\dfrac{\underline Z_{eq}}{\underline Z
     typesetMath();
   }
 
+
   function openDayModal(idx) {
-    openModalIdx = idx;
     var d = CALENDAR_DAYS[idx];
     var unlocked = isDayUnlocked(d);
+
+    if (!unlocked) {
+      alert("🔒 Cette case sera disponible à partir du " + d.date + ".");
+      return;
+    }
+
+    openModalIdx = idx;
     var isDone = doneDays.indexOf(idx) !== -1;
 
     var pill = document.getElementById("m-pill");
@@ -1104,24 +1111,20 @@ Pont diviseur de tension : $$\underline u=\dfrac{\underline Z_{eq}}{\underline Z
     var corrBox = document.getElementById("m-correction");
     corrBox.innerHTML = "<strong>Corrigé :</strong> " + d.correction;
     corrBox.classList.remove("visible");
+    document.getElementById("m-corr-toggle").style.display = "";
     document.getElementById("m-corr-toggle").textContent = "👀 Voir le corrigé (essayez d'abord sans !)";
 
     var doneBtn = document.getElementById("m-done");
-    if (!unlocked) {
-      doneBtn.disabled = true;
-      doneBtn.className = "done-btn locked-btn";
-      doneBtn.textContent = "🔒 Case verrouillée — disponible à partir du " + d.date;
-    } else {
-      doneBtn.disabled = false;
-      doneBtn.className = "done-btn " + (isDone ? "is-done" : "not-done");
-      doneBtn.textContent = isDone
-              ? "⭐ Jour marqué comme fait (cliquer pour annuler)"
-              : "Marquer ce jour comme fait";
-    }
+    doneBtn.disabled = false;
+    doneBtn.className = "done-btn " + (isDone ? "is-done" : "not-done");
+    doneBtn.textContent = isDone
+            ? "⭐ Jour marqué comme fait (cliquer pour annuler)"
+            : "Marquer ce jour comme fait";
 
     document.getElementById("modal-backdrop").classList.add("open");
     typesetMath();
   }
+
 
   function closeDayModal() {
     openModalIdx = null;
