@@ -6,6 +6,7 @@
   <meta name="robots" content="noindex" />
   <title>Révisions Vacances — Physique-Chimie PTSI</title>
 
+  <!-- MathJax pour le rendu LaTeX ($...$ et $$...$$) -->
   <script>
     window.MathJax = {
       tex: {
@@ -28,7 +29,6 @@
       --bg-top: #0f172a;
       --bg-mid: #1e1b4b;
       --bg-bot: #0f172a;
-      --card: rgba(30, 41, 59, 0.9);
       --border: rgba(148, 163, 184, 0.24);
       --text: #f1f5f9;
       --muted: #94a3b8;
@@ -60,34 +60,20 @@
     .subtitle { margin: 6px 0 0; color: #cbd5e1; font-size: 0.95rem; }
     .lead { margin: 10px auto 0; max-width: 640px; color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
 
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 20px 0;
-    }
-
-    .nav-btn {
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.65);
-      color: var(--muted);
-      font-size: 0.95rem;
+    .prof-banner {
+      display: none;
+      margin: 12px auto 0;
+      max-width: 560px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      font-size: 0.8rem;
       font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .nav-btn:hover { color: var(--text); border-color: rgba(148, 163, 184, 0.45); }
-    .nav-btn.active {
-      background: linear-gradient(135deg, #0284c7, #059669);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.25);
-    }
-
-    .progress-box { margin-bottom: 22px; }
+    .progress-box { margin: 20px 0 22px; }
     .progress-meta {
       display: flex;
       justify-content: space-between;
@@ -132,12 +118,13 @@
       cursor: pointer;
       color: #fff;
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
     }
     .door:hover { transform: translateY(-3px) scale(1.02); }
     .door.physique { background: linear-gradient(135deg, #0ea5e9, #3730a3); }
     .door.chimie { background: linear-gradient(135deg, #10b981, #047857); }
     .door.done { box-shadow: 0 0 0 3px #fbbf24, 0 10px 22px rgba(0, 0, 0, 0.28); }
+    .door.locked { opacity: 0.68; }
 
     .door .icon-top { position: absolute; top: 10px; left: 12px; font-size: 1.4rem; }
     .door .badge-done {
@@ -185,7 +172,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 720px;
+      max-width: 740px;
       max-height: 90vh;
       overflow-y: auto;
       background: #ffffff;
@@ -241,6 +228,7 @@
       font-size: 0.92rem;
       line-height: 1.6;
       color: #1e293b;
+      overflow-x: auto;
     }
 
     .corr-toggle {
@@ -263,6 +251,7 @@
       line-height: 1.6;
       color: #1e293b;
       display: none;
+      overflow-x: auto;
     }
     .box-corr.visible { display: block; }
 
@@ -277,134 +266,7 @@
     }
     .done-btn.not-done { background: #059669; color: #fff; }
     .done-btn.is-done { background: #fef3c7; color: #92400e; }
-
-    /* Flashcards */
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .stat-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
-    }
-    .stat-box b { display: block; font-size: 1.2rem; color: #fff; }
-    .stat-box span { font-size: 0.78rem; color: var(--muted); }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-    .chip {
-      border: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.5);
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 0.76rem;
-      cursor: pointer;
-    }
-    .chip.active { background: #334155; color: #fff; border-color: #64748b; font-weight: 600; }
-
-    .flashcard {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      min-height: 230px;
-      padding: 38px 22px 26px;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .fc-tag {
-      position: absolute;
-      top: 12px;
-      left: 14px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(14, 165, 233, 0.18);
-      color: #7dd3fc;
-    }
-    .fc-tag.prio {
-      background: rgba(251, 191, 36, 0.2);
-      color: #fde68a;
-    }
-    .fc-due {
-      position: absolute;
-      top: 12px;
-      right: 14px;
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-    .fc-front {
-      font-size: 1.04rem;
-      line-height: 1.6;
-      font-weight: 500;
-      text-align: center;
-      color: #f8fafc;
-    }
-    .fc-back {
-      font-size: 0.92rem;
-      line-height: 1.62;
-      color: #cbd5e1;
-      text-align: left;
-    }
-    .fc-hint {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.78rem;
-      margin-top: 10px;
-    }
-
-    .rate-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 14px;
-    }
-    @media (min-width: 560px) {
-      .rate-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-    .rate-grid button {
-      border: 0;
-      border-radius: 10px;
-      padding: 11px 8px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-    .btn-difficile { background: #7f1d1d; color: #fecaca; }
-    .btn-assez-difficile { background: #78350f; color: #fde68a; }
-    .btn-assez-facile { background: #14532d; color: #bbf7d0; }
-    .btn-facile { background: #1e3a5f; color: #bfdbfe; }
-
-    .empty-state {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 40px 18px;
-      text-align: center;
-      color: #cbd5e1;
-    }
-    .empty-state button {
-      margin-top: 14px;
-      border: 0;
-      border-radius: 10px;
-      padding: 10px 18px;
-      background: #0284c7;
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .done-btn.locked-btn { background: #e2e8f0; color: #475569; cursor: not-allowed; }
 
     footer {
       margin-top: 34px;
@@ -425,652 +287,886 @@
 </head>
 
 <body>
-  <div class="container">
-    <header>
-      <div class="emoji-banner">🎄🔬</div>
-      <h1>Programme de révisions — Physique-Chimie PTSI</h1>
-      <p class="subtitle">Calendrier des vacances &amp; Flashcards à répétition espacée</p>
-      <p class="lead">
-        Ouvrez une case du calendrier pour le travail du jour, ou passez en mode <strong>Flashcards</strong>
-        (priorité sur les chapitres <strong>C4, 7, 8 et 9</strong>).
-      </p>
-    </header>
-
-    <div class="nav-tabs">
-      <button id="tab-cal" class="nav-btn active" type="button">📅 Calendrier</button>
-      <button id="tab-fc" class="nav-btn" type="button">🧠 Flashcards (Colle PTSI)</button>
+<div class="container">
+  <header>
+    <div class="emoji-banner">🙇 🗓️ 🎄️ </div>
+    <h1>Physique-Chimie PTSI</h1>
+    <p class="subtitle">Calendrier des vacances</p>
+    <p class="lead">
+      Ouvrez une case du calendrier pour accéder aux questions de cours, à l'exercice du jour et à son corrigé.
+    </p>
+    <div id="prof-banner" class="prof-banner">
+      🛠️ Mode aperçu professeur actif (toutes les cases sont débloquées — passez MODE_TEST_PROF à false avant publication)
     </div>
+  </header>
 
-    <div class="progress-box">
-      <div class="progress-meta">
-        <span>Progression du calendrier</span>
-        <span id="prog-value">0 / 12 jours (0%)</span>
-      </div>
-      <div class="progress-track">
-        <div id="prog-fill" class="progress-fill"></div>
-      </div>
+  <div class="progress-box">
+    <div class="progress-meta">
+      <span>Progression du calendrier</span>
+      <span id="prog-value">0 / 12 jours (0%)</span>
     </div>
-
-    <section id="view-cal"></section>
-    <section id="view-fc" style="display: none;"></section>
-
-    <footer>
-      <div>Bonnes fêtes et bonnes révisions — PTSI</div>
-      <button id="btn-reset" class="reset-link" type="button">Réinitialiser ma progression locale</button>
-    </footer>
-  </div>
-
-  <div id="modal-backdrop" class="modal-backdrop" aria-hidden="true">
-    <div id="modal-card" class="modal-card" role="dialog" aria-modal="true">
-      <div class="modal-head">
-        <div>
-          <span id="m-pill" class="pill physique">Physique</span>
-          <span id="m-date" class="modal-date"></span>
-          <h2 id="m-title"></h2>
-        </div>
-        <button id="m-close" class="close-btn" type="button" aria-label="Fermer">×</button>
-      </div>
-      <div class="modal-body">
-        <div class="modal-section">
-          <h3>📖 Questions de cours à réviser</h3>
-          <ol id="m-questions"></ol>
-        </div>
-        <div class="modal-section">
-          <h3>✏️ Exercice du jour</h3>
-          <div id="m-exercise" class="box-exo"></div>
-        </div>
-        <div class="modal-section">
-          <button id="m-corr-toggle" class="corr-toggle" type="button">
-            👀 Voir le corrigé (essayez d'abord sans !)
-          </button>
-          <div id="m-correction" class="box-corr"></div>
-        </div>
-        <button id="m-done" class="done-btn not-done" type="button">Marquer ce jour comme fait</button>
-      </div>
+    <div class="progress-track">
+      <div id="prog-fill" class="progress-fill"></div>
     </div>
   </div>
 
-  <script>
-    /* Chapitres prioritaires : C4, 7, 8, 9 */
-    var PRIORITY_CHAPTERS = ["C4", "7", "8", "9"];
+  <section id="view-cal"></section>
 
-    function isPriorityChapter(ch) {
-      return PRIORITY_CHAPTERS.indexOf(ch) !== -1;
+  <footer>
+    <div>Bonnes fêtes et bonnes révisions — PTSI</div>
+    <button id="btn-reset" class="reset-link" type="button">Réinitialiser ma progression locale</button>
+  </footer>
+</div>
+
+<div id="modal-backdrop" class="modal-backdrop" aria-hidden="true">
+  <div id="modal-card" class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div>
+        <span id="m-pill" class="pill physique">Physique</span>
+        <span id="m-date" class="modal-date"></span>
+        <h2 id="m-title"></h2>
+      </div>
+      <button id="m-close" class="close-btn" type="button" aria-label="Fermer">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <h3>📖 Questions de cours à réviser</h3>
+        <ol id="m-questions"></ol>
+      </div>
+      <div class="modal-section">
+        <h3>✏️ Exercice du jour</h3>
+        <div id="m-exercise" class="box-exo"></div>
+      </div>
+      <div class="modal-section">
+        <button id="m-corr-toggle" class="corr-toggle" type="button">
+          👀 Voir le corrigé (essayez d'abord sans !)
+        </button>
+        <div id="m-correction" class="box-corr"></div>
+      </div>
+      <button id="m-done" class="done-btn not-done" type="button">Marquer ce jour comme fait</button>
+    </div>
+  </div>
+</div>
+
+</body>
+<script>
+  /* =========================================================================
+     INTERRUPTEUR PROFESSEUR :
+     - true  : toutes les cases du calendrier sont débloquées pour vos tests
+     - false : les cases ne peuvent être cochées qu'à partir de leur date
+     ========================================================================= */
+  var MODE_TEST_PROF = true;
+
+  /* =========================================================================
+     CALENDRIER DES VACANCES
+     ========================================================================= */
+
+
+  var CALENDAR_DAYS = [
+    {
+      day: "19",
+      isoDate: "2026-12-19",
+      date: "Sam 19 déc",
+      chapter: "Premier jour des vacances : on commence tout doux",
+      theme: "chimie",
+      questions: [
+        "Définir « quantité de mouvement ». Énoncer les trois lois de Newton. Définir référentiel « galiléen ».",
+        "Présenter la structure cristalline Cubique Faces Centrées (CFC) : représentation, relation paramètre de maille - rayon, population, coordinence, compacité, expression de la masse volumique."
+      ],
+      exercise: 'Donner les schémas de Lewis de $\\mathrm{SiO_2}$ et $\\mathrm{CN^-}$.',
+      correction: String.raw`
+<p><b>Question de cours : mécanique newtonienne.</b> <b>Quantité de mouvement</b> d'un point matériel de masse $m$ et de vitesse $\vec v$ dans un référentiel $\mathcal R$ : $\vec p=m\vec v$ (en $\mathrm{kg\cdot m\cdot s^{-1}}$).</p>
+<ul>
+<li><b>1re loi (principe d'inertie)</b> : dans un référentiel galiléen, un point matériel isolé ou pseudo-isolé ($\sum\vec F_{\text{ext}}=\vec 0$) a un mouvement rectiligne uniforme : $\vec p=\overrightarrow{\text{cte}}$.</li>
+<li><b>2e loi (principe fondamental de la dynamique)</b> : dans un référentiel galiléen, $\dfrac{\mathrm d\vec p}{\mathrm dt}=\sum\vec F_{\text{ext}}$, soit $m\vec a=\sum\vec F_{\text{ext}}$ si la masse est constante.</li>
+<li><b>3e loi (actions réciproques)</b> : $\vec F_{A\to B}=-\vec F_{B\to A}$ ; ces deux forces ont la même droite d'action et des sens opposés.</li>
+</ul>
+<p><b>Référentiel galiléen</b> : référentiel dans lequel le principe d'inertie est vérifié. Tout référentiel en translation rectiligne uniforme par rapport à un référentiel galiléen l'est aussi. Le référentiel terrestre est galiléen en bonne approximation pour des durées courtes devant la période de rotation de la Terre.</p>
+<p><b>Question de cours : structure CFC.</b></p>
+<ul>
+<li><b>Représentation</b> : un atome à chaque sommet du cube et au centre de chacune des 6 faces.</li>
+</div>
+  <img src="cfc_00001.svg" alt="cfc_00001.svg" style="flex: 0 1 220px; max-width: 100%; height: auto; border-radius: 10px;" />
+  </div>
+<li><b>Contact</b> selon la diagonale d'une face : $4R=a\sqrt2$, soit $a=2\sqrt2\,R$.</li>
+<li><b>Population</b> : $N=8\times\frac18+6\times\frac12=4$ atomes par maille : Les atomes au sommet comptent pour 1/8 et il y a 8 sommets, les atomes sur le centre des faces comptent pour 1/2 et il y a 6 faces.</li>
+<li><b>Coordinence</b> : $12$.</li>
+<li><b>Compacité</b> : $C=\dfrac{V_{occupe}}{V_{maille}}\dfrac{4\times\frac43\pi R^3}{a^3}=\dfrac{\pi\sqrt2}{6}\simeq0{,}74$.</li>
+<li><b>Masse volumique</b> : $\rho=\dfrac{N M}{\mathcal N_A\,a^3}=\dfrac{4M}{\mathcal N_A\,a^3}$.</li>
+</ul>
+<p><b>Exercice : schémas de Lewis.</b></p>
+<ul>
+<li>$\mathrm{SiO_2}$ : $4+2\times6=16$ électrons de valence, soit $8$ doublets : $$\mathrm{|\overline{O}=Si=\overline{O}|}$$ Toutes les charges formelles sont nulles ; la molécule est linéaire (comme $\mathrm{CO_2}$). <i>Remarque :</i> la silice solide est en réalité un réseau covalent tridimensionnel de liaisons simples Si-O ; ce schéma est celui de la molécule isolée.</li>
+<li>$\mathrm{CN^-}$ : $4+5+1=10$ électrons de valence, soit $5$ doublets : $$\mathrm{^\ominus|C\equiv N|}$$ Charges formelles : $\mathrm N$ : $5-(2+3)=0$ ; $\mathrm C$ : $4-(2+3)=-1$. La charge négative est portée par le carbone.</li>
+</ul>
+        `
+    },
+    {
+      day: "20",
+      isoDate: "2026-12-20",
+      date: "Dim 20 déc",
+      chapter: "Physique ",
+      theme: "physique",
+      questions: [
+        "Définir « résonance », « fréquence / pulsation de résonance », « pulsation de coupure », « bande passante », « largeur de la bande passante ». Pour la résonance en intensité ou en vitesse des oscillateurs étudiés dans le cours, donner la relation entre le facteur de qualité $Q$, la pulsation propre $\\omega_0$ et la largeur de la bande passante $\\Delta\\omega$. Relier l'acuité d'une résonance au facteur de qualité.",
+        "Définir la représentation (= notation = grandeur) complexe associée à un signal réel. Définir l'impédance et l'admittance complexes. Établir les expressions de l'impédance complexe d'une résistance, d'une bobine et d'un condensateur. Comportements asymptotiques d'une bobine et d'un condensateur. Impédance équivalente à une association série et parallèle d'impédances. Formules des ponts diviseurs de tension / courant."
+      ],
+      exercise: `🛀 Pas d'exercice le dimanche 🤙 !`,
+      correction: String.raw`
+<p><b>Question de cours : résonance.</b></p>
+<ul>
+<li><b>Résonance</b> : phénomène par lequel l'amplitude de la réponse d'un oscillateur forcé passe par un maximum quand on fait varier la fréquence de l'excitation sinusoïdale. La <b>pulsation (fréquence) de résonance</b> $\omega_r$ ($f_r$) est la valeur pour laquelle ce maximum est atteint.</li>
+<li><b>Pulsations de coupure</b> $\omega_{c1}$ et $\omega_{c2}$ : pulsations pour lesquelles l'amplitude vaut $\dfrac{A_{\max}}{\sqrt2}$.</li>
+<li><b>Bande passante</b> : intervalle $[\omega_{c1},\omega_{c2}]$ ; <b>largeur</b> $\Delta\omega=\omega_{c2}-\omega_{c1}$.</li>
+<li><b>Relation</b> (résonance en intensité dans RLC série ou en vitesse) : $\Delta\omega=\dfrac{\omega_0}{Q}$, soit $Q=\dfrac{\omega_0}{\Delta\omega}$.</li>
+<li><b>Acuité</b> : plus $Q$ est grand, plus la bande passante est étroite devant $\omega_0$ : la résonance est aiguë ; un $Q$ faible donne une résonance floue.</li>
+</ul>
+<p><b>Question de cours : notation complexe et impédances.</b></p>
+<ul>
+<li><b>Représentation complexe</b> : à $s(t)=S_m\cos(\omega t+\varphi)$ on associe $\underline s(t)=\underline S\,e^{j\omega t}$ d'amplitude complexe $\underline S=S_m e^{j\varphi}$ ; $s=\mathrm{Re}(\underline s)$, $S_m=|\underline S|$, $\varphi=\arg\underline S$. Dériver par rapport au temps revient à multiplier par $j\omega$.</li>
+<li><b>Impédance</b> $\underline Z=\dfrac{\underline u}{\underline i}$ (en $\Omega$) ; <b>admittance</b> $\underline Y=\dfrac1{\underline Z}$ (en S).</li>
+<li>Résistance : $u=Ri$, donc $\underline Z_R=R$. Bobine : $u=L\dfrac{\mathrm di}{\mathrm dt}$, donc $\underline Z_L=jL\omega$. Condensateur : $i=C\dfrac{\mathrm du}{\mathrm dt}$, donc $\underline Z_C=\dfrac1{jC\omega}$.</li>
+<li><b>Comportements asymptotiques</b> : bobine, BF ($\omega\to0$) $\underline Z_L\to0$ : équivalente à un fil ; HF $|\underline Z_L|\to\infty$ : interrupteur ouvert. Condensateur, BF : interrupteur ouvert ; HF : fil.</li>
+<li><b>Associations</b> : en série $\underline Z_{eq}=\sum_k\underline Z_k$ ; en parallèle $\underline Y_{eq}=\sum_k\underline Y_k$.</li>
+<li><b>Ponts diviseurs</b> : tension (impédances en série) $\underline u_k=\dfrac{\underline Z_k}{\sum_j\underline Z_j}\,\underline u$ ; courant (branches en parallèle) $\underline i_k=\dfrac{\underline Y_k}{\sum_j\underline Y_j}\,\underline i$.</li>
+</ul>
+        `
+    },
+    {
+      day: "21",
+      isoDate: "2026-12-21",
+      date: "Lun 21 déc",
+      chapter: "Cristallographie et mécanique",
+      theme: "physique",
+      questions: [
+        "Localiser, dénombrer les sites tétraédriques et octaédriques d'une maille CFC et déterminer leur habitabilité.",
+        "Présenter ce qu'est la liaison métallique et le modèle de cristal métallique associé. Relier les propriétés macroscopiques des cristaux métalliques aux caractéristiques de la liaison métallique. Positionner les métaux et non métaux dans le tableau périodique. Définir rayon métallique."
+      ],
+      exercise: String.raw`
+          <p><strong>🎯 Entrainement de Mme Leroy 💪</strong></p>
+          <div>
+            La spécialité de Mme Leroy est le lancer d'objets en tout genre durant ses cours.
+            Craies et brosses étant ses objets de prédilection, elle a acquis au fil des années
+            une certaine expérience dans ce domaine. Avec l'âge, elle perd cependant un peu la
+            main et décide de profiter des vacances de Noël pour s'entraîner.
+          </div>
+          <div>
+            Elle se place à une distance horizontale $d = 5{,}0\,\mathrm{m}$ du tableau et lance une brosse
+            de masse $m = 100\,\mathrm{g}$ depuis une hauteur $h = 1{,}5\,\mathrm{m}$, avec une vitesse initiale
+            $v_0 = 8{,}0\,\mathrm{m\cdot s^{-1}}$ faisant un angle $\alpha$ avec l'horizontale.
+            Le centre de la cible est à la hauteur $H = 2{,}0\,\mathrm{m}$ et le plafond de la salle est à
+            $3{,}0\,\mathrm{m}$ du sol. On prend $g = 9{,}8\,\mathrm{m\cdot s^{-2}}$. La brosse est assimilée
+            à un point matériel, étudié dans un référentiel terrestre galiléen, avec une origine
+            $O$ au point de lancement, $\vec{e}_x$ horizontal vers le tableau et $\vec{e}_y$ vertical
+            ascendant. Dans les trois premières questions, on néglige les frottements de l'air.
+          </div>
+          <div>
+            <ol>
+              <li>Établir les équations horaires, puis l'équation de la trajectoire $y(x)$. On pourra utiliser la relation $1+\tan^2x=\dfrac{1}{\cos^2x}$</li>
+              <li>Déterminer les angles $\alpha$ permettant d'atteindre le centre de la cible.</li>
+              <li>Pour chaque solution, calculer la hauteur maximale atteinte. Conclure.</li>
+              <!--<li>On tient compte des frottements de l'air : force $\vec{F} = -\tfrac{1}{2}\rho S C_x v\,\vec{v}$
+              avec $\rho = 1{,}2\,\mathrm{kg\cdot m^{-3}}$, $S = 60\,\mathrm{cm^2}$ et $C_x = 1$. Comparer
+              l'ordre de grandeur de cette force au poids au moment du lancer. Peut-on négliger les
+              frottements ?</li>-->
+             <!-- <li>Sans calcul, la brosse arrive-t-elle au-dessus ou au-dessous du centre de la
+              cible ? Dans quel sens Mme Leroy doit-elle corriger son angle de tir ?</li>-->
+            </ol>
+          </div>
+          <p>
+          <div>Si vous avez un peu de temps, vous pouvez faire ou refaire le n°4 du TD8.</div></p>
+        `,
+      correction: String.raw`
+<p><b>Question de cours : sites interstitiels de la maille CFC.</b></p>
+<ul>
+<li><b>Sites octaédriques</b> : centre du cube et milieu des 12 arêtes, soit $1+12\times\frac14=4$ sites par maille (un par atome).</li>
+<li><b>Sites tétraédriques</b> : centres des 8 petits cubes d'arête $a/2$. Soit $8$ sites par maille.</li>
+<li><b>Habitabilité octaédrique</b> : selon une arrête : $a=2r+2r_o$, donc $r_o=\dfrac a2-r=(\sqrt2-1)r\simeq0{,}414\,r$.</li>
+<li><b>Habitabilité tétraédrique</b> : selon le quart de la diagonale de la maille, $\dfrac{a\sqrt3}4=r+r_t$, donc $r_t=\left(\dfrac{\sqrt3}{\sqrt{2}}-1\right)r\simeq0{,}225\,r$.</li>
+</ul>
+<p><b>Question de cours : liaison métallique.</b></p>
+<ul>
+<li><b>Modèle</b> : les électrons de valence sont <b>délocalisés</b> sur tout le cristal ; le cristal est un empilement compact de cations baignant dans un « gaz » (ou une « mer »)  d'électrons libres. La liaison est forte et non directionnelle.</li>
+<li><b>Propriétés</b> : bons conducteurs électrique et thermique (électrons mobiles) ; ductiles et malléables (des plans d'atomes glissent les uns sur les autres sans rompre la cohésion, car la liaison n'est pas directionnelle) ; éclat métallique (les électrons réfléchissent la lumière) ; températures de fusion en général élevées.</li>
+<li><b>Tableau périodique</b> : les métaux sont à gauche de la diagonale qui part du bore jusqu'au tellure. ; les non-métaux sont à droite de cette diagonale. Les éléments situés sur la diagonale sont les métalloïdes.</li>
+<li><b>Rayon métallique</b> : moitié de la distance entre les centres de deux atomes voisins tangents dans le cristal métallique.</li>
+</ul>
+<p><b>Exercice : entraînement de Mme Leroy.</b></p>
+<ol>
+<li> <ul>
+<li> Système : {brosse=M($m$)} ; </li>
+<li> référentiel terrestre galiléen ; </li>
+<li>bilan des forces : seule force : le poids $\vec P=m\vec g$. </li>
+<li> PFD : $m\vec a=m\vec g$.<br>
+Projection sur $\vec e_x$ et $\vec e_y$ :  $\ddot x=0$ et $\ddot y=-g$.<br>
+Avec $\dot x(0)=v_0\cos\alpha$ et $\dot y(0)=v_0\sin\alpha$, on obtient : $\dot x=V_0\cos\alpha$ et $\dot y=-gt+v_0\sin\alpha$.
+<br> De plus, $x(0)=y(0)=0$ d'où : $$x=v_0\cos\alpha\,t,\qquad y=-\tfrac{1}{2}gt^2+v_0\sin\alpha\,t.$$ <br>
+En exprimant $t$ en fonction de $x$: $$y(x)=x\tan\alpha-\dfrac{g\,x^2}{2v_0^2\cos^2\alpha}=x\tan\alpha-\dfrac{g\,x^2}{2v_0^2}\left(1+\tan^2\alpha\right).$$</li></ul></li>
+<li>Le centre de la cible est en $x=d$, $y=H-h=0{,}50\,\mathrm m$. On pose $T=\tan\alpha$ : $$\dfrac{gd^2}{2v_0^2}T^2-dT+\left(H-h+\frac{gd^2}{2v_0^2}\right)=0\ \Rightarrow\ 1{,}91\,T^2-5{,}0\,T+2{,}41=0.$$ Le discriminant vaut $\simeq6{,}5$, d'où $T\simeq0{,}64$ ou $T\simeq1{,}97$, soit $\alpha\simeq32{,}6^\circ$ ou $\alpha\simeq63{,}1^\circ$.</li>
+<li>La hauteur maximale au-dessus du point de lancement est atteinte à $t_s$, tel que $\dot y(t_s)=0$, d'où : $t_s=\dfrac{v_0\sin\alpha}{g} $ <br>
+Ainsi : $y_{\max}=\dfrac{(v_0\sin\alpha)^2}{2g}$. Pour $32{,}6^\circ$ : $y_{\max}\simeq0{,}95\,\mathrm m$, soit $2{,}45\,\mathrm m$ au-dessus du sol : la brosse passe sous le plafond. Pour $63{,}1^\circ$ : $y_{\max}\simeq2{,}6\,\mathrm m$, soit $4{,}1\,\mathrm m$ au-dessus du sol, plus haut que le plafond ($3{,}0\,\mathrm m$) : impossible. <b>Seul $\alpha\simeq32{,}6^\circ$ est réalisable.</b></li>
+<!--<li>$F\simeq\tfrac12\rho SC_xv_0^2=\tfrac12\times1{,}2\times6{,}0\times10^{-3}\times1\times8{,}0^2\simeq0{,}23\,\mathrm N$, à comparer au poids $mg\simeq0{,}98\,\mathrm N$ : $F/P\simeq0{,}23$, soit près du quart du poids. Les frottements ne sont donc pas négligeables. (De façon équivalente, $F/P=(v/v_\ell)^2$ avec $v_\ell=\sqrt{2mg/\rho SC_x}\simeq16{,}5\,\mathrm{m\cdot s^{-1}}$ la vitesse limite de chute de la brosse.)</li>
+<li>Les frottements ralentissent la brosse : elle arrive <b>plus bas</b> que le centre de la cible. Pour la solution retenue, augmenter $\alpha$ fait monter le point d'impact, car $\dfrac{\partial y}{\partial\tan\alpha}=d-\dfrac{gd^2\tan\alpha}{v_0^2}\simeq2{,}6\,\mathrm m\gt0$ : Mme Leroy doit tirer un peu plus haut (ou un peu plus fort).</li>
+-->
+</ol>
+        `
+    },
+    {
+      day: "22",
+      isoDate: "2026-12-22",
+      date: "Mar 22 déc",
+      chapter: "Cristallographie",
+      theme: "chimie",
+      questions: [
+        'Donner l\'expression de l\'impédance équivalente $\\underline{Z_{eq}}$ ) l\'association parallèle de $L$ et $C$. Exprimer $\\underline{u}$ en fonction de $\\underline{e}$, de $R$, $C$, $L$ et $\\omega$.<img src="schema_00001.svg" alt="schema_00001" style="max-width:100%; height:auto; display:block; margin:8px auto;">'
+      ],
+      exercise: String.raw`
+          <p><strong>💰 Décorer le sapin 🌲</strong></p>
+          <div>
+            Noël approche et le sapin n'est toujours pas décoré. En fouillant dans un carton, on tombe sur des décorations <em>en or pur</em> 🪎🎰 ! La question que, bien évidemment, tout le monde se pose est : « est-ce que la structure de cet or est bien cubique à faces centrées (CFC) ? »
+            On suppose dans toute la suite que la structure de l'or est CFC.
+          </div>
+
+          <div>
+            <ol>
+              <li>Déterminer la population $N$.</li>
+              <li>À l'aide des données, déterminer le rayon atomique de l'or.</li>
+              <li>La valeur expérimentale du rayon atomique de l'or est $r_{\mathrm{exp}} = 144\,\mathrm{pm}$. Conclure.</li>
+            </ol>
+            <p><strong>Données :</strong> $M_{\text{Au}} = 197\,\mathrm{g\cdot mol^{-1}}$ ; $\rho_{\text{Au}} = 19{,}3\,\mathrm{g\cdot cm^{-3}}$ ; $N_A = 6{,}02\times 10^{23}\,\mathrm{mol^{-1}}$</p>
+          </div>
+          <div>Si vous avez un peu de temps, vous pouvez faire ou refaire le n°4 du TDC4.</div></p>
+        `,
+      correction: String.raw`
+<p><b>Question de cours : impédance équivalente et fonction de transfert.</b> </p>
+<p>Association parallèle de $L$ et $C$ : $$\dfrac{1}{\underline Z_{eq}}=\dfrac{1}{Z_{C}}+\dfrac{1}{Z_L}=jC\omega+\dfrac{1}{jL\omega}$$ donc : $Z_{eq}=\dfrac{jL\omega}{1-LC\omega^2}.$ (cette expression n'est pas utilisée pour la suite, il est plus simple d'utiliser $1/Z_{eq}$).
+Pont diviseur de tension : $$\underline u=\dfrac{\underline Z_{eq}}{\underline Z_{eq}+R}\,\underline e=\dfrac{1}{1+\frac{R}{Z_{eq}}}\,\underline e=\dfrac{1}{1+jRC\omega+\frac{R}{jL\omega}}\underline e=\dfrac{1}{1+j\left(RC\omega-\frac{R}{L\omega}\right)}\underline e.$$.</p>
+<p><b>Exercice : décorer le sapin </b></p>
+<ol>
+<li>Population : $N=8\times\frac18+6\times\frac12=4$ atomes par maille. (On pense à justifier le caclul !)</li>
+<li>$\rho=\dfrac{N M}{\mathcal N_Aa^3}$ donne $a=\left(\dfrac{4M}{\rho\,\mathcal N_A}\right)^{1/3}=\left(\dfrac{4\times197}{19{,}3\times6{,}02\times10^{23}}\right)^{1/3}\simeq4{,}08\times10^{-8}\,\mathrm{cm}=408\,\mathrm{pm}$. Les atomes sont tangents selon la diagonale d'une face : $4R=a\sqrt2$, donc $R=\dfrac a{2\sqrt2}\simeq144\,\mathrm{pm}$.</li>
+<li>La valeur calculée ($144{,}2\,\mathrm{pm}$) coïncide avec la valeur expérimentale ($144\,\mathrm{pm}$, écart $\simeq0{,}1\,\%$) : l'hypothèse d'une structure CFC est cohérente avec les données (c'est une validation, pas une preuve).</li>
+</ol>
+        `
+    },
+    {
+      day: "23",
+      isoDate: "2026-12-23",
+      date: "Mer 23 déc",
+      chapter: "Mécanique",
+      theme: "physique",
+      questions: [
+        "Mise en équation d'un circuit RLC série avec régime sinusoïdal (établir l'équation différentielle vérifiée par $u_c$) ; mise sous forme canonique et expression de la pulsation propre et du facteur de qualité. Définir régime sinusoïdal forcé (RSF) et donner l'expression de $u_c$ en RSF."
+      ],
+      exercise: String.raw`
+          <p><strong>🎄 La boule d'or 🏅</strong></p>
+          <div>
+            Parmi les décorations en or pur du sapin, on en suspend une à un point fixe $O$ par un fil de couture supposé inextensible, de masse négligeable et de longueur $\ell = 50\,\mathrm{cm}$. Cette décoration est une boule en or de masse $m=0,65$ kg. Le fil rompt si la tension qu'il subit dépasse $T_r = 15\,\mathrm{N}$.
+          </div>
+          <div>
+            On écarte la boule jusqu'à l'horizontale (fil tendu), puis on la lâche sans vitesse initiale. On la considère comme un point matériel $M$ repéré par ses coordonnées polaires de centre $O$ ; $\theta$ est l'angle entre le fil et la verticale descendante (donc $\theta_0 = 90^\circ$ à l'instant initial). On néglige les frottements et on prend $g = 9{,}8\,\mathrm{m\cdot s^{-2}}$.
+          </div>
+          <div>
+            <ol>
+              <li>Le fil la supporte-t-il lorsqu'elle est immobile, suspendue à la verticale ?</li>
+              <li>Appliquer le principe fondamental de la dynamique en projection sur la base polaire pour obtenir l'équation du mouvement et l'expression de la tension $T$ en fonction de $\theta$, $\dot\theta$, $m$, $g$ et $\ell$.</li>
+              <li>En multipliant l'équation du mouvement par $\dot\theta$, établir l'expression de $\dot\theta^2$ en fonction de $\theta$, puis celle de $T(\theta)$.</li>
+              <li>Pour quel angle la tension est-elle maximale ? Calculer sa valeur. Le fil va-t-il rompre ?</li>
+              <li>Si oui, pour quel angle $\theta_c$ rompt-il, et avec quelle vitesse la boule part-elle ?</li>
+            </ol>
+          </div>
+        `,
+      correction: String.raw`
+<p><b>Question de cours : circuit RLC série.</b> Loi des mailles : $e=Ri+L\dfrac{\mathrm di}{\mathrm dt}+u_C$ avec $i=C\dfrac{\mathrm du_C}{\mathrm dt}$, d'où $$LC\,\ddot u_C+RC\,\dot u_C+u_C=e(t).$$ Forme canonique : $$\ddot u_C+\frac{\omega_0}{Q}\dot u_C+\omega_0^2u_C=\omega_0^2\,e(t),\qquad\omega_0=\frac1{\sqrt{LC}},\quad Q=\frac{1}{R}\sqrt{\frac LC}=\frac{L\omega_0}R=\frac1{RC\omega_0}.$$</p>
+<p><b>Régime sinusoïdal forcé</b> : régime établi obtenu pour $e(t)=E_m\cos\omega t$ une fois le régime transitoire (solution de l'équation homogène, amortie en $e^{-\omega_0t/2Q}$) éteint. La tension $u_C$ oscille alors à la pulsation $\omega$ de l'excitation : $u_C(t)=U_{Cm}\cos(\omega t+\varphi)$. Avec $x=\omega/\omega_0$ : $$\underline u_C=\frac{\underline e}{1-x^2+j\frac xQ},\qquad U_{Cm}=\frac{E_m}{\sqrt{\left(1-x^2\right)^2+\frac{x^2}{Q^2}}},\qquad\varphi=-\arg\left(1-x^2+j\frac xQ\right)\in]-\pi,0[.$$</p>
+          <div>
+            <p><b>Exercice :</b></p>
+            <ol>
+            <ul>
+            <li> Système : {boule=M($m$)} ; </li>
+            <li> Référentiel terrestre galiléen ; </li>
+            <li> Bilan des forces :
+             <ul> <li> le poids $\vec P=m\vec g$.
+             <li> la tension du fil : $\vec T$
+             </ul>
+             </li> </ul>
+              <li> PFD à l'équilibre : $m\vec a=\vec 0=\vec P+\vec T$, d'où : $\vec T=-m\vec g$, soit : $T=mg\simeq6{,}3\,\mathrm N\lt T_r=12\,\mathrm N$ : le fil supporte la boule au repos.</li>
+              <li>
+               Pour étudier le mouvement, on utilise une base polaire $(O, \vec u_r,\vec u_\theta)$. Dans cette base les expressions des forces sont :
+               <ul> <li>le poids $m\vec g=mg\left(\cos\theta\,\vec u_r-\sin\theta\,\vec u_\theta\right)$ </li>
+                <li> la tension $-T\vec u_r$.</li></ul> De plus $r=\ell=constant$ donc : $\vec a=-\ell\dot\theta^2\,\vec e_r+\ell\ddot\theta\,\vec e_\theta$. <br>
+                <img src="pendule.svg" alt="pendule" style="max-width:100%; height:auto; display:block; margin:8px auto;">
+                Le PFD donne : $m\vec a=\vec P+\vec T$.  $$\text{Soit, sur }\vec u_\theta:\ m\ell\ddot\theta=-mg\sin\theta\ \Rightarrow\ \ddot\theta+\frac g\ell\sin\theta=0,$$ $$\text{sur }\vec u_r:\ -m\ell\dot\theta^2=mg\cos\theta-T\ \Rightarrow\ T=mg\cos\theta+m\ell\dot\theta^2.$$</li>
+              <li>En multipliant par $\dot\theta$ : $\dot\theta\ddot\theta+\dfrac g\ell\dot\theta\sin\theta=0$, soit $\dfrac{\mathrm d}{\mathrm dt}\left[\dfrac12\dot\theta^2-\dfrac g\ell\cos\theta\right]=0$. Avec $\dot\theta(0)=0$ et $\theta(0)=\theta_0$ : $$\dot\theta^2=\frac{2g}\ell\left(\cos\theta-\cos\theta_0\right)=\frac{2g}\ell\cos\theta\quad(\theta_0=90^\circ).$$ On reporte dans l'expression de $T$ : $$T(\theta)=mg\left(3\cos\theta-2\cos\theta_0\right)=3mg\cos\theta.$$</li>
+              <li>$T$ croît quand $\theta$ décroît (la boule descend) : elle est maximale en bas, pour $\theta=0$ : $T_{\max}=3mg\simeq19\,\mathrm N\gt T_r=12\,\mathrm N$. <b>Le fil rompt</b>, avant même que la boule atteigne le point le plus bas.</li>
+              <li>La rupture a lieu quand $T(\theta_c)=T_r$ : $$\cos\theta_c=\frac{T_r}{3mg}\simeq0{,}63\ \Rightarrow\ \theta_c\simeq51^\circ.$$ La boule a donc tourné d'environ $39^\circ$ sous l'horizontale. Sa vitesse est $v=\ell\left|\dot\theta\right|=\sqrt{2g\ell\cos\theta_c}\simeq2{,}5\,\mathrm{m\cdot s^{-1}}$, dirigée suivant $\vec e_\theta$ ; la boule part ensuite en chute libre (mouvement parabolique).</li>
+            </ol>
+            <p><i>Remarque :</i> pour que le fil ne rompe pas dans ce lâcher, il faut $3mg\leq T_r$, soit $m\leq\dfrac{T_r}{3g}\simeq0{,}51\,\mathrm{kg}$.</p>
+          </div>
+        `
+    },
+    {
+      day: "24",
+      isoDate: "2026-12-24",
+      date: "Jeu 24 déc",
+      chapter: "Cristallographie, oscillateurs forcés",
+      theme: "physique",
+      questions: [
+        "Localiser, dénombrer les sites tétraédriques et octaédriques d'une maille CFC et déterminer leur habitabilité."
+      ],
+      exercise: String.raw`
+          <p><strong>Étude d'une résonance</strong></p>
+          <div>
+            Aujourd'hui, il n'y a pas beaucoup de temps pour réviser. Aussi, l'exercice est très court et ne porte que sur des notions du cours.
+          </div>
+          <div>
+            Dans un circuit RLC série alimenté par un générateur idéal de tension sinusoïdale, l'amplitude complexe de la tension aux bornes de la résistance se met sous la forme :
+            $$\underline{U_R}=\frac{E}{1+jQ\left(x-\dfrac{1}{x}\right)}$$
+            avec $E$ l'amplitude de la tension du générateur et $x=\dfrac{\omega}{\omega_0}=\dfrac{f}{f_0}$ la pulsation réduite.
+            <ol>
+              <li>Déterminer l'expression de l'amplitude $U_R$ de la tension aux bornes de la résistance.</li>
+              <li>Montrer que, quel que soit le facteur de qualité $Q$, il existe une résonance en intensité. Déterminer l'expression de la fréquence de résonance $f_r$.</li>
+              <li>Établir l'expression de la largeur de la bande passante $\Delta\omega$.</li>
+            </ol>
+          </div>
+        `,
+      correction: String.raw`
+<p><b>Question de cours : sites interstitiels de la maille CFC.</b></p>
+<ul>
+<li><b>Sites octaédriques</b> : centre du cube et milieu des 12 arêtes, soit $1+12\times\frac14=4$ sites par maille (un par atome).</li>
+<li><b>Sites tétraédriques</b> : centres des 8 petits cubes d'arête $a/2$. Soit $8$ sites par maille.</li>
+<li><b>Habitabilité octaédrique</b> : selon une arrête : $a=2r+2r_o$, donc $r_o=\dfrac a2-r=(\sqrt2-1)r\simeq0{,}414\,r$.</li>
+<li><b>Habitabilité tétraédrique</b> : selon le quart de la diagonale de la maille, $\dfrac{a\sqrt3}4=r+r_t$, donc $r_t=\left(\dfrac{\sqrt3}{\sqrt{2}}-1\right)r\simeq0{,}225\,r$.</li>
+</ul>
+<p><b>Exercice : étude d'une résonance.</b></p>
+<ol>
+<li>$U_R=\left|\underline U_R\right|=\dfrac{E}{\sqrt{1+Q^2\left(x-\frac1x\right)^2}}$.</li>
+<li>$U_R$ est maximale quand le dénominateur est minimal, c'est-à-dire quand $x-\frac1x=0$, soit $x=1$. Ce minimum existe <b>quel que soit $Q$</b> : il y a toujours résonance d'intensité ($I=U_R/R$), à $f_r=f_0$, avec $U_{R,\max}=E$.</li>
+<li>Pulsations de coupure : $U_R=\dfrac E{\sqrt2}\iff Q\left|x-\frac1x\right|=1$, soit $x^2\mp\dfrac xQ-1=0$. Les racines positives sont $$x_{1,2}=\sqrt{1+\frac1{4Q^2}}\mp\frac1{2Q}.$$ Donc $x_2-x_1=\dfrac1Q$, soit $$\Delta\omega=\frac{\omega_0}{Q}.$$</li>
+</ol>
+        `
+    },
+    {
+      day: "26",
+      isoDate: "2026-12-26",
+      date: "Sam 26 déc",
+      chapter: "Dynamique",
+      theme: "physique",
+      questions: [
+        "Présenter la structure cristalline Cubique Faces Centrées (CFC) : représentation, relation paramètre de maille - rayon, population, coordinence, compacité, expression de la masse volumique.",
+        "Étude du mouvement dans le champ de pesanteur uniforme : chute verticale d'un grêlon : établir l'équation vérifiée par $\\vec{v}$ lorsque les frottements linéaires sont pris en compte. Déterminer l'expression de la vitesse limite."
+      ],
+      exercise: String.raw`
+          <p><strong>🏡 Là-haut 🎈</strong></p>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 12px;">
+            <div style="flex: 1 1 320px;">
+              Le vendredi 11 décembre 2026, la youtubeuse américaine Michelle Khare a fait décoller en Californie une réplique de 3,6 tonnes de la maison du film Là-haut portée par des ballons gonflés à l'hélium, pour un vol d'environ huit heures et de 132 km. Ce qui n'a pas suffi à battre le record visé de 24 heures.
+            </div>
+            <img src="maison-lahaut.png" alt="Maison Là-haut" style="flex: 0 1 220px; max-width: 100%; height: auto; border-radius: 10px;" />
+          </div>
+
+          <p>
+
+           <br> <b> Données :</b>  Masses volumiques de l'hélium et de l'air : $\mu_{\mathrm{He}}=0{,}17\,\mathrm{kg\cdot m^{-3}}$ et $\mu_{\mathrm{air}}=1{,}3\,\mathrm{kg\cdot m^{-3}}$.
+          </p>
+
+          <ol>
+            <li>Estimer le nombre $N$ de ballons nécessaires au décollage de ce mobil-home.</li>
+          </ol>
+          <p>
+          <div>Si vous avez un peu de temps, vous pouvez faire ou refaire le n°4 ou 6 du TD9 le n°2 du TDC4.</div></p>
+        `,
+      correction: String.raw`
+<p><b>Question de cours : structure CFC.</b></p>
+<ul>
+<li><b>Représentation</b> : un atome à chaque sommet du cube et au centre de chacune des 6 faces.</li>
+<li><b>Contact</b> selon la diagonale d'une face : $4R=a\sqrt2$, soit $a=2\sqrt2\,R$.</li>
+<li><b>Population</b> : $N=8\times\frac18+6\times\frac12=4$ atomes par maille.</li>
+<li><b>Coordinence</b> : $12$.</li>
+<li><b>Compacité</b> : $C=\dfrac{4\times\frac43\pi R^3}{a^3}=\dfrac{\pi\sqrt2}{6}\simeq0{,}74$.</li>
+<li><b>Masse volumique</b> : $\rho=\dfrac{N M}{\mathcal N_A\,a^3}=\dfrac{4M}{\mathcal N_A\,a^3}$.</li>
+</ul>
+<p><b>Question de cours : chute d'un grêlon, frottements linéaires.</b>
+Système : le grêlon (masse $m$) ; référentiel terrestre galiléen ; forces : le poids $m\vec g$ et le frottement $-\alpha\vec v$ (poussée d'Archimède négligée). Le PFD donne $$m\frac{\mathrm d\vec v}{\mathrm dt}=m\vec g-\alpha\vec v\iff\frac{\mathrm d\vec v}{\mathrm dt}+\frac{\vec v}{\tau}=\vec g,\qquad\tau=\frac m\alpha.$$
+Lorsque le régime permanent le vecteur vitesse devient constant et donc : $\vec v_{lim}=\tau\vec g$  </p>
+<p><b>Exercice : là-haut.</b></p>
+<p>Il s'agit ici d'un problème ouvert. Nous pouvons faire quelques hypothèses :</p>
+<ol>
+<li>Nous négligeons la masse des ballons vides et des ficelles qui les attachent au mobil-home.</li>
+<li>Les ballons gonflés sont assimilés à des sphères de rayon $R$. D'après la photo, on peut estimer le rayon des ballons à environ 1 mètre.</li>
+</ol>
+<p>On cherche la condition de décollage : la réaction du sol est alors nulle et $\\ddot z>0$, avec $(Oz)$ l'axe vertical ascendant.</p>
+<ul>
+<li>Système : {maison + ballons + hélium}.</li>
+<li>Référentiel terrestre supposé galiléen.</li>
+<li>Bilan des forces au décollage :
+<ul>
+<li>poids de la maison $\\vec P=M\\vec g=-Mg\\,\\vec u_z$ ;</li>
+<li>poids de l'hélium $\\vec P_{He}=-N\\frac43\\pi R^3\\mu_{\\mathrm{He}}\\,g\\,\\vec u_z$ ;</li>
+<li>poussée d'Archimède sur les $N$ ballons $\\vec \\Pi=N\\frac43\\pi R^3\\mu_{\\mathrm{air}}\\,g\\,\\vec u_z$ (celle sur la maison est négligée devant son poids).</li>
+</ul>
+</li>
+</ul>
+<p>D'après le PFD projeté sur $\\vec u_z$ : $$m_{\\text{système}}\\ddot z=N\\,\\frac43\\pi R^3\\left(\\mu_{\\mathrm{air}}-\\mu_{\\mathrm{He}}\\right)g-Mg\\ \\gt\\ 0\\ \\Rightarrow\\ N\\ \\gt\\ \\frac{3M}{4\\pi R^3\\left(\\mu_{\\mathrm{air}}-\\mu_{\\mathrm{He}}\\right)}.$$ Avec $M\\simeq3{,}6\\times10^3\\,\\mathrm{kg}$ et $R=1\\,\\mathrm m$ : $N\\simeq7{,}6\\times10^2$. En réalité, il y avait 609 ballons : notre estimation est du bon ordre de grandeur (le rayon qui redonne exactement 609 est $R\\simeq1{,}08\\,\\mathrm m$). Comme $N\\propto1/R^3$, une erreur de $10\\,\\%$ sur $R$ entraîne environ $30\\,\\%$ d'erreur sur $N$.</p>`
+    },
+
+
+
+
+    {
+      day: "27",
+      isoDate: "2026-12-27",
+      date: "Dim 27 déc",
+      chapter: "Cristallographie",
+      theme: "chimie",
+      questions: [
+        "Relier les caractéristiques de l'interaction ionique avec les propriétés macroscopiques des solides ioniques. Définir rayon ionique.",
+        "Présenter la structure cristalline Cubique Faces Centrées (CFC) : représentation, relation paramètre de maille - rayon, population, coordinence, compacité, expression de la masse volumique."
+      ],
+      exercise: `😊 Pas d'exercice le dimanche ! 🛌`,
+      correction: String.raw`
+<p><b>Question de cours : solides ioniques.</b></p>
+<ul>
+<li><b>Interaction ionique</b> : attraction électrostatique (loi de Coulomb) entre cations et anions, forte et non directionnelle ; l'empilement maximise les attractions et minimise les répulsions.</li>
+<li><b>Propriétés</b> : températures de fusion élevées et solides durs (liaison forte) ; <b>cassants</b> (un glissement de plans met face à face des ions de même charge, la répulsion provoque le clivage) ; <b>isolants électriques à l'état solide</b> (ions immobiles) mais conducteurs fondus ou en solution (ions mobiles) ; souvent solubles dans l'eau, solvant polaire de forte permittivité qui solvate les ions et affaiblit l'interaction.</li>
+<li><b>Rayon ionique</b> : rayon d'un ion assimilé à une sphère dure, déduit des distances cation-anion mesurées dans les cristaux ($d=r_++r_-$ en cas de tangence), en fixant par convention le rayon d'un ion de référence.</li>
+</ul>
+<p><b>Question de cours : structure CFC.</b></p>
+<ul>
+<li><b>Représentation</b> : un atome à chaque sommet du cube et au centre de chacune des 6 faces.</li>
+</div>
+  <img src="cfc_00001.svg" alt="cfc_00001.svg" style="flex: 0 1 220px; max-width: 100%; height: auto; border-radius: 10px;" />
+  </div>
+<li><b>Contact</b> selon la diagonale d'une face : $4R=a\sqrt2$, soit $a=2\sqrt2\,R$.</li>
+<li><b>Population</b> : $N=8\times\frac18+6\times\frac12=4$ atomes par maille : Les atomes au sommet comptent pour 1/8 et il y a 8 sommets, les atomes sur le centre des faces comptent pour 1/2 et il y a 6 faces.</li>
+<li><b>Coordinence</b> : $12$.</li>
+<li><b>Compacité</b> : $C=\dfrac{V_{occupe}}{V_{maille}}\dfrac{4\times\frac43\pi R^3}{a^3}=\dfrac{\pi\sqrt2}{6}\simeq0{,}74$.</li>
+<li><b>Masse volumique</b> : $\rho=\dfrac{N M}{\mathcal N_A\,a^3}=\dfrac{4M}{\mathcal N_A\,a^3}$.</li>
+</ul>
+        `
+    },
+    {
+      day: "28",
+      isoDate: "2026-12-28",
+      date: "Lun 28 déc",
+      chapter: "DM",
+      theme: "physique",
+      questions: [
+        "Définir la représentation (= notation = grandeur) complexe associée à un signal réel. Définir l'impédance et l'admittance complexes. Établir les expressions de l'impédance complexe d'une résistance, d'une bobine et d'un condensateur. Comportements asymptotiques d'une bobine et d'un condensateur. Impédance équivalente à une association série et parallèle d'impédances. Formules des ponts diviseurs de tension / courant.",
+        "Donner l'expression et/ou les propriétés de forces usuelles : la force d'interaction gravitationnelle, le poids, la force d'interaction électrostatique, la tension d'un fil, la poussée d'Archimède, la force de frottements (traînée) exercée par un fluide. Représenter (lorsque c'est possible) les vecteurs forces."
+      ],
+      exercise: `Il reste une moitié de DM !!!`,
+      correction: String.raw`
+<p><b>Question de cours : notation complexe et impédances.</b></p>
+<ul>
+<li><b>Représentation complexe</b> : à $s(t)=S_m\cos(\omega t+\varphi)$ on associe $\underline s(t)=\underline S\,e^{j\omega t}$ d'amplitude complexe $\underline S=S_m e^{j\varphi}$ ; $s=\mathrm{Re}(\underline s)$, $S_m=|\underline S|$, $\varphi=\arg\underline S$. Dériver par rapport au temps revient à multiplier par $j\omega$.</li>
+<li><b>Impédance</b> $\underline Z=\dfrac{\underline u}{\underline i}$ (en $\Omega$) ; <b>admittance</b> $\underline Y=\dfrac1{\underline Z}$ (en S).</li>
+<li>Résistance : $u=Ri$, donc $\underline Z_R=R$. Bobine : $u=L\dfrac{\mathrm di}{\mathrm dt}$, donc $\underline Z_L=jL\omega$. Condensateur : $i=C\dfrac{\mathrm du}{\mathrm dt}$, donc $\underline Z_C=\dfrac1{jC\omega}$.</li>
+<li><b>Comportements asymptotiques</b> : bobine, BF ($\omega\to0$) $\underline Z_L\to0$ : équivalente à un fil ; HF $|\underline Z_L|\to\infty$ : interrupteur ouvert. Condensateur, BF : interrupteur ouvert ; HF : fil.</li>
+<li><b>Associations</b> : en série $\underline Z_{eq}=\sum_k\underline Z_k$ ; en parallèle $\underline Y_{eq}=\sum_k\underline Y_k$.</li>
+<li><b>Ponts diviseurs</b> : tension (impédances en série) $\underline u_k=\dfrac{\underline Z_k}{\sum_j\underline Z_j}\,\underline u$ ; courant (branches en parallèle) $\underline i_k=\dfrac{\underline Y_k}{\sum_j\underline Y_j}\,\underline i$.</li>
+</ul>
+<p><b>Question de cours : forces usuelles.</b></p>
+<ul>
+<li><b>Gravitation</b> : $\vec F_{A\to B}=-\mathcal G\dfrac{m_Am_B}{r^2}\,\vec u_{A\to B}$ ($\vec u_{A\to B}$ unitaire de $A$ vers $B$, $r=AB$, $\mathcal G=6{,}67\times10^{-11}\,\mathrm{SI}$) : toujours attractive.</li>
+<li><b>Poids</b> : $\vec P=m\vec g$, vertical vers le bas, $g\simeq9{,}8\,\mathrm{m\cdot s^{-2}}$ au voisinage de la Terre (résultante de l'attraction terrestre et de la force d'inertie d'entraînement).</li>
+<li><b>Force électrostatique (Coulomb)</b> : $\vec F_{A\to B}=\dfrac{q_Aq_B}{4\pi\varepsilon_0r^2}\,\vec u_{A\to B}$ : répulsive si $q_Aq_B\gt0$, attractive sinon.</li>
+<li><b>Tension d'un fil</b> : force de contact dirigée le long du fil, qui tire sur l'objet ; pour un fil idéal (sans masse, inextensible) elle a la même norme aux deux extrémités ; sa norme $T\geq0$ est déterminée par le PFD ($T=0$ si le fil est détendu).</li>
+<li><b>Poussée d'Archimède</b> : $\vec\Pi=-\rho_{\text{fluide}}V_{\text{immergé}}\,\vec g$ : verticale ascendante, de norme égale au poids du fluide déplacé.</li>
+<li><b>Frottement fluide (traînée)</b> : toujours opposé à la vitesse $\vec v$ par rapport au fluide. Modèle linéaire (faible vitesse, petits objets) : $\vec f=-\alpha\vec v$. Modèle quadratique (grande vitesse) : $\vec f=-\tfrac12\rho SC_x\,v\,\vec v$.</li>
+</ul>
+<p><i>Bien évidemment pas de corrigé du DM pour le moment !</i></p>
+        `
+    },
+    {
+      day: "29",
+      isoDate: "2026-12-29",
+      date: "Mar 29 déc",
+      chapter: "DM",
+      theme: "physique",
+      questions: [
+        'Donner l\'expression de l\'impédance équivalente $\\underline{Z_{eq}}$ à l\'association parallèle de $C$ et $R$. Exprimer $\\underline{u}$ en fonction de $\\underline{e}$, de $R$, $C$, $L$ et $\\omega$.<img src="schema_00002.svg" alt="schema_00002" style="max-width:100%; height:auto; display:block; margin:8px auto;">',
+        "Présenter ce qu'est la liaison métallique et le modèle de cristal métallique associé. Relier les propriétés macroscopiques des cristaux métalliques aux caractéristiques de la liaison métallique. Positionner les métaux et non métaux dans le tableau périodique. Définir rayon métallique."
+      ],
+      exercise: `Il y a aussi DM à préparer pour la rentrée : on essaie d'en faire la moitié aujourd'hui !!!`,
+      correction: String.raw`
+<p><b>Question de cours : impédance équivalente et fonction de transfert.</b> </p>
+<p>Association parallèle de $R$ et $C$ : $$\dfrac{1}{\underline Z_{eq}}=\dfrac{1}{Z_{C}}+\dfrac{1}{R}=jC\omega+\dfrac{1}{R}$$ donc : $Z_{eq}=\dfrac{R}{1+jRC\omega}.$ (cette expression n'est pas utilisée pour la suite, il est plus simple d'utiliser $1/Z_{eq}$).
+Pont diviseur de tension : $$\underline u=\dfrac{\underline Z_{eq}}{\underline Z_{eq}+\underline{Z_L}}\,\underline e=\dfrac{1}{1+\frac{\underline{Z_L}}{Z_{eq}}}\,\underline e=\dfrac{1}{1-LC\omega^2 + j\frac{L}{R}\omega} \underline e$$</p>
+<p><b>Question de cours : liaison métallique.</b></p>
+<ul>
+<li><b>Modèle</b> : les électrons de valence sont <b>délocalisés</b> sur tout le cristal ; le cristal est un empilement compact de cations baignant dans un « gaz » (ou une « mer »)  d'électrons libres. La liaison est forte et non directionnelle.</li>
+<li><b>Propriétés</b> : bons conducteurs électrique et thermique (électrons mobiles) ; ductiles et malléables (des plans d'atomes glissent les uns sur les autres sans rompre la cohésion, car la liaison n'est pas directionnelle) ; éclat métallique (les électrons réfléchissent la lumière) ; températures de fusion en général élevées.</li>
+<li><b>Tableau périodique</b> : les métaux sont à gauche de la diagonale qui part du bore jusqu'au tellure. ; les non-métaux sont à droite de cette diagonale. Les éléments situés sur la diagonale sont les métalloïdes.</li>
+<li><b>Rayon métallique</b> : moitié de la distance entre les centres de deux atomes voisins tangents dans le cristal métallique.</li>
+</ul>
+<p><i>Toujours pas de corrigé du DM !</i></p>
+        `
+    },
+
+    {
+      day: "30",
+      isoDate: "2026-12-30",
+      date: "Mer 30 déc",
+      chapter: "Cristallographie",
+      theme: "chimie",
+      questions: [
+        "Systèmes de coordonnées cylindriques : donner les expressions des dérivées temporelles des vecteurs unitaires $\\vec{e}_r$ et $\\vec{e}_\\theta$. En déduire l'expression des vecteurs vitesse et accélération.",
+        "Proposer un schéma de Lewis pour $\\mathrm{NCO^-}$ et $\\mathrm{CNO^-}$.",
+      ],
+      exercise: String.raw`
+          <p><strong>Chlorure de cuivre(I)  </strong></p>
+          <div>
+            La structure du chlorure de cuivre(I) peut être décrite par un réseau CFC d'anions $\rm{Cl^-}$, les cations $\rm{Cu^+}$ occupant un site tétraédrique sur deux (en alternance).
+          </div>
+
+          <div>
+            <ol>
+              <li>Dessiner la maille correspondante.</li>
+              <li>Déterminer la population de la maille et la coordinence de l'anion et du cation dans cette structure. </li>
+              <li>On donne les rayons ioniques du cation $r_{+}=96,0 \ \mathrm{pm}$ et de l'anion $r_{-}=181 \  \mathrm{pm}$. Déterminer le paramètre de maille $a$, la compacité de la structure et la masse volumique du chlorure de cuivre(I). </li>
+                <li> Déterminer l'inégalité vérifiée par $r_{+}/r_{-}$ pour que les anions ne soient pas tangents. </li>
+           </ol>
+          </div>
+          <strong>Données : </strong>  $M_{\mathrm{Cu}}=63,5 \mathrm{~g} \cdot \mathrm{~mol}^{-1} ; M_{\mathrm{Cl}}=35,5 \mathrm{~g} \cdot \mathrm{~mol}^{-1}$.
+          <p>
+          <div>Si vous avez un peu de temps, vous pouvez faire ou refaire le n°7 du TD9.</div></p>
+`,
+      correction: String.raw`
+<p><b>Question de cours : coordonnées cylindriques.</b> Avec $\overrightarrow{OM}=r\,\vec e_r+z\,\vec e_z$ : $$\frac{\mathrm d\vec e_r}{\mathrm dt}=\dot\theta\,\vec e_\theta,\qquad\frac{\mathrm d\vec e_\theta}{\mathrm dt}=-\dot\theta\,\vec e_r.$$ Par dérivation : $$\vec v=\dot r\,\vec e_r+r\dot\theta\,\vec e_\theta+\dot z\,\vec e_z,\qquad\vec a=\left(\ddot r-r\dot\theta^2\right)\vec e_r+\left(r\ddot\theta+2\dot r\dot\theta\right)\vec e_\theta+\ddot z\,\vec e_z.$$</p>
+<p><b>Question de cours : schémas de Lewis de $\mathrm{NCO^-}$ et $\mathrm{CNO^-}$.</b> Les deux ions ont $5+4+6+1=16$ électrons de valence, soit $8$ doublets.</p>
+<ul>
+<li>$\mathrm{NCO^-}$ (carbone central). $N=5+4+6+1=16$ électrons de valence, soit 8 doublets :<br>
+ $$\mathrm{|N\equiv C-\overline{\underline{O}}|^\ominus}\ \text{et} \ \mathrm{^\ominus\overline{\underline{N}}=C=\overline{\underline{O}}}$$. La représentation de gauche est plus proche de la structure réelle de la molécule car la charge est en accord avec
+l’électronégativité des éléments, mais la représentation de droite respecte les règles également.</li>
+<li>$\mathrm{CNO^-}$ (azote central): $N=5+4+6+1=16$ électrons de valence, soit 8 doublets : <br> $$\mathrm{|C^{\ominus}\equiv N^{\oplus}-\overline{\underline{O}}|^{\ominus}}$$ Charges formelles $-1$ sur $\mathrm C$, $+1$ sur $\mathrm N$, $-1$ sur $\mathrm O$ (somme $-1$). Les charges séparées rendent cet ion moins stable que $\mathrm{NCO^-}$ (les fulminates sont explosifs).</li>
+</ul>
+<p><b>Exercice : chlorure de cuivre(I).</b></p>
+<ol>
+<li>Maille :
+<img src="CuCl.svg" alt="CuCl" style="max-width:100%; height:auto; display:block; margin:8px auto;">
+ions $\mathrm{Cl^-}$ aux sommets et aux centres des faces (réseau CFC) ; ions $\mathrm{Cu^+}$ dans $4$ des $8$ sites tétraédriques.</li>
+<li>$\mathrm{Cl^-}$ : $8\times\frac18+6\times\frac12=4$ ions Cl$^-$ par maille (calcul à justifier) ; $\mathrm{Cu^+}$ : $4$ Cu$^+$ par maille (tous à l'intérieur). La maille contient donc $4$ motifs $\mathrm{CuCl}$. Chaque $\mathrm{Cu^+}$ est entouré de $4$ $\mathrm{Cl^-}$ (tétraèdre) et chaque $\mathrm{Cl^-}$ de $4$ $\mathrm{Cu^+}$ : coordinence $4/4$.</li>
+<li>Contact cation-anion selon le quart de la grande diagonale : $\dfrac{a\sqrt3}4=r_++r_-$, donc $$a=\frac{4\left(r_++r_-\right)}{\sqrt3}\simeq640\,\mathrm{pm}.$$ Compacité : $$C=\frac{4\times\frac43\pi\left(r_+^3+r_-^3\right)}{a^3}\simeq0{,}44.$$ Masse volumique : $$\rho=\frac{4\left(M_{\mathrm{Cu}}+M_{\mathrm{Cl}}\right)}{\mathcal N_Aa^3}\simeq2{,}5\,\mathrm{g\cdot cm^{-3}}.$$</li>
+<li>Les anions les plus proches sont sur la diagonale d'une face, à la distance $\dfrac a{\sqrt2}$. Ils ne sont pas tangents si $\dfrac a{\sqrt2}\gt2r_-$, soit $\dfrac{4\left(r_++r_-\right)}{\sqrt6}\gt2r_-$, d'où $$\frac{r_+}{r_-}\gt\frac{\sqrt6}2-1\simeq0{,}22.$$ Ici $\dfrac{r_+}{r_-}=\dfrac{96}{181}\simeq0{,}53$ : condition vérifiée (cohérent avec $a=640\,\mathrm{pm}$ supérieur aux $512\,\mathrm{pm}$ qui correspondraient à des anions tangents).</li>
+</ol>
+        `
+    },
+
+
+
+
+    {
+      day: "31",
+      isoDate: "2026-12-31",
+      date: "Jeu 31 déc",
+      chapter: "Questions de cours",
+      theme: "physique",
+      questions: [
+        "Localiser, dénombrer les sites tétraédriques et octaédriques d'une maille CFC et déterminer leur habitabilité."
+      ],
+      exercise: String.raw`
+          <p><strong>Étude d'une résonance</strong></p>
+          <div>
+            Aujourd'hui, il n'y a pas beaucoup de temps pour réviser. Aussi, l'exercice est très court et ne porte que sur des notions du cours.
+          </div>
+          <div>
+            Dans un circuit RLC série alimenté par un générateur idéal de tension sinusoïdale, l'amplitude complexe de la tension aux bornes du condensateur se met sous la forme :
+            $$\underline{U_C}=\dfrac{E}{1-x^2+\frac{jx}{Q}}$$
+            avec $E$ l'amplitude de la tension du générateur et $x=\dfrac{\omega}{\omega_0}=\dfrac{f}{f_0}$ la pulsation réduite.
+            <ol>
+              <li>Déterminer l'expression de l'amplitude $U_C$ de la tension aux bornes du condensateur.</li>
+              <li>Établir la condition sur $Q$ pour qu'il y ait résonance et établir l'expression de la fréquence de résonance $f_r$. </li>
+              <li>Établir l'expression de l'amplitude $U_c$ à la résonance, lorsque celle-ci existe. </li>
+            </ol>
+          </div>
+        `,
+      correction: String.raw`
+<p><b>Question de cours : sites interstitiels de la maille CFC.</b></p>
+<ul>
+<li><b>Sites octaédriques</b> : centre du cube et milieu des 12 arêtes, soit $1+12\times\frac14=4$ sites par maille (un par atome).</li>
+<li><b>Sites tétraédriques</b> : centres des 8 petits cubes d'arête $a/2$. Soit $8$ sites par maille.</li>
+<li><b>Habitabilité octaédrique</b> : selon une arrête : $a=2r+2r_o$, donc $r_o=\dfrac a2-r=(\sqrt2-1)r\simeq0{,}414\,r$.</li>
+<li><b>Habitabilité tétraédrique</b> : selon le quart de la diagonale de la maille, $\dfrac{a\sqrt3}4=r+r_t$, donc $r_t=\left(\dfrac{\sqrt3}{\sqrt{2}}-1\right)r\simeq0{,}225\,r$.</li>
+</ul>
+<p><b>Exercice : étude d'une résonance.</b></p>
+<ol>
+<li>$U_C=\left|\underline U_C\right|=\dfrac{E}{\sqrt{\left(1-x^2\right)^2+\dfrac{x^2}{Q^2}}}$.</li>
+<li>$U_C$ est maximale quand $D=\left(1-x^2\right)^2+\dfrac{x^2}{Q^2}$ est minimal. Avec $u=x^2$ : $\dfrac{\mathrm dD}{\mathrm du}=-2(1-u)+\dfrac1{Q^2}=0\Rightarrow x_r^2=1-\dfrac1{2Q^2}$. Cette valeur n'existe que si $x_r^2\gt0$, donc <b>si $Q\gt\dfrac1{\sqrt2}$</b>. Alors $$f_r=f_0\sqrt{1-\frac1{2Q^2}}\ \lt\ f_0.$$</li>
+<li>À la résonance, $D_{\min}=\dfrac1{Q^2}\left(1-\dfrac1{4Q^2}\right)$, d'où $$U_{C,\max}=\frac{QE}{\sqrt{1-\frac1{4Q^2}}}=\frac{2Q^2E}{\sqrt{4Q^2-1}}\simeq QE\quad(Q\gg1)\,:$$ c'est la surtension à la résonance.</li>
+</ol>
+        `
+    },
+
+
+
+    {
+      day: "2",
+      isoDate: "2027-01-02",
+      date: "Sam 2 janv",
+      chapter: "Questions de cours",
+      theme: "physique",
+      questions: [
+        "Étude du pendule simple : description, mise en équation, linéarisation dans le cas des petits angles, analogie avec l'oscillateur harmonique.",
+        "Donner l'expression de l'impédance d'une bobine ainsi que son comportement asymptotique à haute et basse fréquences",
+        "Donner l'expression de l'impédance d'un condensateur ainsi que son comportement asymptotique à haute et basse fréquences",
+        "Exprimer le déphasage de $s_2$ par rapport à $s_1$ en fonction de la période $T$ de ces signaux et du décalage temporel $\\Delta t$",
+        'Donner l\'expression de l\'impédance équivalente $\\underline{Z_{eq}}$ de l\'association parallèle de $R$ et $L$. Exprimer $\\underline{u}$ en fonction de $\\underline{e}$, de $R$, $C$, $L$ et $\\omega$.<img src="schema.svg" alt="schema" style="max-width:100%; height:auto; display:block; margin:8px auto;">'
+      ],
+      exercise: `Pas d'exercice aujourd'hui : on révise les questions de cours.`,
+      correction: String.raw`
+<p><b>Question 1 : pendule simple.</b>
+<ul>
+<li> Système : {masse=M($m$)} ; </li>
+<li> référentiel terrestre galiléen ; </li>
+<li>Bilan des forces (on utilise les coordonnées polaires car mouvement de rotation autour d'un axe) :  </li>
+<ul><li>Poids : $\vec P=m\vec g=mg\cos\theta\vec u_r-mg\sin\theta\vec u_\theta$ </li>
+<li>Tension du fil : $\vec T=T\vec u_r$  </li></ul>
+<img src="pendule.svg" alt="pendule" style="max-width:100%; height:auto; display:block; margin:8px auto;">
+Le fil est sans masse et inextensible de longueur $\ell$.
+<li> PFD : $m\vec a=\vec P+\vec T$.<br>
+Projection sur $\vec u_\theta$ : $m\ell\ddot\theta=-mg\sin\theta\ \Rightarrow\ \ddot\theta+\frac g\ell\sin\theta=0$. <br>
+Pour de petits angles ($\sin\theta\simeq\theta$) : $\ddot\theta+\omega_0^2\theta=0$ avec $\omega_0=\sqrt{g/\ell}$, soit $\theta(t)=\theta_m\cos(\omega_0t+\varphi)$ et $T_0=2\pi\sqrt{\ell/g}$ (indépendante de $m$ et de l'amplitude). C'est l'équation de l'oscillateur harmonique $\ddot x+\omega_0^2x=0$ avec $\theta\leftrightarrow x$ ; l'approximation n'est valable que pour $\theta_m\ll1\,\mathrm{rad}$ </li></ul></p>
+<p><b>Questions 2 et 3 : impédances.</b> Bobine : $u=L\dfrac{\mathrm di}{\mathrm dt}$, donc $\underline Z_L=jL\omega$ ; BF : $\underline Z_L\to0$ (fil) ; HF : $|\underline Z_L|\to\infty$ (interrupteur ouvert). Condensateur : $i=C\dfrac{\mathrm du}{\mathrm dt}$, donc $\underline Z_C=\dfrac1{jC\omega}$ ; BF : $|\underline Z_C|\to\infty$ (interrupteur ouvert) ; HF : $\underline Z_C\to0$ (fil).</p>
+<p><b>Question 4 : </b> Soit $\Delta t$ le décalage temporel. <br> $$\varphi_{2/1}=\varphi_2-\varphi_1=+\omega\Delta t=+2\pi\frac{\Delta t}{T}.$$ si $s_2$ est en avance sur $s_1$   <br>
+$$\varphi_{2/1}=\varphi_2-\varphi_1=-\omega\Delta t=-2\pi\frac{\Delta t}{T}.$$ si $s_2$ est en avance sur $s_1$
+</p>
+<p><b>Question de cours 5 : impédance équivalente et fonction de transfert.</b> </p>
+<p>Association parallèle de $R$ et $L$ : $$\dfrac{1}{\underline Z_{eq}}=\dfrac{1}{Z_{L}}+\dfrac{1}{R}=\dfrac{1}{jL\omega}+\dfrac{1}{R}$$ donc : $Z_{eq}=\dfrac{jRL\omega}{R+jL\omega}.$ (cette expression n'est pas utilisée pour la suite, il est plus simple d'utiliser $1/Z_{eq}$).
+Pont diviseur de tension : $$\underline u=\dfrac{\underline Z_{eq}}{\underline Z_{eq}+\underline{Z_C}}\,\underline e=\dfrac{1}{1+\frac{\underline{Z_C}}{Z_{eq}}}\,\underline e=\dfrac{1}{1-\frac{1}{LC\omega^2} - j\frac{1}{RC\omega}} \underline e$$</p>
+<ul>
+    `
+    },
+    {
+      day: "3",
+      isoDate: "2027-01-03",
+      date: "Dim 3 janv",
+      chapter: "Chimie",
+      theme: "chimie",
+      questions: [
+        "Définir solides « amorphe », « cristallin », « semi-cristallin » ; « variétés allotropiques ». Décrire la structure d'un cristal parfait. Citer les écarts qu'il peut exister entre un cristal réel et un cristal parfait. Définir « population », « coordinence », « compacité » et « masse volumique ».",
+        "Présenter ce qu'est la liaison métallique et le modèle de cristal métallique associé. Relier les propriétés macroscopiques des cristaux métalliques aux caractéristiques de la liaison métallique. Positionner les métaux et non métaux dans le tableau périodique. Définir rayon métallique.",
+        "Présenter la structure cristalline Cubique Faces Centrées (CFC) : représentation, relation paramètre de maille - rayon, population, coordinence, compacité, expression de la masse volumique.",
+        "Localiser, dénombrer les sites tétraédriques et octaédriques d'une maille CFC et déterminer leur habitabilité",
+        "Relier les caractéristiques de l'interaction ionique avec les propriétés macroscopiques des solides ioniques. Définir rayon ionique.",
+        "Relier les caractéristiques des liaisons covalentes / des interactions de Van der Waals / des liaisons hydrogène avec les propriétés macroscopiques des solides covalents / moléculaires. Définir rayon covalent / de Van der Waals."
+      ],
+      exercise: `Pas d'exercice la veille de la reprise !!!`,
+      correction: String.raw`
+<p><b>Question 1 : vocabulaire de la cristallographie.</b></p>
+<ul>
+<li><b>Solide amorphe</b> : pas d'ordre à longue distance (verre). <b>Solide cristallin</b> : ordre à longue distance, structure périodique dans les trois directions de l'espace. <b>Solide semi-cristallin</b> : zones cristallines et zones amorphes (certains polymères). <b>Variétés allotropiques</b> : structures cristallines différentes d'un même corps pur simple (carbone diamant et graphite).</li>
+<li><b>Cristal parfait</b> : assemblage ordonné, infini et périodique, obtenu par translation d'une maille contenant un motif. <b>Écarts du cristal réel</b> : défauts ponctuels (lacunes, atomes interstitiels ou de substitution), linéaires (dislocations), taille finie...</li>
+<li><b>Population</b> : nombre de motifs par maille. <b>Coordinence</b> : nombre de plus proches voisins d'un atome ou d'un ion. <b>Compacité</b> : $C=\dfrac{V_{\text{occupé par les atomes (sphères dures)}}}{V_{\text{maille}}}$. <b>Masse volumique</b> : $\rho=\dfrac{N M}{\mathcal N_AV_{\text{maille}}}$.</li>
+</ul>
+<p><b>Question de cours : liaison métallique.</b></p>
+<ul>
+<li><b>Modèle</b> : les électrons de valence sont <b>délocalisés</b> sur tout le cristal ; le cristal est un empilement compact de cations baignant dans un « gaz » (ou une « mer »)  d'électrons libres. La liaison est forte et non directionnelle.</li>
+<li><b>Propriétés</b> : bons conducteurs électrique et thermique (électrons mobiles) ; ductiles et malléables (des plans d'atomes glissent les uns sur les autres sans rompre la cohésion, car la liaison n'est pas directionnelle) ; éclat métallique (les électrons réfléchissent la lumière) ; températures de fusion en général élevées.</li>
+<li><b>Tableau périodique</b> : les métaux sont à gauche de la diagonale qui part du bore jusqu'au tellure. ; les non-métaux sont à droite de cette diagonale. Les éléments situés sur la diagonale sont les métalloïdes.</li>
+<li><b>Rayon métallique</b> : moitié de la distance entre les centres de deux atomes voisins tangents dans le cristal métallique.</li>
+</ul>
+<p><b>Question de cours : structure CFC.</b></p>
+<ul>
+<li><b>Représentation</b> : un atome à chaque sommet du cube et au centre de chacune des 6 faces.</li>
+</div>
+  <img src="cfc_00001.svg" alt="cfc_00001.svg" style="flex: 0 1 220px; max-width: 100%; height: auto; border-radius: 10px;" />
+  </div>
+<li><b>Contact</b> selon la diagonale d'une face : $4R=a\sqrt2$, soit $a=2\sqrt2\,R$.</li>
+<li><b>Population</b> : $N=8\times\frac18+6\times\frac12=4$ atomes par maille : Les atomes au sommet comptent pour 1/8 et il y a 8 sommets, les atomes sur le centre des faces comptent pour 1/2 et il y a 6 faces.</li>
+<li><b>Coordinence</b> : $12$.</li>
+<li><b>Compacité</b> : $C=\dfrac{V_{occupe}}{V_{maille}}\dfrac{4\times\frac43\pi R^3}{a^3}=\dfrac{\pi\sqrt2}{6}\simeq0{,}74$.</li>
+<li><b>Masse volumique</b> : $\rho=\dfrac{N M}{\mathcal N_A\,a^3}=\dfrac{4M}{\mathcal N_A\,a^3}$.</li>
+</ul>
+<p><b>Question de cours : sites interstitiels de la maille CFC.</b></p>
+<ul>
+<li><b>Sites octaédriques</b> : centre du cube et milieu des 12 arêtes, soit $1+12\times\frac14=4$ sites par maille (un par atome).</li>
+<li><b>Sites tétraédriques</b> : centres des 8 petits cubes d'arête $a/2$. Soit $8$ sites par maille.</li>
+<li><b>Habitabilité octaédrique</b> : selon une arrête : $a=2r+2r_o$, donc $r_o=\dfrac a2-r=(\sqrt2-1)r\simeq0{,}414\,r$.</li>
+<li><b>Habitabilité tétraédrique</b> : selon le quart de la diagonale de la maille, $\dfrac{a\sqrt3}4=r+r_t$, donc $r_t=\left(\dfrac{\sqrt3}{\sqrt{2}}-1\right)r\simeq0{,}225\,r$.</li>
+</ul>
+<p><b>Question de cours : solides ioniques.</b></p>
+<ul>
+<li><b>Interaction ionique</b> : attraction électrostatique (loi de Coulomb) entre cations et anions, forte et non directionnelle ; l'empilement maximise les attractions et minimise les répulsions.</li>
+<li><b>Propriétés</b> : températures de fusion élevées et solides durs (liaison forte) ; <b>cassants</b> (un glissement de plans met face à face des ions de même charge, la répulsion provoque le clivage) ; <b>isolants électriques à l'état solide</b> (ions immobiles) mais conducteurs fondus ou en solution (ions mobiles) ; souvent solubles dans l'eau, solvant polaire de forte permittivité qui solvate les ions et affaiblit l'interaction.</li>
+<li><b>Rayon ionique</b> : rayon d'un ion assimilé à une sphère dure, déduit des distances cation-anion mesurées dans les cristaux ($d=r_++r_-$ en cas de tangence), en fixant par convention le rayon d'un ion de référence.</li>
+</ul>
+<p><b>Question de cours : solides covalents et moléculaires.</b></p>
+<ul>
+<li><b>Solides covalents</b> (diamant, silice, graphite par feuillets) : réseau d'atomes liés par des liaisons covalentes fortes et directionnelles. Ils sont très durs, ont des températures de fusion très élevées, sont isolants électriques (le graphite conduit dans le plan des feuillets) et insolubles.</li>
+<li><b>Solides moléculaires</b> (glace, diiode, sucre) : molécules dont la cohésion est assurée par les interactions de Van der Waals et les liaisons hydrogène, bien plus faibles que les liaisons covalentes. Ils sont mous, ont des températures de fusion basses (plus élevées s'il y a des liaisons hydrogène), sont isolants et solubles dans des solvants de polarité voisine.</li>
+<li><b>Rayon covalent</b> : moitié de la distance entre deux atomes identiques liés par une liaison covalente simple. <b>Rayon de Van der Waals</b> : moitié de la distance minimale d'approche de deux atomes non liés appartenant à deux molécules voisines ; il est plus grand que le rayon covalent.</li>
+</ul>
+        `
     }
+  ];
 
-    var CARDS = [
-      {
-        ch: "1",
-        q: "Ch. 1 — Établir la condition mathématique de réflexion totale.",
-        a: "À l'interface d'un milieu 1 d'indice $n_1$ vers un milieu 2 d'indice $n_2 < n_1$, la loi de Snell-Descartes donne $n_1 \\sin i_1 = n_2 \\sin i_2$. Comme $\\sin i_2 \\le 1$, il y a réflexion totale lorsque $\\sin i_1 > \\frac{n_2}{n_1}$, soit $i_1 > i_\\ell$ avec $\\sin i_\\ell = \\frac{n_2}{n_1}$."
-      },
-      {
-        ch: "4",
-        q: "Ch. 4 — Condensateur : constitution ; relations charge $q$ - tension $u$, charge $q$ - intensité $i$ et $i$ - $u$ ; comportement en régime continu ; ODG ; énergie stockée.",
-        a: "Deux armatures conductrices séparées par un isolant (diélectrique). En convention récepteur : $q = C u$, $i = \\frac{\\mathrm{d}q}{\\mathrm{d}t} = C\\frac{\\mathrm{d}u}{\\mathrm{d}t}$. En régime permanent continu ($\\frac{\\mathrm{d}u}{\\mathrm{d}t}=0$), $i=0$ : équivalent à un <b>interrupteur ouvert</b>. ODG : $\\mathrm{pF}$ à $\\mu\\mathrm{F}$. Énergie stockée : $\\mathcal{E}_e = \\frac{1}{2}Cu^2 = \\frac{q^2}{2C}$."
-      },
-      {
-        ch: "4",
-        q: "Ch. 4 — Bobine : constitution ; relation $i$/$u$ ; comportement en régime continu ; ODG ; énergie stockée.",
-        a: "Enroulement de fil conducteur (éventuellement sur noyau magnétique). En convention récepteur (bobine idéale) : $u = L\\frac{\\mathrm{d}i}{\\mathrm{d}t}$ (ou $+r i$ avec résistance série $r$). En régime permanent continu ($\\frac{\\mathrm{d}i}{\\mathrm{d}t}=0$), $u=0$ (idéale) : équivalent à un <b>fil</b>. ODG : $\\mathrm{mH}$ à $\\mathrm{H}$. Énergie stockée : $\\mathcal{E}_m = \\frac{1}{2}Li^2$."
-      },
-      {
-        ch: "4",
-        q: "Ch. 4 — Réponse du circuit $RC$ série à un échelon de tension : établir l'équation différentielle vérifiée par $u_C(t)$, montrer que $\\tau = RC$ est homogène à un temps, résoudre l'équation différentielle après avoir justifié la condition initiale.",
-        a: "Loi des mailles : $u_C + R i = E(t)$ avec $i = C\\frac{\\mathrm{d}u_C}{\\mathrm{d}t}$, d'où $\\tau\\frac{\\mathrm{d}u_C}{\\mathrm{d}t} + u_C = E$ avec $\\tau = RC$. Dimension : $[R][C] = \\Omega\\cdot\\mathrm{F} = \\frac{\\mathrm{V}}{\\mathrm{A}}\\cdot\\frac{\\mathrm{A}\\cdot\\mathrm{s}}{\\mathrm{V}} = \\mathrm{s}$. Continuité de la charge $\\Rightarrow u_C(0^+) = u_C(0^-)$. Pour $t>0$ et $E$ constant : $u_C(t) = E + (u_C(0^+) - E)e^{-t/\\tau}$."
-      },
-      {
-        ch: "C1",
-        q: "Ch. C1 — Définir les grandeurs intensives de composition : « concentration molaire volumique », « fraction molaire », « pression partielle ».",
-        a: "<b>Concentration molaire volumique</b> : $c_i = \\frac{n_i}{V}$ ($\\mathrm{mol\\cdot L^{-1}}$ ou $\\mathrm{mol\\cdot m^{-3}}$). <b>Fraction molaire</b> : $x_i = \\frac{n_i}{n_{\\text{tot}}}$ (sans unité, $\\sum_i x_i = 1$). <b>Pression partielle</b> (gaz parfaits) : $P_i = x_i P_{\\text{tot}} = \\frac{n_i R T}{V}$, avec $\\sum_i P_i = P_{\\text{tot}}$."
-      },
-      {
-        ch: "5",
-        q: "Ch. 5 — Donner l'équation différentielle d'un Oscillateur Harmonique (OH) sous forme canonique et la résoudre compte tenu des conditions initiales ($x(t=0)=A$ et $\\dot x(t=0)=v_0$). Caractériser l'évolution : amplitude, valeur moyenne, phase à l'origine, pulsation, période et fréquence propres.",
-        a: "Forme canonique : $\\ddot{x} + \\omega_0^2 x = 0$. Solution : $x(t) = A\\cos(\\omega_0 t) + \\frac{v_0}{\\omega_0}\\sin(\\omega_0 t) = X_m\\cos(\\omega_0 t + \\varphi)$ avec $X_m = \\sqrt{A^2 + (v_0/\\omega_0)^2}$, $\\langle x \\rangle = 0$, $\\tan\\varphi = -\\frac{v_0}{A\\omega_0}$, $\\omega_0$ pulsation propre, $T_0 = \\frac{2\\pi}{\\omega_0}$ période propre, $f_0 = \\frac{1}{T_0}$ fréquence propre."
-      },
-      {
-        ch: "C2",
-        q: "Ch. C2 — Influence de la température $T$ sur la constante de vitesse $k$ : énoncer la loi empirique d'Arrhénius. Expliquer comment déterminer la valeur de l'énergie d'activation d'une réaction chimique à partir de valeurs de $k$ à différentes températures.",
-        a: "Loi d'Arrhénius : $k(T) = A\\exp\\!\\left(-\\frac{E_a}{RT}\\right)$. Linéarisation : $\\ln k = \\ln A - \\frac{E_a}{R}\\frac{1}{T}$. Tracer $\\ln k$ en fonction de $1/T$ donne une droite de pente $p = -\\frac{E_a}{R}$, d'où $E_a = -R\\cdot p$."
-      },
-      {
-        ch: "6",
-        q: "Ch. 6 — Résoudre l'équation différentielle d'un oscillateur amorti : différencier les solutions en fonction du facteur de qualité. Pour le cas pseudo-périodique, introduire la pseudo-pulsation.",
-        a: "Équation canonique : $\\ddot{x} + \\frac{\\omega_0}{Q}\\dot{x} + \\omega_0^2 x = 0$. $\\Delta = \\omega_0^2\\left(\\frac{1}{Q^2} - 4\\right)$.<br>• $Q > 1/2$ (<b>pseudo-périodique</b>) : $x(t) = e^{-\\omega_0 t/(2Q)}\\left[\\lambda\\cos(\\Omega t) + \\mu\\sin(\\Omega t)\\right]$ avec pseudo-pulsation $\\Omega = \\omega_0\\sqrt{1 - \\frac{1}{4Q^2}}$.<br>• $Q = 1/2$ (<b>critique</b>) : $x(t) = (\\lambda + \\mu t)e^{-\\omega_0 t}$.<br>• $Q < 1/2$ (<b>apériodique</b>) : somme de deux exponentielles décroissantes."
-      },
-      {
-        ch: "7",
-        q: "Ch. 7 — Décrire les systèmes de coordonnées cartésiennes, cylindriques et sphériques ainsi que les bases de projection associées. Exprimer le vecteur-position dans ces 3 bases.",
-        a: "• <b>Cartésiennes</b> $(x,y,z)$, base fixe $(\\vec{e}_x, \\vec{e}_y, \\vec{e}_z)$ : $\\overrightarrow{OM} = x\\vec{e}_x + y\\vec{e}_y + z\\vec{e}_z$.<br>• <b>Cylindriques</b> $(r,\\theta,z)$, base locale $(\\vec{e}_r, \\vec{e}_\\theta, \\vec{e}_z)$ : $\\overrightarrow{OM} = r\\vec{e}_r + z\\vec{e}_z$.<br>• <b>Sphériques</b> $(r,\\theta,\\varphi)$, base locale $(\\vec{e}_r, \\vec{e}_\\theta, \\vec{e}_\\varphi)$ : $\\overrightarrow{OM} = r\\vec{e}_r$."
-      },
-      {
-        ch: "7",
-        q: "Ch. 7 — Définir « vecteur déplacement élémentaire ». Exprimer à partir d'un schéma le déplacement élémentaire dans les systèmes de coordonnées cartésiennes ou sphériques (au choix du colleur). Définir « vecteur vitesse ». Établir l'expression du vecteur vitesse.",
-        a: "Déplacement élémentaire $\\mathrm{d}\\overrightarrow{OM}$ : variation infinitésimale du vecteur position entre $t$ et $t+\\mathrm{d}t$. Cartésiennes : $\\mathrm{d}\\overrightarrow{OM} = \\mathrm{d}x\\,\\vec{e}_x + \\mathrm{d}y\\,\\vec{e}_y + \\mathrm{d}z\\,\\vec{e}_z$. Sphériques : $\\mathrm{d}\\overrightarrow{OM} = \\mathrm{d}r\\,\\vec{e}_r + r\\mathrm{d}\\theta\\,\\vec{e}_\\theta + r\\sin\\theta\\,\\mathrm{d}\\varphi\\,\\vec{e}_\\varphi$. Vitesse : $\\vec{v}(M/\\mathcal{R}) = \\frac{\\mathrm{d}\\overrightarrow{OM}}{\\mathrm{d}t}$."
-      },
-      {
-        ch: "7",
-        q: "Ch. 7 — Systèmes de coordonnées cylindriques : donner les expressions des dérivées temporelles des vecteurs unitaires $\\vec{e}_r$ et $\\vec{e}_\\theta$. En déduire l'expression des vecteurs vitesse et accélération.",
-        a: "$\\frac{\\mathrm{d}\\vec{e}_r}{\\mathrm{d}t} = \\dot{\\theta}\\vec{e}_\\theta$ et $\\frac{\\mathrm{d}\\vec{e}_\\theta}{\\mathrm{d}t} = -\\dot{\\theta}\\vec{e}_r$.<br>Vitesse : $\\vec{v} = \\dot{r}\\vec{e}_r + r\\dot{\\theta}\\vec{e}_\\theta + \\dot{z}\\vec{e}_z$.<br>Accélération : $\\vec{a} = (\\ddot{r} - r\\dot{\\theta}^2)\\vec{e}_r + (r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta})\\vec{e}_\\theta + \\ddot{z}\\vec{e}_z$."
-      },
-      {
-        ch: "7",
-        q: "Ch. 7 — Définir « vecteur accélération ». Démontrer l'expression du vecteur accélération en coordonnées cartésiennes et cylindriques à partir du vecteur vitesse. Définir mouvements « rectiligne », « circulaire », « uniforme ».",
-        a: "Accélération : $\\vec{a} = \\frac{\\mathrm{d}\\vec{v}}{\\mathrm{d}t}$. Cartésiennes : $\\vec{a} = \\ddot{x}\\vec{e}_x + \\ddot{y}\\vec{e}_y + \\ddot{z}\\vec{e}_z$ ; cylindriques : dérivation de $\\vec{v}$ avec $\\frac{\\mathrm{d}\\vec{e}_r}{\\mathrm{d}t}$ et $\\frac{\\mathrm{d}\\vec{e}_\\theta}{\\mathrm{d}t}$. <b>Rectiligne</b> : trajectoire rectiligne ; <b>circulaire</b> : trajectoire circulaire ; <b>uniforme</b> : $\\|\\vec{v}\\|$ constante."
-      },
-      {
-        ch: "7",
-        q: "Ch. 7 — Définir « repère de Frenet » et préciser dans quel cas il peut être utile. Donner l'expression de la vitesse et de l'accélération dans le repère de Frenet pour une trajectoire plane.",
-        a: "Repère mobile $(\\vec{e}_t, \\vec{e}_n)$ lié à $M$ : $\\vec{e}_t$ tangent dans le sens du mouvement, $\\vec{e}_n$ normal dirigé vers le centre de courbure. Utile pour séparer accélération tangentielle et normale sur une courbe. Trajectoire plane : $\\vec{v} = v\\vec{e}_t$ et $\\vec{a} = \\frac{\\mathrm{d}v}{\\mathrm{d}t}\\vec{e}_t + \\frac{v^2}{\\mathcal{R}}\\vec{e}_n$."
-      },
-      {
-        ch: "8",
-        q: "Ch. 8 — Définir « quantité de mouvement ». Énoncer les trois lois de Newton. Définir référentiel « galiléen ».",
-        a: "Quantité de mouvement : $\\vec{p} = m\\vec{v}$.<br>• <b>1re loi</b> : dans un référentiel galiléen, $\\sum\\vec{F}_{\\text{ext}}=\\vec{0} \\Rightarrow \\vec{p}=\\text{cte}$.<br>• <b>2e loi</b> : dans un référentiel galiléen, $\\frac{\\mathrm{d}\\vec{p}}{\\mathrm{d}t} = \\sum\\vec{F}_{\\text{ext}}$.<br>• <b>3e loi</b> : $\\vec{F}_{A/B} = -\\vec{F}_{B/A}$.<br><b>Référentiel galiléen</b> : référentiel où le principe d'inertie s'applique."
-      },
-      {
-        ch: "8",
-        q: "Ch. 8 — Donner l'expression et/ou les propriétés de forces usuelles (*) : la force d'interaction gravitationnelle, le poids, la force d'interaction électrostatique, la tension d'un fil, la poussée d'Archimède, la force de frottements (traînée) exercée par un fluide. Représenter (lorsque c'est possible) les vecteurs forces.",
-        a: "• Gravitation : $\\vec{F}_{1/2} = -G\\frac{m_1 m_2}{r^2}\\vec{u}_{12}$.<br>• Poids : $\\vec{P} = m\\vec{g}$ (vertical vers le bas).<br>• Électrostatique : $\\vec{F}_{1/2} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1 q_2}{r^2}\\vec{u}_{12}$.<br>• Tension d'un fil : le long du fil vers l'attache.<br>• Poussée d'Archimède : $\\vec{\\Pi} = -\\rho_{\\text{fluide}} V_{\\text{déplacé}}\\vec{g}$ (vertical vers le haut).<br>• Traînée fluide : opposée à la vitesse relative."
-      },
-      {
-        ch: "9",
-        q: "Ch. 9 — Mise en équation d'un circuit RLC série avec régime sinusoïdal (établir l'équation différentielle vérifiée par $u_c$) ; mise sous forme canonique et expression de la pulsation propre et du facteur de qualité. Définir régime sinusoïdal forcé (RSF) et donner l'expression de $u_c$ en RSF.",
-        a: "$\\frac{\\mathrm{d}^2 u_c}{\\mathrm{d}t^2} + \\frac{\\omega_0}{Q}\\frac{\\mathrm{d}u_c}{\\mathrm{d}t} + \\omega_0^2 u_c = \\omega_0^2 e(t)$, avec $\\omega_0 = \\frac{1}{\\sqrt{LC}}$ et $Q = \\frac{1}{RC\\omega_0} = \\frac{L\\omega_0}{R}$. En <b>RSF</b> (régime établi pour $e(t) = E_m\\cos(\\omega t)$) : $u_c(t) = U_{cm}\\cos(\\omega t + \\varphi)$."
-      },
-      {
-        ch: "9",
-        q: "Ch. 9 — Définir la représentation (= notation = grandeur) complexe associée à un signal réel. Définir l'impédance et l'admittance complexes. Établir les expressions de l'impédance complexe d'une résistance, d'une bobine et d'un condensateur. Comportements asymptotiques d'une bobine et d'un condensateur. Impédance équivalente à une association série et parallèle d'impédances. Formules des ponts diviseurs de tension / courant.",
-        a: "$s(t) = S_m\\cos(\\omega t + \\varphi) \\leftrightarrow \\underline{S} = S_m e^{j\\varphi}$. $\\underline{Z} = \\frac{\\underline{u}}{\\underline{i}}$, $\\underline{Y} = \\frac{1}{\\underline{Z}}$. $\\underline{Z}_R = R$, $\\underline{Z}_L = jL\\omega$ (BF : fil ; HF : coupe-circuit), $\\underline{Z}_C = \\frac{1}{jC\\omega}$ (BF : coupe-circuit ; HF : fil). Série : $\\sum\\underline{Z}_k$ ; parallèle : $\\sum\\underline{Y}_k$. Ponts diviseurs : $\\underline{u}_k = \\frac{\\underline{Z}_k}{\\sum\\underline{Z}_j}\\underline{u}$ ; $\\underline{i}_k = \\frac{\\underline{Y}_k}{\\sum\\underline{Y}_j}\\underline{i}$."
-      },
-      {
-        ch: "9",
-        q: "Ch. 9 — Définir « résonance », « fréquence / pulsation de résonance », « pulsation de coupure », « bande passante », « largeur de la bande passante ». Pour la résonance en intensité ou en vitesse des oscillateurs étudiés dans le cours, donner la relation entre le facteur de qualité $Q$, la pulsation propre $\\omega_0$ et la largeur de la bande passante $\\Delta\\omega$. Relier l'acuité d'une résonance au facteur de qualité.",
-        a: "<b>Résonance</b> : maximum d'amplitude en $\\omega$. <b>Pulsations de coupure</b> : amplitude égale à $\\frac{A_{\\max}}{\\sqrt{2}}$. <b>Bande passante</b> : $[\\omega_{c1}, \\omega_{c2}]$, largeur $\\Delta\\omega = \\omega_{c2} - \\omega_{c1}$. Résonance d'intensité ou de vitesse : $\\Delta\\omega = \\frac{\\omega_0}{Q}$. Plus $Q$ est grand, plus $\\Delta\\omega$ est petit : résonance plus <b>aiguë</b>."
-      },
-      {
-        ch: "C3",
-        q: "Ch. C3 — Savoir appliquer la méthode pour déterminer le schéma de Lewis de molécules ou d'ions choisis par le colleur.",
-        a: "1) Compter les électrons de valence (ajustés de la charge). 2) Choisir l'atome central. 3) Relier par liaisons simples. 4) Placer les doublets pour respecter l'octet (duet pour H) : périphériques puis central. 5) Créer des liaisons multiples si l'atome central n'a pas son octet."
-      },
-      {
-        ch: "C3",
-        q: "Ch. C3 — À partir du schéma de Lewis d'une molécule simple, donner sa géométrie et prévoir l'existence ou non d'un moment dipolaire permanent.",
-        a: "Géométrie par VSEPR autour de l'atome central. Moment dipolaire $\\vec{p}$ égal à la somme vectorielle des moments de liaison : nul si compensation par symétrie (apolaire), non nul sinon (polaire)."
-      },
-      {
-        ch: "C3",
-        q: "Ch. C3 — Donner l'expression du moment dipolaire d'un ensemble de deux charges opposées. Définir liaison covalente « polarisée » et exprimer son moment dipolaire. Donner l'expression du moment dipolaire d'une molécule (formée de plus de 2 atomes) et définir molécule « polaire » et « apolaire ».",
-        a: "Deux charges $-q$ et $+q$ séparées par $\\overrightarrow{NP}$ : $\\vec{p} = q\\overrightarrow{NP}$. Liaison polarisée : charges partielles $\\delta^-$ et $\\delta^+$ $\\Rightarrow \\vec{p}_{\\text{liaison}} = \\delta\\overrightarrow{NP}$. Molécule : $\\vec{p}_{\\text{mol}} = \\sum_i \\vec{p}_i$ (<b>polaire</b> si $\\vec{p}_{\\text{mol}} \\neq \\vec{0}$, <b>apolaire</b> si $\\vec{p}_{\\text{mol}} = \\vec{0}$)."
-      },
-      {
-        ch: "C3",
-        q: "Ch. C3 — Sur un exemple donné par le colleur, justifier l'évolution de propriétés physiques de corps purs en discutant des interactions intermoléculaires.",
-        a: "Des interactions intermoléculaires plus fortes (Van der Waals, liaisons hydrogène) exigent plus d'énergie pour séparer les entités et élèvent les températures de fusion/ébullition."
-      },
-      {
-        ch: "C4",
-        q: "Ch. C4 — Définir solides « amorphe », « cristallin », « semi-cristallin » ; « variétés allotropiques ». Décrire la structure d'un cristal parfait. Citer les écarts qu'il peut exister entre un cristal réel et un cristal parfait. Définir « population », « coordinence », « compacité » et « masse volumique ».",
-        a: "<b>Amorphe</b> : sans ordre à grande distance ; <b>cristallin</b> : ordre périodique à grande distance ; <b>semi-cristallin</b> : zones cristallines et amorphes ; <b>variétés allotropiques</b> : formes cristallines d'un même élément. Cristal réel : surface, défauts ponctuels, dislocations, joints de grains. <b>Population</b> $Z$, <b>coordinence</b>, <b>compacité</b> $C$, <b>masse volumique</b> $\\rho = \\frac{Z M}{\\mathcal{N}_A V_{\\text{maille}}}$."
-      },
-      {
-        ch: "C4",
-        q: "Ch. C4 — Présenter ce qu'est la liaison métallique et le modèle de cristal métallique associé. Relier les propriétés macroscopiques des cristaux métalliques aux caractéristiques de la liaison métallique. Positionner les métaux et non métaux dans le tableau périodique. Définir rayon métallique.",
-        a: "Cations dans un nuage d'électrons délocalisés (liaison non dirigée) $\\Rightarrow$ conductivité, ductilité/malléabilité. Métaux à gauche/centre, non-métaux en haut à droite. <b>Rayon métallique</b> : demi-distance entre deux voisins en contact."
-      },
-      {
-        ch: "C4",
-        q: "Ch. C4 — Présenter ce qu'est le modèle des sphères dures et décrire les deux types d'empilements compacts.",
-        a: "Sphères dures tangentes ; compacité maximale $C = \\frac{\\pi}{3\\sqrt{2}} \\simeq 0{,}74$ (coordinence $12$) par superposition de plans compacts : $ABAB\\dots$ (HC) ou $ABCABC\\dots$ (CFC)."
-      },
-      {
-        ch: "C4",
-        q: "Ch. C4 — Présenter la structure cristalline Cubique Faces Centrées (CFC) : représentation, relation paramètre de maille - rayon, population, coordinence, compacité, expression de la masse volumique.",
-        a: "8 sommets + 6 centres de faces. $4R = a\\sqrt{2} \\Rightarrow a = 2\\sqrt{2}R$. Population $Z = 4$, coordinence $12$, compacité $C = \\frac{\\pi\\sqrt{2}}{6} \\simeq 0{,}74$, $\\rho = \\frac{4M}{\\mathcal{N}_A a^3}$."
-      },
-      {
-        ch: "C4",
-        q: "Ch. C4 — Localiser, dénombrer les sites tétraédriques et octaédriques d'une maille CFC et déterminer leur habitabilité.",
-        a: "<b>8 sites tétraédriques</b> ($r_T \\le R(\\sqrt{6}/2 - 1) \\simeq 0{,}225R$) ; <b>4 sites octaédriques</b> ($r_O \\le R(\\sqrt{2} - 1) \\simeq 0{,}414R$)."
-      },
-      {
-        ch: "C4",
-        q: "Ch. C4 — Relier les caractéristiques de l'interaction ionique avec les propriétés macroscopiques des solides ioniques. Définir rayon ionique.",
-        a: "Interaction électrostatique intense et non dirigée $\\Rightarrow$ fusion élevée, fragilité par clivage, conduction à l'état fondu/dissous. Rayon ionique : rayon effectif dans un modèle de sphères tangentes."
-      },
-      {
-        ch: "C4",
-        q: "Ch. C4 — Relier les caractéristiques des liaisons covalentes / des interactions de Van der Waals / des liaisons hydrogène avec les propriétés macroscopiques des solides covalents / moléculaires. Définir rayon covalent/ de Van der Waals.",
-        a: "Solides covalents : liaisons fortes et dirigées (durs, fusion élevée). Solides moléculaires : Van der Waals / liaisons hydrogène (fusion plus basse). Rayon covalent : demi-distance de liaison ; rayon de Van der Waals : demi-distance minimale d'approche hors liaison."
-      }
-    ];
 
-    /* === AJOUTEZ / MODIFIEZ VOS QUESTIONS & ÉNONCÉS .TEX ICI === */
-    var CALENDAR_DAYS = [
-      {
-        day: "19", date: "Sam 19 déc", chapter: "Priorités C4, 7, 8, 9 — Jour 1", theme: "physique",
-        questions: ["<i>[Vos questions du jour 1]</i>", "Établir la condition de réflexion totale (Ch. 1)."],
-        exercise: "<i>[Collez ici votre énoncé .tex — Jour 1]</i>",
-        correction: "<i>[Collez ici votre corrigé .tex — Jour 1]</i>"
-      },
-      {
-        day: "20", date: "Dim 20 déc", chapter: "Cristallographie (C4) & Chimie", theme: "chimie",
-        questions: ["<i>[Vos questions du jour 2]</i>"],
-        exercise: "<i>[Collez ici votre énoncé .tex — Jour 2]</i>",
-        correction: "<i>[Collez ici votre corrigé .tex — Jour 2]</i>"
-      },
-      {
-        day: "21", date: "Lun 21 déc", chapter: "Cinématique (Ch. 7)", theme: "physique",
-        questions: ["<i>[Vos questions du jour 3]</i>"],
-        exercise: "<i>[Collez ici votre énoncé .tex — Jour 3]</i>",
-        correction: "<i>[Collez ici votre corrigé .tex — Jour 3]</i>"
-      },
-      {
-        day: "22", date: "Mar 22 déc", chapter: "Dynamique (Ch. 8)", theme: "physique",
-        questions: ["<i>[Vos questions du jour 4]</i>"],
-        exercise: "<i>[Collez ici votre énoncé .tex — Jour 4]</i>",
-        correction: "<i>[Collez ici votre corrigé .tex — Jour 4]</i>"
-      },
-      {
-        day: "23", date: "Mer 23 déc", chapter: "RSF & Résonance (Ch. 9)", theme: "physique",
-        questions: ["<i>[Vos questions du jour 5]</i>"],
-        exercise: "<i>[Collez ici votre énoncé .tex — Jour 5]</i>",
-        correction: "<i>[Collez ici votre corrigé .tex — Jour 5]</i>"
-      },
-      {
-        day: "26", date: "Sam 26 déc", chapter: "Révisions C4 & 7", theme: "chimie",
-        questions: ["<i>[Vos questions du jour 6]</i>"],
-        exercise: "<i>[Collez ici votre énoncé .tex — Jour 6]</i>",
-        correction: "<i>[Collez ici votre corrigé .tex — Jour 6]</i>"
-      },
-      {
-        day: "27", date: "Dim 27 déc", chapter: "Révisions 8 & 9", theme: "physique",
-        questions: ["<i>[Vos questions du jour 7]</i>"],
-        exercise: "<i>[Collez ici votre énoncé .tex — Jour 7]</i>",
-        correction: "<i>[Collez ici votre corrigé .tex — Jour 7]</i>"
-      },
-      {
-        day: "28", date: "Lun 28 déc", chapter: "Chimie & Électrocinétique", theme: "chimie",
-        questions: ["<i>[Vos questions du jour 8]</i>"],
-        exercise: "<i>[Collez ici votre énoncé .tex — Jour 8]</i>",
-        correction: "<i>[Collez ici votre corrigé .tex — Jour 8]</i>"
-      },
-      {
-        day: "29", date: "Mar 29 déc", chapter: "Oscillateurs", theme: "physique",
-        questions: ["<i>[Vos questions du jour 9]</i>"],
-        exercise: "<i>[Collez ici votre énoncé .tex — Jour 9]</i>",
-        correction: "<i>[Collez ici votre corrigé .tex — Jour 9]</i>"
-      },
-      {
-        day: "30", date: "Mer 30 déc", chapter: "Cristallographie approfondie", theme: "chimie",
-        questions: ["<i>[Vos questions du jour 10]</i>"],
-        exercise: "<i>[Collez ici votre énoncé .tex — Jour 10]</i>",
-        correction: "<i>[Collez ici votre corrigé .tex — Jour 10]</i>"
-      },
-      {
-        day: "2", date: "Sam 2 janv", chapter: "Synthèse Physique", theme: "physique",
-        questions: ["<i>[Vos questions du jour 11]</i>"],
-        exercise: "<i>[Collez ici votre énoncé .tex — Jour 11]</i>",
-        correction: "<i>[Collez ici votre corrigé .tex — Jour 11]</i>"
-      },
-      {
-        day: "3", date: "Dim 3 janv", chapter: "Synthèse Chimie & Rentrée", theme: "chimie",
-        questions: ["<i>[Vos questions du jour 12]</i>"],
-        exercise: "<i>[Collez ici votre énoncé .tex — Jour 12]</i>",
-        correction: "<i>[Collez ici votre corrigé .tex — Jour 12]</i>"
-      }
-    ];
 
-    var GRID_SLOTS = [
-      { type: "day", idx: 0 }, { type: "day", idx: 1 }, { type: "day", idx: 2 }, { type: "day", idx: 3 },
-      { type: "day", idx: 4 }, { type: "rest", icon: "🎄", text: "Pause fêtes" }, { type: "day", idx: 5 }, { type: "day", idx: 6 },
-      { type: "day", idx: 7 }, { type: "day", idx: 8 }, { type: "day", idx: 9 }, { type: "rest", icon: "✨", text: "31 déc — Repos" },
-      { type: "rest", icon: "🎉", text: "1er janv — Bonne année !" }, { type: "day", idx: 10 }, { type: "day", idx: 11 }, { type: "rest", icon: "⭐", text: "Prêt(e) pour la rentrée !" }
-    ];
 
-    var DAY_MS = 24 * 3600 * 1000;
-    var STORAGE_FC = "ptsi-fc-srs-v2";
-    var STORAGE_CAL = "ptsi-cal-done-v2";
 
-    var srsState = JSON.parse(localStorage.getItem(STORAGE_FC) || "{}");
-    var doneDays = JSON.parse(localStorage.getItem(STORAGE_CAL) || "[]");
 
-    var activeTab = "cal";
-    var selectedChapter = "all";
-    var currentCardIdx = null;
-    var isFlipped = false;
-    var openModalIdx = null;
 
-    function persist() {
-      localStorage.setItem(STORAGE_FC, JSON.stringify(srsState));
-      localStorage.setItem(STORAGE_CAL, JSON.stringify(doneDays));
+
+
+  var GRID_SLOTS = [
+    { type: "day", idx: 0 }, { type: "day", idx: 1 }, { type: "day", idx: 2 }, { type: "day", idx: 3 },
+    { type: "day", idx: 4 }, { type: "day", idx: 5 }, { type: "rest", icon: "🎄", text: "Pause fêtes - Joyeux Noël" }, { type: "day", idx: 6 },
+    { type: "day", idx: 7 }, { type: "day", idx: 8 }, { type: "day", idx: 9 }, { type: "day", idx: 10 },{ type: "day", idx: 11 },
+    { type: "rest", icon: "🎉", text: "1er janv — Bonne année !" },  { type: "day", idx: 12 }, { type: "day", idx: 13 }, { type: "rest", icon: "⭐", text: "Prêt(e) pour la rentrée !" }
+  ];
+
+  /* =========================================================================
+     LOGIQUE DE DATE & STOCKAGE LOCAL
+     ========================================================================= */
+  var STORAGE_CAL = "ptsi-cal-done-v2";
+  var doneDays = JSON.parse(localStorage.getItem(STORAGE_CAL) || "[]");
+  var openModalIdx = null;
+
+  if (MODE_TEST_PROF) {
+    document.getElementById("prof-banner").style.display = "block";
+  }
+
+  function getTodayISO() {
+    return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Paris" }).format(new Date());
+  }
+
+  function isDayUnlocked(dayObj) {
+    if (MODE_TEST_PROF) return true;
+    if (!dayObj.isoDate) return true;
+    return getTodayISO() >= dayObj.isoDate;
+  }
+
+  function persist() {
+    localStorage.setItem(STORAGE_CAL, JSON.stringify(doneDays));
+  }
+
+  function typesetMath() {
+    if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
+      window.MathJax.typesetPromise().catch(function () {});
     }
+  }
 
-    function typesetMath() {
-      if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
-        window.MathJax.typesetPromise().catch(function () {});
-      }
-    }
+  function updateProgressBar() {
+    var total = CALENDAR_DAYS.length;
+    var count = doneDays.length;
+    var pct = total ? Math.round((count / total) * 100) : 0;
+    document.getElementById("prog-value").textContent = count + " / " + total + " jours (" + pct + "%)";
+    document.getElementById("prog-fill").style.width = pct + "%";
+  }
 
-    function updateProgressBar() {
-      var total = CALENDAR_DAYS.length;
-      var count = doneDays.length;
-      var pct = total ? Math.round((count / total) * 100) : 0;
-      document.getElementById("prog-value").textContent = count + " / " + total + " jours (" + pct + "%)";
-      document.getElementById("prog-fill").style.width = pct + "%";
-    }
-
-    function renderCalendar() {
-      updateProgressBar();
-      var html = '<div class="cal-grid">';
-      GRID_SLOTS.forEach(function (slot) {
-        if (slot.type === "rest") {
-          html += '<div class="door-special"><div class="sp-icon">' + slot.icon + '</div><div>' + slot.text + '</div></div>';
-          return;
-        }
-        var d = CALENDAR_DAYS[slot.idx];
-        var isDone = doneDays.indexOf(slot.idx) !== -1;
-        html +=
-          '<button type="button" class="door ' + d.theme + (isDone ? " done" : "") + '" data-open-day="' + slot.idx + '">' +
-            '<span class="icon-top">' + (isDone ? "⭐" : "🎁") + '</span>' +
-            (isDone ? '<span class="badge-done">Fait</span>' : '') +
-            '<span class="day-num">' + d.day + '</span>' +
-            '<span class="day-sub">' + d.date + '</span>' +
-          '</button>';
-      });
-      html += '</div>';
-      document.getElementById("view-cal").innerHTML = html;
-
-      document.querySelectorAll("[data-open-day]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          openDayModal(parseInt(btn.getAttribute("data-open-day"), 10));
-        });
-      });
-      typesetMath();
-    }
-
-    function openDayModal(idx) {
-      openModalIdx = idx;
-      var d = CALENDAR_DAYS[idx];
-      var isDone = doneDays.indexOf(idx) !== -1;
-
-      var pill = document.getElementById("m-pill");
-      pill.className = "pill " + d.theme;
-      pill.textContent = d.theme === "chimie" ? "Chimie" : "Physique";
-
-      document.getElementById("m-date").textContent = d.date;
-      document.getElementById("m-title").textContent = d.chapter;
-      document.getElementById("m-questions").innerHTML = d.questions.map(function (q) { return "<li>" + q + "</li>"; }).join("");
-      document.getElementById("m-exercise").innerHTML = d.exercise;
-
-      var corrBox = document.getElementById("m-correction");
-      corrBox.innerHTML = "<strong>Corrigé :</strong> " + d.correction;
-      corrBox.classList.remove("visible");
-      document.getElementById("m-corr-toggle").textContent = "👀 Voir le corrigé (essayez d'abord sans !)";
-
-      var doneBtn = document.getElementById("m-done");
-      doneBtn.className = "done-btn " + (isDone ? "is-done" : "not-done");
-      doneBtn.textContent = isDone ? "⭐ Jour marqué comme fait (cliquer pour annuler)" : "Marquer ce jour comme fait";
-
-      document.getElementById("modal-backdrop").classList.add("open");
-      typesetMath();
-    }
-
-    function closeDayModal() {
-      openModalIdx = null;
-      document.getElementById("modal-backdrop").classList.remove("open");
-    }
-
-    function getCardState(idx) {
-      if (!srsState[idx]) srsState[idx] = { intervalDays: 0, reps: 0, due: 0 };
-      return srsState[idx];
-    }
-
-    function getDueIndices() {
-      var now = Date.now();
-      var list = [];
-      CARDS.forEach(function (card, idx) {
-        if (selectedChapter !== "all" && card.ch !== selectedChapter) return;
-        if (getCardState(idx).due <= now) list.push(idx);
-      });
-
-      /* Tri prioritaire : chapitres C4, 7, 8, 9 en premier, puis date d'échéance */
-      list.sort(function (a, b) {
-        var pa = isPriorityChapter(CARDS[a].ch) ? 0 : 1;
-        var pb = isPriorityChapter(CARDS[b].ch) ? 0 : 1;
-        if (pa !== pb) return pa - pb;
-        return getCardState(a).due - getCardState(b).due;
-      });
-      return list;
-    }
-
-    function getNextUpcomingIndex() {
-      var now = Date.now();
-      var candidates = [];
-      CARDS.forEach(function (card, idx) {
-        if (selectedChapter !== "all" && card.ch !== selectedChapter) return;
-        if (getCardState(idx).due > now) candidates.push(idx);
-      });
-      if (!candidates.length) return null;
-      candidates.sort(function (a, b) {
-        var pa = isPriorityChapter(CARDS[a].ch) ? 0 : 1;
-        var pb = isPriorityChapter(CARDS[b].ch) ? 0 : 1;
-        if (pa !== pb) return pa - pb;
-        return getCardState(a).due - getCardState(b).due;
-      });
-      return candidates[0];
-    }
-
-    function formatDueLabel(idx) {
-      var diff = getCardState(idx).due - Date.now();
-      if (diff <= 0) return "À revoir maintenant";
-      if (diff < DAY_MS) return "Dans " + Math.max(1, Math.round(diff / 3600000)) + " h";
-      var days = Math.max(1, Math.round(diff / DAY_MS));
-      return "Dans " + days + (days > 1 ? " jours" : " jour");
-    }
-
-    /* level :
-       1 = Difficile (1 j puis x1.2)
-       2 = Assez difficile (2 j puis x1.6)
-       3 = Assez facile (4 j puis x2.2)
-       4 = Facile (7 j puis x2.8)
-    */
-    function rateCard(idx, level) {
-      var st = getCardState(idx);
-      var now = Date.now();
-
-      if (st.reps === 0 || st.intervalDays === 0) {
-        if (level === 1) st.intervalDays = 1;
-        else if (level === 2) st.intervalDays = 2;
-        else if (level === 3) st.intervalDays = 4;
-        else st.intervalDays = 7;
-      } else {
-        if (level === 1) st.intervalDays = Math.max(1, st.intervalDays * 1.2);
-        else if (level === 2) st.intervalDays = st.intervalDays * 1.6;
-        else if (level === 3) st.intervalDays = st.intervalDays * 2.2;
-        else st.intervalDays = st.intervalDays * 2.8;
-      }
-
-      st.reps += 1;
-      st.due = now + st.intervalDays * DAY_MS;
-
-      persist();
-      currentCardIdx = null;
-      isFlipped = false;
-      renderFlashcards();
-    }
-
-    function countMastered() {
-      var n = 0;
-      CARDS.forEach(function (_, idx) {
-        if (getCardState(idx).intervalDays >= 7) n++;
-      });
-      return n;
-    }
-
-    function renderFlashcards() {
-      var due = getDueIndices();
-      var chapters = [];
-      CARDS.forEach(function (c) {
-        if (chapters.indexOf(c.ch) === -1) chapters.push(c.ch);
-      });
-
-      var html = "";
-      html += '<div class="stats-row">';
-      html += '<div class="stat-box"><b>' + due.length + '</b><span>À réviser</span></div>';
-      html += '<div class="stat-box"><b>' + CARDS.length + '</b><span>Questions PTSI</span></div>';
-      html += '<div class="stat-box"><b>' + countMastered() + '</b><span>Acquises (≥ 7 j)</span></div>';
-      html += '</div>';
-
-      html += '<div class="chips">';
-      html += '<button type="button" class="chip ' + (selectedChapter === "all" ? "active" : "") + '" data-ch="all">Tous (priorité C4, 7, 8, 9)</button>';
-      chapters.forEach(function (ch) {
-        html += '<button type="button" class="chip ' + (selectedChapter === ch ? "active" : "") + '" data-ch="' + ch + '">Ch. ' + ch + '</button>';
-      });
-      html += '</div>';
-
-      if (currentCardIdx === null && due.length > 0) {
-        currentCardIdx = due[0];
-        isFlipped = false;
-      }
-
-      if (currentCardIdx === null) {
-        var nextIdx = getNextUpcomingIndex();
-        html += '<div class="empty-state">';
-        html += '<div>🎉 Aucune question à échéance pour cette sélection.</div>';
-        if (nextIdx !== null) {
-          html += '<div style="margin-top:8px;font-size:0.84rem;color:#94a3b8;">Prochaine échéance : ' + formatDueLabel(nextIdx) + '</div>';
-          html += '<button type="button" data-advance="' + nextIdx + '">Réviser la prochaine carte</button>';
-        }
-        html += '</div>';
-      } else {
-        var card = CARDS[currentCardIdx];
-        var prio = isPriorityChapter(card.ch);
-        html += '<div id="fc-card" class="flashcard">';
-        html += '<span class="fc-tag ' + (prio ? "prio" : "") + '">Ch. ' + card.ch + (prio ? " · Prioritaire" : "") + '</span>';
-        html += '<span class="fc-due">' + formatDueLabel(currentCardIdx) + '</span>';
-        if (!isFlipped) {
-          html += '<div class="fc-front">' + card.q + '</div>';
-        } else {
-          html += '<div class="fc-back">' + card.a + '</div>';
-        }
-        html += '</div>';
-        html += '<div class="fc-hint">' + (isFlipped ? "Comment avez-vous trouvé cette question ?" : "Cliquez sur la carte (ou Espace) pour afficher les repères") + '</div>';
-
-        if (isFlipped) {
-          html += '<div class="rate-grid">';
-          html += '<button type="button" class="btn-difficile" data-rate="1">Difficile</button>';
-          html += '<button type="button" class="btn-assez-difficile" data-rate="2">Assez difficile</button>';
-          html += '<button type="button" class="btn-assez-facile" data-rate="3">Assez facile</button>';
-          html += '<button type="button" class="btn-facile" data-rate="4">Facile</button>';
-          html += '</div>';
-        }
-      }
-
-      document.getElementById("view-fc").innerHTML = html;
-
-      document.querySelectorAll("[data-ch]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          selectedChapter = btn.getAttribute("data-ch");
-          currentCardIdx = null;
-          isFlipped = false;
-          renderFlashcards();
-        });
-      });
-
-      var fcCard = document.getElementById("fc-card");
-      if (fcCard) {
-        fcCard.addEventListener("click", function () {
-          isFlipped = !isFlipped;
-          renderFlashcards();
-        });
-      }
-
-      document.querySelectorAll("[data-rate]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          rateCard(currentCardIdx, parseInt(btn.getAttribute("data-rate"), 10));
-        });
-      });
-
-      var advBtn = document.querySelector("[data-advance]");
-      if (advBtn) {
-        advBtn.addEventListener("click", function () {
-          var idx = parseInt(advBtn.getAttribute("data-advance"), 10);
-          getCardState(idx).due = Date.now();
-          persist();
-          currentCardIdx = idx;
-          isFlipped = false;
-          renderFlashcards();
-        });
-      }
-
-      typesetMath();
-    }
-
-    function switchTab(tab) {
-      activeTab = tab;
-      document.getElementById("tab-cal").classList.toggle("active", tab === "cal");
-      document.getElementById("tab-fc").classList.toggle("active", tab === "fc");
-      document.getElementById("view-cal").style.display = tab === "cal" ? "block" : "none";
-      document.getElementById("view-fc").style.display = tab === "fc" ? "block" : "none";
-      if (tab === "cal") renderCalendar();
-      else renderFlashcards();
-    }
-
-    document.getElementById("tab-cal").addEventListener("click", function () { switchTab("cal"); });
-    document.getElementById("tab-fc").addEventListener("click", function () { switchTab("fc"); });
-
-    document.getElementById("m-close").addEventListener("click", closeDayModal);
-    document.getElementById("modal-backdrop").addEventListener("click", function (e) {
-      if (e.target.id === "modal-backdrop") closeDayModal();
-    });
-
-    document.getElementById("m-corr-toggle").addEventListener("click", function () {
-      var box = document.getElementById("m-correction");
-      var visible = box.classList.toggle("visible");
-      this.textContent = visible ? "Masquer le corrigé" : "👀 Voir le corrigé (essayez d'abord sans !)";
-      typesetMath();
-    });
-
-    document.getElementById("m-done").addEventListener("click", function () {
-      if (openModalIdx === null) return;
-      var pos = doneDays.indexOf(openModalIdx);
-      if (pos === -1) doneDays.push(openModalIdx);
-      else doneDays.splice(pos, 1);
-      persist();
-      openDayModal(openModalIdx);
-      renderCalendar();
-    });
-
-    document.getElementById("btn-reset").addEventListener("click", function () {
-      if (confirm("Réinitialiser l'avancement du calendrier et l'historique de révision ?")) {
-        srsState = {};
-        doneDays = [];
-        currentCardIdx = null;
-        isFlipped = false;
-        persist();
-        switchTab(activeTab);
-      }
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && openModalIdx !== null) {
-        closeDayModal();
+  function renderCalendar() {
+    updateProgressBar();
+    var html = '<div class="cal-grid">';
+    GRID_SLOTS.forEach(function (slot) {
+      if (slot.type === "rest") {
+        html += '<div class="door-special"><div class="sp-icon">' + slot.icon + '</div><div>' + slot.text + '</div></div>';
         return;
       }
-      if (activeTab === "fc" && currentCardIdx !== null) {
-        if (e.code === "Space") {
-          e.preventDefault();
-          isFlipped = !isFlipped;
-          renderFlashcards();
-        } else if (isFlipped && ["1", "2", "3", "4"].indexOf(e.key) !== -1) {
-          rateCard(currentCardIdx, parseInt(e.key, 10));
-        }
-      }
-    });
+      var d = CALENDAR_DAYS[slot.idx];
+      var unlocked = isDayUnlocked(d);
+      var isDone = doneDays.indexOf(slot.idx) !== -1;
+      var icon = !unlocked ? "🔒" : (isDone ? "⭐" : "🎁");
 
+      html +=
+              '<button type="button" class="door ' + d.theme + (isDone ? " done" : "") + (!unlocked ? " locked" : "") + '" data-open-day="' + slot.idx + '">' +
+              '<span class="icon-top">' + icon + '</span>' +
+              (isDone ? '<span class="badge-done">Fait</span>' : '') +
+              '<span class="day-num">' + d.day + '</span>' +
+              '<span class="day-sub">' + d.date + '</span>' +
+              '</button>';
+    });
+    html += '</div>';
+    document.getElementById("view-cal").innerHTML = html;
+
+    document.querySelectorAll("[data-open-day]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        openDayModal(parseInt(btn.getAttribute("data-open-day"), 10));
+      });
+    });
+    typesetMath();
+  }
+
+  function openDayModal(idx) {
+    openModalIdx = idx;
+    var d = CALENDAR_DAYS[idx];
+    var unlocked = isDayUnlocked(d);
+    var isDone = doneDays.indexOf(idx) !== -1;
+
+    var pill = document.getElementById("m-pill");
+    pill.className = "pill " + d.theme;
+    pill.textContent = d.theme === "chimie" ? "Chimie" : "Physique";
+
+    document.getElementById("m-date").textContent = d.date;
+    document.getElementById("m-title").textContent = d.chapter;
+    document.getElementById("m-questions").innerHTML = d.questions.map(function (q) { return "<li>" + q + "</li>"; }).join("");
+    document.getElementById("m-exercise").innerHTML = d.exercise;
+
+    var corrBox = document.getElementById("m-correction");
+    corrBox.innerHTML = "<strong>Corrigé :</strong> " + d.correction;
+    corrBox.classList.remove("visible");
+    document.getElementById("m-corr-toggle").textContent = "👀 Voir le corrigé (essayez d'abord sans !)";
+
+    var doneBtn = document.getElementById("m-done");
+    if (!unlocked) {
+      doneBtn.disabled = true;
+      doneBtn.className = "done-btn locked-btn";
+      doneBtn.textContent = "🔒 Case verrouillée — disponible à partir du " + d.date;
+    } else {
+      doneBtn.disabled = false;
+      doneBtn.className = "done-btn " + (isDone ? "is-done" : "not-done");
+      doneBtn.textContent = isDone
+              ? "⭐ Jour marqué comme fait (cliquer pour annuler)"
+              : "Marquer ce jour comme fait";
+    }
+
+    document.getElementById("modal-backdrop").classList.add("open");
+    typesetMath();
+  }
+
+  function closeDayModal() {
+    openModalIdx = null;
+    document.getElementById("modal-backdrop").classList.remove("open");
+  }
+
+  document.getElementById("m-close").addEventListener("click", closeDayModal);
+  document.getElementById("modal-backdrop").addEventListener("click", function (e) {
+    if (e.target.id === "modal-backdrop") closeDayModal();
+  });
+
+  document.getElementById("m-corr-toggle").addEventListener("click", function () {
+    var box = document.getElementById("m-correction");
+    var visible = box.classList.toggle("visible");
+    this.textContent = visible ? "Masquer le corrigé" : "👀 Voir le corrigé (essayez d'abord sans !)";
+    typesetMath();
+  });
+
+  document.getElementById("m-done").addEventListener("click", function () {
+    if (openModalIdx === null) return;
+    if (!isDayUnlocked(CALENDAR_DAYS[openModalIdx])) return;
+    var pos = doneDays.indexOf(openModalIdx);
+    if (pos === -1) doneDays.push(openModalIdx);
+    else doneDays.splice(pos, 1);
+    persist();
+    openDayModal(openModalIdx);
     renderCalendar();
-  </script>
-</body>
+  });
+
+  document.getElementById("btn-reset").addEventListener("click", function () {
+    if (confirm("Réinitialiser l'avancement du calendrier ?")) {
+      doneDays = [];
+      persist();
+      renderCalendar();
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && openModalIdx !== null) {
+      closeDayModal();
+    }
+  });
+
+  renderCalendar();
+</script>
 </html>
